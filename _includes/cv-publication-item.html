@@ -1,0 +1,1 @@
+{% if p.number %}<strong>{{ p.number }}.</strong> {% endif %}{{ p.citation }} <a href="{{ p.url }}">page</a>{% for link in p.links %}{% assign lab = link.label | downcase %}{% if lab == "pdf" or lab == "book" %} <a href="{{ link.url }}">pdf</a>{% endif %}{% endfor %}

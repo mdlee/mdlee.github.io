@@ -34,7 +34,16 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         
-        {% if page.collection == 'teaching' %}
+        {% if page.pub_type %}
+          {% if page.number or page.topics %}
+          <p>{% if page.number %}<strong>{{ page.number }}</strong>{% endif %}{% if page.number and page.topics %} · {% endif %}{% for t in page.topics %}{{ site.data.topic_labels[t] | default: t }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+          {% endif %}
+          {% if page.status == "published" and page.venue %}
+          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>
+          {% elsif page.status == "published" and page.date %}
+          <p>{{ page.date | date: "%Y" }}</p>
+          {% endif %}
+        {% elsif page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
@@ -71,6 +80,10 @@ layout: default
           <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
         {% elsif page.bibtexurl %}
           <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+        {% endif %}
+
+        {% if page.links %}
+          <p>{% for link in page.links %}<a href="{{ link.url }}">{{ link.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
         {% endif %}
 
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}

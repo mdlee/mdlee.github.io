@@ -1,0 +1,19 @@
+---
+title: Bayesian versus frequentist inference
+collection: publications
+permalink: /publication/bc2-bayesian-versus-frequentist-inference
+date: '2008-01-01'
+citation: 'Wagenmakers, E.-J., Lee, M.D., Lodewyckx, T., & Iverson, G. (2008). Bayesian versus frequentist inference. In H. Hoijtink, I. Klugkist, and P. Boelen (Eds.), Practical Evaluation of Informative Hypotheses, pp. 181-207. Springer: New York.'
+pub_type: chapter
+status: published
+authors_short: Wagenmakers et al.
+year: 2008
+number: BC2
+number_index: 2
+topics:
+- bayes
+- statistics
+links:
+- label: pdf
+  url: http://www.socsci.uci.edu/%7Emdlee/WagenmakersEtAl2008.pdf
+---

@@ -9,7 +9,7 @@ redirect_from:
 
 The full CV is the PDF linked from the faculty site: [Michael D. Lee, vita](https://drive.google.com/file/d/1BmY-UdMpShN-N3Of788dKFDsw6YVC9j1/view?usp=sharing).
 
-This page is a shorter summary: position, education, appointments, honors, funding, and service. Publications are on the [publications page]({{ '/publications/' | relative_url }}).
+This page is a shorter summary: position, education, appointments, honors, funding, publications, and service. The [publications page]({{ '/publications/' | relative_url }}) lists the same papers newest first, with a page for each paper.
 
 ## Current position
 
@@ -100,6 +100,8 @@ Areas of specialization: computational models of cognition, Bayesian statistics,
 * 2019–2020. *Research contract.* Houston Astros, LLC
 * 2021\. *Cognitive models for improving diagnosis and assessment of memory impairment.* Embic Corporation. $25K
 * 2026\. *Developing a continuous FAST measure of cognitive decline.* Foundations of Memory, Hoag. $20K
+
+{% include cv-publications.html %}
 
 ## Service
 

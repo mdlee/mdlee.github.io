@@ -1,0 +1,22 @@
+---
+title: The random-effects prep continues to mispredict the probability of replication
+collection: publications
+permalink: /publication/j55-random-effects-prep-continues-mispredict-probabi
+date: '2010-01-01'
+citation: Iverson, G.J, Lee, M.D., & Wagenmakers, E.-J. (2010). The random-effects prep continues to mispredict the probability of replication. Psychonomic Bulletin & Review, 17, 270-272. Accompanying technical note
+pub_type: journal
+status: published
+authors_short: Iverson et al.
+year: 2010
+venue: Psychonomic Bulletin & Review
+number: J55
+number_index: 55
+topics:
+- bayes
+- statistics
+links:
+- label: pdf
+  url: http://www.socsci.uci.edu/%7Emdlee/IversonEtAl2010.pdf
+- label: pdf
+  url: http://www.socsci.uci.edu/%7Emdlee/IversonEtAl2010_Note.pdf
+---

@@ -1,0 +1,48 @@
+<style>
+.cv-pubs { list-style: none; padding-left: 0; }
+.cv-pubs li { margin-bottom: 0.55em; }
+</style>
+
+<h2 id="publications">Publications</h2>
+
+<p>The same papers are on the <a href="{{ '/publications/' | relative_url }}">publications page</a>, newest first, with a page for each paper. The numbers below are the ones to use when citing a paper from this list.</p>
+
+{% assign cv_books = site.publications | where: "pub_type", "book" | sort: "number_index" %}
+<h3>Books</h3>
+<ul class="cv-pubs">
+{% for p in cv_books %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>
+
+{% assign cv_chapters = site.publications | where: "pub_type", "chapter" | sort: "number_index" %}
+<h3>Book chapters</h3>
+<ul class="cv-pubs">
+{% for p in cv_chapters %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>
+
+{% assign cv_journals = site.publications | where: "pub_type", "journal" | sort: "number_index" %}
+<h3>Journal articles</h3>
+<ul class="cv-pubs">
+{% for p in cv_journals %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>
+
+{% assign cv_conferences = site.publications | where: "pub_type", "conference" | sort: "number_index" %}
+<h3>Refereed conference papers</h3>
+<ul class="cv-pubs">
+{% for p in cv_conferences %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>
+
+{% assign cv_submitted = site.publications | where: "status", "submitted" | sort: "title" %}
+<h3>Submitted</h3>
+<ul class="cv-pubs">
+{% for p in cv_submitted %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>

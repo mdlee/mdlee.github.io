@@ -1,11 +1,20 @@
 ---
-title: "Determining informative priors for cognitive models"
+title: Determining informative priors for cognitive models
 collection: publications
-category: manuscripts
 permalink: /publication/2018-informative-priors
-date: 2018-01-01
-venue: "Psychonomic Bulletin & Review"
-paperurl: "https://webfiles.uci.edu/mdlee/LeeVanpaemel2016.pdf"
-citation: "Lee, M.D., &amp; Vanpaemel, W. (2018). Determining informative priors for cognitive models. Psychonomic Bulletin &amp; Review, 25, 114–127."
+date: '2018-01-01'
+citation: Lee, M.D., & Vanpaemel, W. (2018). Determining informative priors for cognitive models. Psychonomic Bulletin & Review, 25, 114-127.
+pub_type: journal
+status: published
+authors_short: Lee and Vanpaemel
+year: 2018
+venue: Psychonomic Bulletin & Review
+number: J104
+number_index: 104
+topics:
+- bayes
+- cognitive-modeling
+links:
+- label: pdf
+  url: https://webfiles.uci.edu/mdlee/LeeVanpaemel2016.pdf
 ---
-[pdf](https://webfiles.uci.edu/mdlee/LeeVanpaemel2016.pdf).
