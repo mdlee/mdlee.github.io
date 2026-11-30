@@ -59,13 +59,10 @@ The similarity matrices that used to be posted on their own are in the [classic 
 </table>
 {% endfor %}
 
-## Still in their own repositories
-
-These are not copied into this archive.
+## Other data available from project-specific github repositories
 
 - [categoryInvariance](https://github.com/mdlee/categoryInvariance), 28 category-learning datasets (Danileiko and Lee, 2018), also on [OSF](https://osf.io/j95q6/)
 - [orientationModeling](https://github.com/mdlee/orientationModeling), orientation reproduction in perception, working memory, and similarity
 - [intertemporalChoice](https://github.com/mdlee/intertemporalChoice), delay discounting
 - [anchoringInTheYears](https://github.com/mdlee/anchoringInTheYears), event-year anchoring
 - [citizenFrogs](https://github.com/mdlee/citizenFrogs), frog identification judgments
-- [delayedRecognitionSpanTask](https://github.com/mdlee/delayedRecognitionSpanTask), marmoset delayed recognition span

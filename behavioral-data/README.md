@@ -101,9 +101,7 @@ This folder is the repository. It lives in the website repo and is published fro
 
 Bar color is the dataset group. Stillman all studies is 140,180 rows; Study 1 gain–loss only is 24,420. NFL counts are expert plus novice predictions. Thurstonian beliefs and crowd-majority files are rankings or problem-level counts, not sequential trials. Take-the-best environments have no human choices. Murdock (1962) and the RAVLT amyloid extract are omitted. Source: `CATALOG.csv`.
 
-## Related repositories
-
-These datasets live in separate repositories and are not copied here.
+## Other data available from project-specific github repositories
 
 | Repository | Contents |
 |------------|----------|
@@ -112,7 +110,6 @@ These datasets live in separate repositories and are not copied here.
 | [intertemporalChoice](https://github.com/mdlee/intertemporalChoice) | Delay discounting |
 | [anchoringInTheYears](https://github.com/mdlee/anchoringInTheYears) | Event-year anchoring (Lee & Dang) and Barrera-Lemarchand Experiment 2 |
 | [citizenFrogs](https://github.com/mdlee/citizenFrogs) | Frog identification judgments |
-| [delayedRecognitionSpanTask](https://github.com/mdlee/delayedRecognitionSpanTask) | Marmoset delayed recognition span (choice and response time) |
 
 ## Citation
 
