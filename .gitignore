@@ -2,7 +2,10 @@
 _site/
 .sass-cache/
 
-# Ignore the directory for local files during development
+# Ignore the directory for local files during development.
+# local/retired/ holds the lab page, the Bayesian Cognitive Modeling page,
+# the old code-and-data writeup, and their images. Move those files back
+# to _pages, _includes, and images to publish them again.
 local/
 
 # Ignore the Gemfile that is generated

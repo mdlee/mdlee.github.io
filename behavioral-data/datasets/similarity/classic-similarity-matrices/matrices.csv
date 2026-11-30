@@ -1,0 +1,53 @@
+matrix,n,sigmaEmp,extraVariables,nSubjects,citation
+abstractnumbers.mat,10,,,,"Shepard, Kilpatrick, and Cunningham (1975), judgments of the numbers 0-9"
+animalnames11.mat,21,0.18471621,sall,14,Unpublished judgments collected by Michael Lee; 21 animal names on an 11-point scale
+animalnames5.mat,21,0.16409864,sall,14,Unpublished judgments collected by Michael Lee; 21 animal names on a 5-point scale
+animalpictures11.mat,21,0.18561495,sall,14,Unpublished judgments collected by Michael Lee; 21 animal pictures on an 11-point scale
+animalpictures5.mat,21,0.15503139,sall,14,Unpublished judgments collected by Michael Lee; 21 animal pictures on a 5-point scale
+auditory.mat,35,,,,"Kuennapas and Janson (1969), auditory confusions of letters (excluding o) and the digits 0-9"
+bankwiring.mat,14,,,,"Roethlisberger and Dickson (1939), a sociologist's judgment of 14 bank wiring workers"
+birds_romney.mat,21,0.39958858,,,"Romney, Brewer, and Batchelder (1993), 21 bird names"
+bodies_viken.mat,24,0.24352979,,,Supplied by Mark Steyvers; 24 bodies varying in affect and body size
+cartoonfaces.mat,10,0.16038847,shortlabs,,"Navarro and Lee (2004; 2002), 10 cartoon faces"
+clothing2_romney.mat,21,0.4689311,,,"Romney, Brewer, and Batchelder (1993), a second set of 21 clothing names"
+clothing_romney.mat,21,0.32081297,,,"Romney, Brewer, and Batchelder (1993), 21 clothing names"
+colour.mat,14,,,,"Ekman (1954), judgments of 14 colours specified by wavelength. The older page called this colours.mat"
+congress.mat,15,,,,"Romesburg (1984), voting of members of congress on environmental bills. The file has 15 objects; the older page said 14"
+countriesdis.mat,16,0.24,,,"Navarro and Lee (2004; 2002), 16 countries, dissimilarity instructions"
+countriessim.mat,16,0.22,,,"Navarro and Lee (2004; 2002), 16 countries, similarity instructions"
+country_robinsonhefner.mat,17,0.3405,,,"Robinson and Hefner (1967), judgments of 17 countries"
+dotpatterns.mat,17,,,,"Glushko (1975), judgments of 17 dot patterns"
+druguse.mat,13,,,,"Huba, Wingard, and Bentler (1981), reported adolescent use of 13 drug types"
+faces11.mat,25,0.22221502,sall,14,Unpublished judgments collected by Michael Lee; 25 faces on an 11-point scale
+faces5.mat,25,0.18172485,sall,14,Unpublished judgments collected by Michael Lee; 25 faces on a 5-point scale
+faces_busey.mat,60,0.089163272,,,Supplied by Mark Steyvers; 60 faces
+faces_steyvers.mat,7,0.14040173,,,Supplied by Mark Steyvers; 7 morphed faces
+fish_romney.mat,21,0.42023682,,,"Romney, Brewer, and Batchelder (1993), 21 fish names"
+flowerpots.mat,16,,,,"Gati and Tversky (1982), judgments of 16 drawings of flowerpots"
+fruit2_romney.mat,21,0.3862821,,,"Romney, Brewer, and Batchelder (1993), a second set of 21 fruit names"
+fruit_romney.mat,21,0.31631445,,,"Romney, Brewer, and Batchelder (1993), 21 fruit names"
+fruits.mat,21,,,,"Tversky and Hutchinson (1986), judgments of 21 fruits"
+furniture2_romney.mat,21,0.35291478,,,"Romney, Brewer, and Batchelder (1993), a second set of 21 furniture names"
+furniture_romney.mat,21,0.32286094,,,"Romney, Brewer, and Batchelder (1993), 21 furniture names"
+kinship_kimrosenberg.mat,15,0.091268086,raws stds,,"Rosenberg and Kim (1975), 15 kinship terms. The older page called this kinship_rosenbergkim.mat. Also stores raws and stds"
+letters.mat,26,,,,"Gibson, Osser, Schiff, and Smith (1963), kindergarten confusions among 26 capital letters"
+lines_cohen.mat,9,0.16338884,,,Supplied by Mark Steyvers; 9 lines of different lengths
+morseall.mat,36,,,,"Rothkopf (1957), confusions among Morse code numerals and letters"
+morsenumbers.mat,10,,,,"Rothkopf (1957), confusions among Morse code numerals"
+nonsense_romney.mat,21,0.39036633,,,"Romney, Brewer, and Batchelder (1993), 21 semantically unrelated words"
+phonemes.mat,16,,,,"Miller and Nicely (1955), auditory confusions among 16 consonant phonemes"
+rectangle_kruschke.mat,8,0.125,,,"Kruschke (1993), 8 rectangles with interior line segments. The older page called this rectangles_kruschke.mat"
+risks.mat,18,,,,"Johnson and Tversky (1984), judgments of 18 risks"
+sizeangle_treat.mat,9,0.12184116,,,Supplied by Mark Steyvers; 9 shapes varying in size and angle
+sport_romney.mat,21,0.3484509,,,"Romney, Brewer, and Batchelder (1993), 21 sport names"
+texturebrodatz_heaps.mat,30,0.30264469,,,"Heaps and Handel (1999), 30 Brodatz textures"
+texturemit_heaps.mat,24,0.22243593,,,"Heaps and Handel (1999), 24 MIT textures"
+textures.mat,22,,,,Included in the original archive without a separate note on the old web page
+tools_romney.mat,21,0.39291268,,,"Romney, Brewer, and Batchelder (1993), 21 tool names"
+toys_romney.mat,21,0.33893836,,,"Romney, Brewer, and Batchelder (1993), 21 toy names"
+vegetables2_romney.mat,21,0.3859395,,,"Romney, Brewer, and Batchelder (1993), a second set of 21 vegetable names"
+vegetables_romney.mat,21,0.41214576,,,"Romney, Brewer, and Batchelder (1993), 21 vegetable names"
+vehicles2_romney.mat,21,0.31395921,,,"Romney, Brewer, and Batchelder (1993), a second set of 21 vehicle names"
+vehicles_romney.mat,21,0.32068799,,,"Romney, Brewer, and Batchelder (1993), 21 vehicle names"
+weapons2_romney.mat,21,0.31222044,,,"Romney, Brewer, and Batchelder (1993), a second set of 21 weapon names"
+weapons_romney.mat,21,0.27085952,,,"Romney, Brewer, and Batchelder (1993), 21 weapon names"

@@ -3,14 +3,8 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Lab"
-    url: /lab/
-
-  - title: "Bayesian Cognitive Modeling"
-    url: /bayesian-cognitive-modeling/
-
-  - title: "Code and data"
-    url: /code-and-data/
+  - title: "Behavioral Data Repository"
+    url: /behavioral-data/
 
   - title: "CV"
     url: /cv/
