@@ -37,3 +37,45 @@
     "layout/sidebar",
     "layout/json_cv"
 ;
+
+.pub-id {
+  display: inline-block;
+  margin-right: 0.35em;
+  padding: 0.05em 0.4em 0.08em;
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  vertical-align: 0.12em;
+  color: var(--global-text-color-light);
+  background: var(--global-footer-bg-color);
+  border: 1px solid var(--global-dark-border-color);
+  border-radius: 3px;
+}
+
+.pub-index a.pub-title {
+  font-weight: 600;
+}
+
+button.pub-tag,
+a.pub-tag {
+  display: inline-block;
+  margin: 0 0.3em 0.15em 0;
+  padding: 0.05em 0.5em;
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+  vertical-align: 0.1em;
+  color: var(--global-text-color);
+  background: var(--global-footer-bg-color);
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+button.pub-tag:hover,
+a.pub-tag:hover {
+  color: var(--global-link-color-hover);
+  border-color: var(--global-link-color);
+}

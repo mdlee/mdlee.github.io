@@ -1,0 +1,14 @@
+{% assign years = pool | map: "year" | uniq | sort | reverse %}
+{% for y in years %}
+  {% assign group = pool | where: "year", y %}
+  {% assign books = group | where: "pub_type", "book" | sort: "number_index" | reverse %}
+  {% assign journals = group | where: "pub_type", "journal" | sort: "number_index" | reverse %}
+  {% assign conferences = group | where: "pub_type", "conference" | sort: "number_index" | reverse %}
+  {% assign chapters = group | where: "pub_type", "chapter" | sort: "number_index" | reverse %}
+  {% assign rest = group | where_exp: "p", "p.pub_type == 'report' or p.pub_type == 'other'" | sort: "number_index" | reverse %}
+  {% for p in books %}{% include publication-index-item.html %}{% endfor %}
+  {% for p in journals %}{% include publication-index-item.html %}{% endfor %}
+  {% for p in conferences %}{% include publication-index-item.html %}{% endfor %}
+  {% for p in chapters %}{% include publication-index-item.html %}{% endfor %}
+  {% for p in rest %}{% include publication-index-item.html %}{% endfor %}
+{% endfor %}

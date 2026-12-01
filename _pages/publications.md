@@ -5,13 +5,12 @@ permalink: /publications/
 author_profile: true
 ---
 
-Papers are listed once, newest first. In-press papers are at the top. The title opens the citation and the rest of the links. The numbered chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
+Papers are listed once, newest year first. In-press papers are at the top. Within a year the order is books, journal articles, conference papers, chapters, then the rest, and higher numbers come first. The title opens the citation and the rest of the links. The numbered chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
 
 <style>
 .pub-filters { margin: 1em 0 1.4em; }
 .pub-filters button { margin: 0 0.35em 0.35em 0; }
 .pub-filters button[aria-pressed="true"] { font-weight: bold; }
-.pub-topics { color: #666; }
 </style>
 
 <div class="pub-filters">
@@ -28,15 +27,11 @@ Papers are listed once, newest first. In-press papers are at the top. The title 
   <button type="button" data-topic="commentaries">Commentaries and other</button>
 </div>
 
-{% assign inpress = site.publications | where: "status", "in-press" | sort: "date" | reverse %}
-{% assign published = site.publications | where: "status", "published" | sort: "date" | reverse %}
 <ul class="pub-index">
-{% for p in inpress %}
-{% include publication-index-item.html %}
-{% endfor %}
-{% for p in published %}
-{% include publication-index-item.html %}
-{% endfor %}
+{% assign pool = site.publications | where: "status", "in-press" %}
+{% include publication-year-groups.html %}
+{% assign pool = site.publications | where: "status", "published" %}
+{% include publication-year-groups.html %}
 </ul>
 
 {% assign submitted = site.publications | where: "status", "submitted" | sort: "title" %}
@@ -54,6 +49,14 @@ Papers are listed once, newest first. In-press papers are at the top. The title 
   var buttons = document.querySelectorAll(".pub-filters button");
   var rows = document.querySelectorAll("[data-topics]");
   var submittedBlock = document.getElementById("pub-submitted");
+  function known(topic) {
+    if (topic === "all" || topic === "submitted") return true;
+    if (document.querySelector('.pub-filters button[data-topic="' + topic + '"]')) return true;
+    for (var i = 0; i < rows.length; i++) {
+      if ((rows[i].getAttribute("data-topics") || "").split(/\s+/).indexOf(topic) !== -1) return true;
+    }
+    return false;
+  }
   function apply(topic) {
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", button.getAttribute("data-topic") === topic ? "true" : "false");
@@ -67,19 +70,24 @@ Papers are listed once, newest first. In-press papers are at the top. The title 
       submittedBlock.style.display = (topic === "all" || topic === "submitted") ? "" : "none";
     }
   }
+  function choose(topic) {
+    if (window.history && history.replaceState) {
+      history.replaceState(null, "", topic === "all" ? location.pathname + location.search : "#" + topic);
+    }
+    apply(topic);
+  }
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
-      var topic = button.getAttribute("data-topic");
-      if (window.history && history.replaceState) {
-        history.replaceState(null, "", topic === "all" ? location.pathname + location.search : "#" + topic);
-      }
-      apply(topic);
+      choose(button.getAttribute("data-topic"));
+    });
+  });
+  document.querySelectorAll(".pub-tag").forEach(function (tag) {
+    tag.addEventListener("click", function () {
+      choose(tag.getAttribute("data-topic"));
     });
   });
   var initial = (location.hash || "#all").replace("#", "");
-  if (!document.querySelector('.pub-filters button[data-topic="' + initial + '"]')) {
-    initial = "all";
-  }
+  if (!known(initial)) initial = "all";
   apply(initial);
 })();
 </script>

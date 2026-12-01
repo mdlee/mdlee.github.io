@@ -39,6 +39,22 @@
 {% endfor %}
 </ul>
 
+{% assign cv_reports = site.publications | where: "pub_type", "report" | sort: "number_index" %}
+<h3>Research reports</h3>
+<ul class="cv-pubs">
+{% for p in cv_reports %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>
+
+{% assign cv_other = site.publications | where: "pub_type", "other" | sort: "number_index" %}
+<h3>Other</h3>
+<ul class="cv-pubs">
+{% for p in cv_other %}
+<li>{% include cv-publication-item.html %}</li>
+{% endfor %}
+</ul>
+
 {% assign cv_submitted = site.publications | where: "status", "submitted" | sort: "title" %}
 <h3>Submitted</h3>
 <ul class="cv-pubs">
