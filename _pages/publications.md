@@ -5,7 +5,7 @@ permalink: /publications/
 author_profile: true
 ---
 
-Papers are listed once, newest year first. In-press papers are at the top. Within a year the order is books, journal articles, conference papers, chapters, then the rest, and higher numbers come first. The title opens the citation and the rest of the links. The numbered chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
+Papers are listed once, newest year first. In-press papers are at the top. Within a year the order is books, journal articles, conference papers, chapters, then the rest, and higher numbers come first. The title opens the paper’s page, where its J, C, or other label is shown. The chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
 
 <style>
 .pub-filters { margin: 1em 0 1.4em; }

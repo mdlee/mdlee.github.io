@@ -55,6 +55,21 @@
 
 .pub-index a.pub-title {
   font-weight: 600;
+  color: #1a4a7c;
+}
+
+.pub-index a.pub-title:hover,
+.pub-index a.pub-title:focus {
+  color: #0f2f54;
+}
+
+html[data-theme="dark"] .pub-index a.pub-title {
+  color: #9ec0e6;
+}
+
+html[data-theme="dark"] .pub-index a.pub-title:hover,
+html[data-theme="dark"] .pub-index a.pub-title:focus {
+  color: #d3e4f5;
 }
 
 button.pub-tag,
