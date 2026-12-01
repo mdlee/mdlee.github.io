@@ -18,4 +18,6 @@ links:
   url: https://drive.google.com/file/d/12Qy3Zu0YRJvFmWVBKMIZ04wYuP5O2sJg/view?usp=sharing
 - label: medrxiv
   url: https://www.medrxiv.org/content/10.1101/2020.03.03.20030478v1
+abstract: |
+  Depression is a debilitating disorder with high prevalence and socioeconomic cost, but the central processes that are altered during depressive states remain largely elusive. Here, we build on recent findings in macaques that indicate a direct causal relationship between pupil dilation and anterior cingulate cortex mediated arousal during anticipation of reward. Using pupillometry and concurrent fMRI in a sample of unmedicated participants diagnosed with major depression and healthy controls, we observed reduced pupil dilation during reward anticipation in depressed participants with acute symptomatology. We further observed that individual differences in arousal during reward anticipation track the load and impact of depressive symptoms, a correlation that we replicated in a second sample of unmedicated depressed participants. Moreover, these group differences and correlations were mirrored at the neural level. The upregulation and maintenance of arousal during reward anticipation is a translational and well-traceable process that could prove a promising gateway to a physiologically informed patient stratification.
 ---

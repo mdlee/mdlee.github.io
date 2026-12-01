@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: https://webfiles.uci.edu/mdlee/lee2000importance.pdf
+abstract: |
+  MacGregor and Ormerod (1996) have presented results purporting to show that human performance on visually presented traveling salesman problems, as indexed by a measure of response uncertainty, is strongly determined by the number of points in the stimulus array falling inside the convex hull, as distinct from the total number of points. It is argued that this conclusion is artifactually determined by their constrained procedure for stimulus construction, and, even if true, would be limited to arrays with fewer than around 50 points.
 ---

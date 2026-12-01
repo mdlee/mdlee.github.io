@@ -18,4 +18,6 @@ links:
   url: https://drive.google.com/file/d/1vUZPmmXFGaKGEgZArMytKuHfPrkgTozi/view?usp=sharing
 - label: doi
   url: https://doi.org/10.3758/s13428-024-02479-0
+abstract: |
+  We develop a Bayesian method for aggregating partial ranking data using the Thurstone model. Our implementation is a JAGS graphical model that allows each individual to rank any subset of items, and provides an inference about the latent true ranking of the items and the relative expertise of each individual. We demonstrate the method by analyzing data from new experiments that collected partial ranking data. In one experiment, participants were assigned subsets of items to rank; in the other experiment, participants could choose how many and which items they ranked. We show that our method works effectively for both sorts of partial ranking in applications to US city populations and the chronology of US presidents. We discuss the potential of the method for studying the wisdom of the crowd and other research problems that require aggregating incomplete or partial rankings.
 ---

@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/LeeBBS.pdf
+abstract: |
+  While Tenenbaum and Griffiths impressively consolidate and extend Shepard's research in the areas of stimulus representation and generalization, there is a need for complexity measures to be developed to control the flexibility of their “hypothesis space” approach to representation. It may also be possible to extend their concept learning model to consider the fundamental issue of representational adaptation. [Tenenbaum & Griffiths]
 ---

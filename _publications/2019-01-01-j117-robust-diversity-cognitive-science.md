@@ -16,4 +16,6 @@ topics:
 links:
 - label: osf
   url: https://psyarxiv.com/6bu7s/
+abstract: |
+  The target article on robust modeling (Lee et al.) generated a lot of commentary. In this reply, we discuss some of the common themes in the commentaries; some are simple points of agreement while others are extensions of a practical or abstract nature. We also address a small number of disagreements or confusions.
 ---
