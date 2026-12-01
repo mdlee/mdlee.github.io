@@ -5,7 +5,7 @@ permalink: /publications/
 author_profile: true
 ---
 
-Papers are listed once, newest year first. In-press papers are at the top. Within a year the order is books, journal articles, conference papers, chapters, then the rest, and higher numbers come first. The title opens the paper’s page, where its J, C, or other label is shown. The chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
+Submitted manuscripts are listed first. In-press papers follow, then published papers, newest year first. Within a year the order is books, journal articles, conference papers, chapters, then the rest, and higher numbers come first. The title opens the paper’s page, where its J, C, or other label is shown. The chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
 
 <style>
 .pub-filters { margin: 1em 0 1.4em; }
@@ -27,13 +27,6 @@ Papers are listed once, newest year first. In-press papers are at the top. Withi
   <button type="button" data-topic="commentaries">Commentaries and other</button>
 </div>
 
-<ul class="pub-index">
-{% assign pool = site.publications | where: "status", "in-press" %}
-{% include publication-year-groups.html %}
-{% assign pool = site.publications | where: "status", "published" %}
-{% include publication-year-groups.html %}
-</ul>
-
 {% assign submitted = site.publications | where: "status", "submitted" | sort: "title" %}
 <div id="pub-submitted">
 <h2>Submitted</h2>
@@ -43,6 +36,13 @@ Papers are listed once, newest year first. In-press papers are at the top. Withi
 {% endfor %}
 </ul>
 </div>
+
+<ul class="pub-index">
+{% assign pool = site.publications | where: "status", "in-press" %}
+{% include publication-year-groups.html %}
+{% assign pool = site.publications | where: "status", "published" %}
+{% include publication-year-groups.html %}
+</ul>
 
 <script>
 (function () {
