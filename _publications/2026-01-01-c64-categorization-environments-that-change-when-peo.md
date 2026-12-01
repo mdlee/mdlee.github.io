@@ -2,11 +2,13 @@
 title: Categorization in environments that change when people learn
 collection: publications
 permalink: /publication/c64-categorization-environments-that-change-when-peo
-date: '2026-01-01'
-citation: 'Villarreal, M., Vaday, S., & Lee, M.D. (in press). Categorization in environments that change when people learn. In J. Culbertson, A. Perfors, H. Rabagliati, & V. Ramenzoni (Eds.), Proceedings of the 44th Annual Conference of the Cognitive Science Society. Austin, TX: Cognitive Science Society.'
+date: '2022-07-27'
+citation: 'Villarreal, M., Vaday, S., & Lee, M.D. (2022). Categorization in environments that change when people learn. In J. Culbertson, A. Perfors, H. Rabagliati, & V. Ramenzoni (Eds.), Proceedings of the 44th Annual Conference of the Cognitive Science Society. Austin, TX: Cognitive Science Society.'
 pub_type: conference
-status: in-press
+status: published
 authors_short: Villarreal et al.
+year: 2022
+venue: Proceedings of the 44th Annual Conference of the Cognitive Science Society
 number: C64
 number_index: 64
 topics:

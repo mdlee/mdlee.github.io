@@ -12,6 +12,7 @@ venue: Psychonomic Bulletin & Review
 number: J126
 number_index: 126
 topics:
+- representative
 - memory
 links:
 - label: pdf

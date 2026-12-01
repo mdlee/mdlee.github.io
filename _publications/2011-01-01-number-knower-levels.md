@@ -12,6 +12,7 @@ venue: Cognition
 number: J66
 number_index: 66
 topics:
+- representative
 - representation
 links:
 - label: doi

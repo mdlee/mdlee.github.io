@@ -12,6 +12,7 @@ venue: Decision
 number: J111
 number_index: 111
 topics:
+- representative
 - decision-making
 - strategies
 links:

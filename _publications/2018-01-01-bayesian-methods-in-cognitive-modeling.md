@@ -11,6 +11,7 @@ year: 2018
 number: BC8
 number_index: 8
 topics:
+- representative
 - bayes
 - cognitive-modeling
 links:

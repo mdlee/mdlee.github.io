@@ -16,6 +16,7 @@ Papers are listed once, newest first. In-press papers are at the top. The title 
 
 <div class="pub-filters">
   <button type="button" data-topic="all">All</button>
+  <button type="button" data-topic="representative">Representative</button>
   <button type="button" data-topic="submitted">Submitted</button>
   <button type="button" data-topic="bayes">Bayes</button>
   <button type="button" data-topic="decision-making">Decision making</button>

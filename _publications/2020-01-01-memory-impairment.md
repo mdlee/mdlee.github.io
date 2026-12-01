@@ -12,6 +12,7 @@ venue: Journal of Mathematical Psychology
 number: J119
 number_index: 119
 topics:
+- representative
 - memory
 links:
 - label: pdf

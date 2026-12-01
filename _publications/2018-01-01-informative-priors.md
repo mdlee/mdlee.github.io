@@ -12,6 +12,7 @@ venue: Psychonomic Bulletin & Review
 number: J104
 number_index: 104
 topics:
+- representative
 - bayes
 - cognitive-modeling
 links:

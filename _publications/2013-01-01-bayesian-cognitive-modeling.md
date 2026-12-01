@@ -12,6 +12,7 @@ venue: Cambridge University Press
 number: B1
 number_index: 1
 topics:
+- representative
 - bayes
 - cognitive-modeling
 links:

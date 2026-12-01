@@ -12,6 +12,7 @@ venue: Judgment and Decision Making
 number: J92
 number_index: 92
 topics:
+- representative
 - decision-making
 - strategies
 links:

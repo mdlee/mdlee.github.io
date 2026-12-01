@@ -12,6 +12,7 @@ venue: Psychological Review
 number: J140
 number_index: 140
 topics:
+- representative
 - bayes
 - statistics
 links:
