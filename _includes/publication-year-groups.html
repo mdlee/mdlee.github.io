@@ -5,10 +5,16 @@
   {% assign journals = group | where: "pub_type", "journal" | sort: "number_index" | reverse %}
   {% assign conferences = group | where: "pub_type", "conference" | sort: "number_index" | reverse %}
   {% assign chapters = group | where: "pub_type", "chapter" | sort: "number_index" | reverse %}
-  {% assign rest = group | where_exp: "p", "p.pub_type == 'report' or p.pub_type == 'other'" | sort: "number_index" | reverse %}
+  {% assign reports = group | where: "pub_type", "report" %}
+  {% assign others = group | where: "pub_type", "other" %}
   {% for p in books %}{% include publication-index-item.html %}{% endfor %}
   {% for p in journals %}{% include publication-index-item.html %}{% endfor %}
   {% for p in conferences %}{% include publication-index-item.html %}{% endfor %}
   {% for p in chapters %}{% include publication-index-item.html %}{% endfor %}
-  {% for p in rest %}{% include publication-index-item.html %}{% endfor %}
+  {% for n in (1..30) reversed %}
+    {% assign report_n = reports | where: "number_index", n %}
+    {% assign other_n = others | where: "number_index", n %}
+    {% for p in report_n %}{% include publication-index-item.html %}{% endfor %}
+    {% for p in other_n %}{% include publication-index-item.html %}{% endfor %}
+  {% endfor %}
 {% endfor %}
