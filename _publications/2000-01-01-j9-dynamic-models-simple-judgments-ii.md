@@ -8,7 +8,7 @@ pub_type: journal
 status: published
 authors_short: Vickers and Lee
 year: 2000
-venue: Properties of a Parallel
+venue: "Non-linear Dynamics, Psychology, and Life Sciences"
 number: J9
 number_index: 9
 topics:

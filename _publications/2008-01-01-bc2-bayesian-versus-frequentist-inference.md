@@ -8,6 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Wagenmakers et al.
 year: 2008
+venue: "Practical Evaluation of Informative Hypotheses"
 number: BC2
 number_index: 2
 topics:

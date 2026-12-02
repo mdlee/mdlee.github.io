@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Westfall and Lee
 year: 2021
+venue: "Proceedings of the 43rd Annual Conference of the Cognitive Science Society"
 number: C61
 number_index: 61
 topics:

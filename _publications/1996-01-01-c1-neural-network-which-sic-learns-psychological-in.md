@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Lee
 year: 1996
+venue: "Proceedings of the 1996 Australian New-Zealand Conference on Intelligent Information Systems"
 number: C1
 number_index: 1
 topics:

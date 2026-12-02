@@ -5,8 +5,6 @@ permalink: /publications/
 author_profile: true
 ---
 
-Submitted manuscripts are listed first. In-press papers follow, then published papers, newest year first. Within a year the order is books, journal articles, conference papers, chapters, then the rest, and higher numbers come first. The title opens the paper’s page, where its J, C, or other label is shown. The chronological lists are on the [CV]({{ '/cv/' | relative_url }}#publications).
-
 <style>
 .pub-filters { margin: 1em 0 1.4em; }
 .pub-filters button { margin: 0 0.35em 0.35em 0; }
@@ -37,18 +35,22 @@ Submitted manuscripts are listed first. In-press papers follow, then published p
 </ul>
 </div>
 
+<div id="pub-published">
+<h2>Published</h2>
 <ul class="pub-index">
 {% assign pool = site.publications | where: "status", "in-press" %}
 {% include publication-year-groups.html %}
 {% assign pool = site.publications | where: "status", "published" %}
 {% include publication-year-groups.html %}
 </ul>
+</div>
 
 <script>
 (function () {
   var buttons = document.querySelectorAll(".pub-filters button");
   var rows = document.querySelectorAll("[data-topics]");
   var submittedBlock = document.getElementById("pub-submitted");
+  var publishedBlock = document.getElementById("pub-published");
   function known(topic) {
     if (topic === "all" || topic === "submitted") return true;
     if (document.querySelector('.pub-filters button[data-topic="' + topic + '"]')) return true;
@@ -68,6 +70,9 @@ Submitted manuscripts are listed first. In-press papers follow, then published p
     });
     if (submittedBlock) {
       submittedBlock.style.display = (topic === "all" || topic === "submitted") ? "" : "none";
+    }
+    if (publishedBlock) {
+      publishedBlock.style.display = topic === "submitted" ? "none" : "";
     }
   }
   function choose(topic) {

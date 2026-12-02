@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Guan et al.
 year: 2014
+venue: "Proceedings of the 36th Annual Conference of the Cognitive Science Society"
 number: C54
 number_index: 54
 topics:

@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Malhotra et al.
 year: 2004
+venue: "Proceedings of the 2004 SPE Asia Pacific Oil and Gas Conference and Exhibition"
 number: C13
 number_index: 13
 topics:

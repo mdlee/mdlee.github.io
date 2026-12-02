@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Navarro and Lee
 year: 2002
+venue: "Proceedings of the 24th Annual Conference of the Cognitive Science Society"
 number: C7
 number_index: 7
 topics:

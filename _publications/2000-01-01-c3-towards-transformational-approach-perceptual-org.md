@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Vickers et al.
 year: 2000
+venue: "KES 2000: Proceedings of the Fourth International Conference on Knowledge-Based Intelligent Engineering Systems & Allied Technologies"
 number: C3
 number_index: 3
 topics:

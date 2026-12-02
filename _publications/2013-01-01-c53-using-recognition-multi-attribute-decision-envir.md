@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: van Ravenzwaaij et al.
 year: 2013
+venue: "Proceedings of the 35th Annual Conference of the Cognitive Science Society"
 number: C53
 number_index: 53
 topics:

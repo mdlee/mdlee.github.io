@@ -8,7 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Falmagne and Lee
 year: 2015
-venue: Wright
+venue: "International Encyclopedia of the Social and Behavioral Sciences"
 number: BC6
 number_index: 6
 topics:

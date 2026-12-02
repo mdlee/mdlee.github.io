@@ -8,6 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Lee and Navarro
 year: 2005
+venue: "Advances in Minimum Description Length: Theory and Applications"
 number: BC1
 number_index: 1
 topics:

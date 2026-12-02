@@ -8,6 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Pachur et al.
 year: 2012
+venue: "Cognitive search: Evolution, algorithms, and the brain"
 number: BC5
 number_index: 5
 topics:

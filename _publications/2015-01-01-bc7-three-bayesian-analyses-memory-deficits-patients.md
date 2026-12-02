@@ -8,6 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Lee et al.
 year: 2015
+venue: "Cognitive modeling in perception and memory: A festschrift for Richard M. Shiffrin"
 number: BC7
 number_index: 7
 topics:

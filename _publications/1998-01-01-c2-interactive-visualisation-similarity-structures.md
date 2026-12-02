@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Lee
 year: 1998
+venue: "Proceedings of OZCHI 98"
 number: C2
 number_index: 2
 topics:

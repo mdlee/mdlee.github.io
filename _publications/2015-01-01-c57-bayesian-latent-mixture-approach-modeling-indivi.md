@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Danileiko et al.
 year: 2015
+venue: "Proceedings of the 37th Annual Conference of the Cognitive Science Society"
 number: C57
 number_index: 57
 topics:

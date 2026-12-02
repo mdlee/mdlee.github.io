@@ -8,6 +8,7 @@ pub_type: other
 status: published
 authors_short: Lee
 year: 2018
+venue: "Computational Modeling of Cognition and Behavior"
 number: O7
 number_index: 7
 links:

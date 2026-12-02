@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Navarro and Lee
 year: 2003
+venue: "Advances in Neural Information Processing Systems 15"
 number: C9
 number_index: 9
 topics:

@@ -8,6 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Lee et al.
 year: 2011
+venue: "Heuristics: The Foundations of Adaptive Behavior"
 number: BC3
 number_index: 3
 links:

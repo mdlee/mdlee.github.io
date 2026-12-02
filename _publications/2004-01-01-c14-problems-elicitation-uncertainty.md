@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Welsh et al.
 year: 2004
+venue: "Proceedings of the 80th Annual Technical Conference and Exhibition of the Society of Petroleum Engineers"
 number: C14
 number_index: 14
 topics:

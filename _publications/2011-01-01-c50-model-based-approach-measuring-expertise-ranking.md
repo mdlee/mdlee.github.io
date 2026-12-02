@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Lee et al.
 year: 2011
+venue: "Proceedings of the 33rd Annual Conference of the Cognitive Science Society"
 number: C50
 number_index: 50
 topics:
@@ -15,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/LeeEtAl2011.pdf
+abstract: |
+  We apply a cognitive modeling approach to the problem of measuring expertise on rank ordering tasks. In these tasks, people must order a set of items in terms of a given criterion. Using a cognitive model of behavior on this task that allows for individual differences in knowledge, we are able to infer people's expertise directly from the rankings they provide. We show that our model-based measure of expertise outperforms self-report measures, taken both before and after doing the task, in terms of correlation with the actual accuracy of the answers. Based on these results, we discuss the potential and limitations of using cognitive models in assessing expertise.
 ---

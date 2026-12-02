@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Welsh et al.
 year: 2009
+venue: "Proceedings of the 31st Annual Conference of the Cognitive Science Society"
 number: C33
 number_index: 33
 topics:

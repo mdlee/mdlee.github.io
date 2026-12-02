@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Lee
 year: 2001
+venue: "AI 2001: Advances in Artificial Intelligence"
 number: C4
 number_index: 4
 topics:

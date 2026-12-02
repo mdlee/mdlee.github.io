@@ -3,12 +3,12 @@ title: A Bayesian method for measuring risk propensity in the Balloon Analogue R
 collection: publications
 permalink: /publication/j132-bayesian-method-measuring-risk-propensity-balloo
 date: '2022-01-01'
-citation: Coon, J., & Lee, M.D. (2022). A Bayesian method for measuring risk propensity in the Balloon Analogue Risk Task. Behavior Research Method, 54, 1010-1026.
+citation: Coon, J., & Lee, M.D. (2022). A Bayesian method for measuring risk propensity in the Balloon Analogue Risk Task. Behavior Research Methods, 54, 1010-1026.
 pub_type: journal
 status: published
 authors_short: Coon and Lee
 year: 2022
-venue: Behavior Research Method
+venue: "Behavior Research Methods"
 number: J132
 number_index: 132
 topics:

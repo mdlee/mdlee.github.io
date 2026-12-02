@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Lee and Wetzels
 year: 2010
+venue: "Proceedings of the 32nd Annual Conference of the Cognitive Science Society"
 number: C43
 number_index: 43
 topics:

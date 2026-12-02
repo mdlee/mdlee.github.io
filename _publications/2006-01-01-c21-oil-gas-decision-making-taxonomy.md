@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Mackie et al.
 year: 2006
+venue: "Proceedings of the 2006 SPE Asia Pacific Oil and Gas Conference and Exhibition"
 number: C21
 number_index: 21
 topics:

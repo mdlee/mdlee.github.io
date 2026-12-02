@@ -8,7 +8,7 @@ pub_type: journal
 status: published
 authors_short: Vickers and Lee
 year: 1998
-venue: Non-linear Dynamics
+venue: "Non-linear Dynamics, Psychology, and Life Sciences"
 number: J5
 number_index: 5
 topics:

@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Guan et al.
 year: 2015
+venue: "Proceedings of the 37th Annual Conference of the Cognitive Science Society"
 number: C56
 number_index: 56
 topics:

@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Navarro and Lee
 year: 2005
+venue: "Proceedings of the 2005 IEEE International Symposium on Information Theory"
 number: C18
 number_index: 18
 links:

@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Lee et al.
 year: 2003
+venue: "Proceeding of the Australian Symposium on Information Visualisation"
 number: C8
 number_index: 8
 topics:

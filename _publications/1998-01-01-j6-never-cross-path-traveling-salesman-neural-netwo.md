@@ -8,7 +8,7 @@ pub_type: journal
 status: published
 authors_short: Vickers and Lee
 year: 1998
-venue: Behavior Research
+venue: "Behavior Research Methods, Instruments, & Computers"
 number: J6
 number_index: 6
 topics:

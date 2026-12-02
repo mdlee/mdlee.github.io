@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Navarro et al.
 year: 2008
+venue: "Proceedings of the 30th Annual Conference of the Cognitive Science Society"
 number: C25
 number_index: 25
 topics:
@@ -16,4 +17,6 @@ topics:
 links:
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/NavarroEtAl2008.pdf
+abstract: |
+  We introduce a tractable family of Bayesian generalization functions. The family extends the basic model proposed by Tenenbaum and Griffiths (2001), allowing richer variation in sampling assumptions and prior beliefs. We derive analytic expressions for these generalization functions, and provide an explicit model for experimental data. We then present an experiment that tests the basic model predictions within the core domain of the theory, namely tasks that require people to make inductive judgments about whether some property holds for novel items. Analysis of the results illustrates the importance of describing variations in people's prior beliefs and assumptions about how items are sampled and of having an explicit model for the entire task.
 ---

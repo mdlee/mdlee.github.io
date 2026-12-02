@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Danileiko and Lee
 year: 2016
+venue: "Proceedings of the 38th Annual Conference of the Cognitive Science Society"
 number: C59
 number_index: 59
 topics:

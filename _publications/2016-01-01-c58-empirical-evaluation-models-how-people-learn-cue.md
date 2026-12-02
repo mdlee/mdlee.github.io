@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Mistry et al.
 year: 2016
+venue: "Proceedings of the 38th Annual Conference of the Cognitive Science Society"
 number: C58
 number_index: 58
 topics:

@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Newell and Lee
 year: 2009
+venue: "Proceedings of the 31st Annual Conference of the Cognitive Science Society"
 number: C34
 number_index: 34
 topics:

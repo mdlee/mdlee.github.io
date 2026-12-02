@@ -8,6 +8,7 @@ pub_type: chapter
 status: published
 authors_short: Wagenmakers et al.
 year: 2020
+venue: "The Theory of Statistics in Psychology — Applications, Use and Misunderstandings"
 number: BC9
 number_index: 9
 topics:

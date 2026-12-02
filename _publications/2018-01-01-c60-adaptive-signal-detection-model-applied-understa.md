@@ -8,6 +8,7 @@ pub_type: conference
 status: published
 authors_short: Mistry et al.
 year: 2018
+venue: "Proceedings of the 40th Annual Conference of the Cognitive Science Society"
 number: C60
 number_index: 60
 topics:
