@@ -66,10 +66,8 @@ audio:not([controls]) {
   display: none;
 }
 
-a,
-a:visited {
+a {
   color: var(--global-link-color);
-  text-decoration: none;
 }
 
 /* Apply focus state */
