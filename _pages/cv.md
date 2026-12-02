@@ -9,7 +9,7 @@ redirect_from:
 
 The full CV is the PDF linked from the faculty site: [Michael D. Lee, vita](https://drive.google.com/file/d/1BmY-UdMpShN-N3Of788dKFDsw6YVC9j1/view?usp=sharing).
 
-This page is a shorter summary: position, education, appointments, honors, funding, publications, and service. The [publications page]({{ '/publications/' | relative_url }}) lists the same papers newest first, with a page for each paper.
+This page covers position, education, appointments, honors, and funding.
 
 ## Current position
 
@@ -100,71 +100,3 @@ Areas of specialization: computational models of cognition, Bayesian statistics,
 * 2019–2020. *Research contract.* Houston Astros, LLC
 * 2021\. *Cognitive models for improving diagnosis and assessment of memory impairment.* Embic Corporation. $25K
 * 2026\. *Developing a continuous FAST measure of cognitive decline.* Foundations of Memory, Hoag. $20K
-
-{% include cv-publications.html %}
-
-## Service
-
-### Professional societies
-
-* 2005\. Chair of organising committee, Australasian Mathematical Psychology Conference
-* 2005\. Academic program chair, Australasian Experimental Psychology Conference
-* 2007\. Member, organizing committee, Meeting of the Society for Mathematical Psychology
-* 2007–2013. Member of the executive board, Society for Mathematical Psychology
-* 2009–2010. President, Society for Mathematical Psychology
-* 2010–2012. Member, organizing committee, Meeting of the Society for Mathematical Psychology
-* 2024–2025. Member of the advisory board, AI Institute for Societal Decision Making
-* 2026\. Chair, advisory board, AI Institute for Societal Decision Making
-
-### Editorial positions
-
-* 2003–2008. Editorial board, *Cognitive Science*
-* 2003–2010. Editorial board, *Psychonomic Bulletin & Review*
-* 2005–2018. Editorial board, *Journal of Problem Solving*
-* 2008–2010. Action editor, *Cognitive Science*
-* 2009–2014. Action editor, *Journal of Mathematical Psychology*
-* 2009–2021. Editorial board, *Behavior Research Methods*
-* 2010\. Special issue guest editor with Danielle Navarro and Gert Storms, *Formal modeling of natural language concepts*, *Acta Psychologica*
-* 2010\. Special issue guest editor, *Hierarchical Bayesian methods*, *Journal of Mathematical Psychology*
-* 2010–2016. Editorial board, *Psychological Review*
-* 2015–. Action editor, *Judgment and Decision Making*
-* 2018–. Editorial board, *Decision*
-* 2021–2026. Editorial board, *Psychological Review*
-
-### Reviewing
-
-* 2002–. Ad-hoc reviewer, National Science Foundation
-* 2002–2006. Ad-hoc reviewer, Australian National Health and Medical Research Council
-* 2003–. Expert Reviewer of International Standing, Australian Research Council
-* 2007–2012. Ad-hoc reviewer, Air Force Office of Scientific Research
-* 2007–. Reviewer and meta-reviewer, Annual Meeting of the Cognitive Science Society
-* 2009–2010. Grant panel, Measurement Methodology and Statistics, National Science Foundation
-* 2018–2019. Expert external job search assessor, Center for Interacting Minds, Aarhus University
-* 1997–. Ad-hoc journal reviewer, including *Psychological Review*, *Psychological Science*, *Cognitive Science*, *Cognition*, *Journal of Mathematical Psychology*, and *Psychonomic Bulletin & Review*
-
-### University service
-
-* 2002–2003. Chair, Research and development committee, Department of Psychology, University of Adelaide
-* 2002–2003. Member, Executive committee, Department of Psychology, University of Adelaide
-* 2006\. Member, job search committee, Department of Cognitive Sciences
-* 2007–2018. Member, Executive committee, Institute for Mathematical and Behavioral Sciences
-* 2009–2010. Coordinator, Honors psychology program, Department of Cognitive Sciences
-* 2010–2012. Chair, Department of Cognitive Sciences
-* 2015\. Member, job search committee, Department of Cognitive Sciences
-* 2017\. Chair, job search committee, Department of Cognitive Sciences
-* 2017–2022. Undergraduate director, Bachelor of Cognitive Sciences
-* 2018\. Interim Associate Dean for Undergraduate Studies, School of Social Sciences
-* 2018–2020. Member, Council on Academic Personnel
-* 2020\. Member, job search committee for Dean of the School of Social Ecology
-* 2022\. Member, evaluation committee for Dean of the School of Social Sciences
-* 2024\. Member, Academic Planning Group
-* 2024\. Chair, job search committee, Department of Cognitive Sciences
-* 2026\. Member, Reserve Council on Academic Personnel
-
-### Community service, media, and outreach
-
-* 2007\. *Air Force gives UC Irvine $456,000 to study how people make decisions*, *OC Register*, [article](https://www.ocregister.com/2007/04/03/uc-irvine-2/)
-* 2015\. Interview, *Psychological Research Stories*, [podcast](http://methodologyforpsychology.org/dr-michael-lee-on-evidence-for-and-against-a-simple-interpretation-of-the-less-is-more-effect/)
-* 2018\. Interview, *The Bayes Factor*, [podcast](https://sites.tufts.edu/hilab/series/the-bayes-factor/)
-* 2020\. Judge for the ENVISION science competition, Women in STEM initiative
-* 2022\. Interview, MINDCORE “Interviews with Scientists”, University of Pennsylvania, [link](https://mindcore.sas.upenn.edu/2022/04/22/michael-lee-phd/)
