@@ -8,9 +8,7 @@ redirect_from:
   - /similarity-data/
 ---
 
-Trial-level human behavioral data, mostly from studies associated with my lab, as CSV. Each dataset has a README with the task, the columns, and the citation to use. Cite that paper if you use a dataset. A pointer to this page is enough if you use several.
-
-The similarity matrices that used to be posted on their own are in the [classic similarity matrices]({{ '/behavioral-data/datasets/similarity/classic-similarity-matrices/README.md' | relative_url }}) folder, as the original MATLAB files plus a long-form `pairs.csv`.
+Trial-level human behavioral data, mostly from studies associated with my lab, as CSV. Each dataset has a README with the task, the columns, and the citation to use. The similarity matrices that used to be posted on their own are in the [classic similarity matrices]({{ '/behavioral-data/datasets/similarity/classic-similarity-matrices/README.md' | relative_url }}) folder.
 
 ![Number of trials in each dataset]({{ '/behavioral-data/figures/trial-counts.svg' | relative_url }})
 
