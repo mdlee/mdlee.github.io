@@ -16,7 +16,7 @@ topics:
 - cognitive-modeling
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/SteingroeverPachurSmiraLee_Bayesian%20Analyses%20for%20Group%20Differences%20in%20IGT%20Performance.pdf
+  url: https://mdlee.github.io/files/papers/J107.pdf
 - label: supplement
   url: https://webfiles.uci.edu/mdlee/Appendix.pdf
 abstract: |

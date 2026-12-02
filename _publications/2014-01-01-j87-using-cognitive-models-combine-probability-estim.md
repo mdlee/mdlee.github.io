@@ -15,7 +15,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/LeeDanileiko2014.pdf
+  url: https://mdlee.github.io/files/papers/J87.pdf
 - label: data1
   url: https://webfiles.uci.edu/mdlee/GenKnowledgeProbs.xlsx
 - label: data2

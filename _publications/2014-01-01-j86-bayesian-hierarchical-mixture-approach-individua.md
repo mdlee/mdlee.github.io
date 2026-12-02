@@ -16,9 +16,7 @@ topics:
 - cognitive-modeling
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/BartlemaEtAl2013.pdf
+  url: https://drive.google.com/file/d/1WiNAfC9touo_jY7sAMHLWA-avZP3MnJW/view?usp=sharing
 - label: code
   url: https://osf.io/37d6q/
-- label: pdf
-  url: https://drive.google.com/file/d/1WiNAfC9touo_jY7sAMHLWA-avZP3MnJW/view?usp=sharing
 ---

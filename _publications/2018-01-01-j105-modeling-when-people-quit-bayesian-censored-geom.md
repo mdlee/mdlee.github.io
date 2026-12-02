@@ -16,7 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/OkadaEtAl2018.pdf
+  url: https://mdlee.github.io/files/papers/J105.pdf
 - label: osf
   url: https://osf.io/v6x8b/
 abstract: |

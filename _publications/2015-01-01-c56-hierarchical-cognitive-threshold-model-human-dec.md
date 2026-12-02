@@ -16,9 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/GuanEtAl2015.pdf
+  url: https://cidlab.com/prints/guan2015hierarchical.pdf
 - label: supplement
   url: https://osf.io/vga6n/
-- label: pdf
-  url: https://cidlab.com/prints/guan2015hierarchical.pdf
 ---

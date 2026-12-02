@@ -15,7 +15,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/LeeSteyversMiller2014.pdf
+  url: https://mdlee.github.io/files/papers/J88.pdf
 - label: supplementary material
   url: https://webfiles.uci.edu/mdlee/Appendix%20S1.pdf
 - label: data

@@ -16,7 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/GuanLee2008.pdf
+  url: https://mdlee.github.io/files/papers/J106.pdf
 - label: pdf
   url: https://drive.google.com/file/d/1OuA-2A0TEnNE5zVwNNjCtnxUEUcltkaA/view?usp=sharing
 ---

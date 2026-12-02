@@ -17,7 +17,7 @@ topics:
 - strategies
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/jdm14821.pdf
+  url: https://mdlee.github.io/files/papers/J92.pdf
 - label: data and code
   url: https://osf.io/8b3hf/
 - label: link

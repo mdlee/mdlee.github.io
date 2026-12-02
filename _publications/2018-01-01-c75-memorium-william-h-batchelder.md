@@ -14,7 +14,7 @@ links:
 - label: link
   url: https://senate.universityofcalifornia.edu/in-memoriam/files/bill-batchelder.html
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/InMemoriam_WilliamBatchelder.pdf?uniq=fdip6t
+  url: https://mdlee.github.io/files/papers/O6.pdf
 - label: chess endgame study
   url: https://webfiles.uci.edu/mdlee/endgameStudy.pdf?uniq=fdiq85
 ---

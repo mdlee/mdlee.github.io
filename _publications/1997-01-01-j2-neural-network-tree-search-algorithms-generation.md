@@ -15,5 +15,5 @@ topics:
 - memory
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/lee1997neural.pdf
+  url: https://mdlee.github.io/files/papers/J2.pdf
 ---

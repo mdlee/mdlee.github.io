@@ -15,5 +15,5 @@ topics:
 - representation
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/lee1997connectionist.pdf
+  url: https://mdlee.github.io/files/papers/J1.pdf
 ---

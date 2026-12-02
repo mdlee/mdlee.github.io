@@ -16,7 +16,7 @@ topics:
 - statistics
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/WagenmakersEtAl2016.pdf
+  url: https://mdlee.github.io/files/papers/J98.pdf
 - label: osf
   url: https://osf.io/dpshk/
 abstract: |

@@ -13,5 +13,5 @@ number: O7
 number_index: 7
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/LeeInVivo.pdf?uniq=fe8jrx
+  url: https://mdlee.github.io/files/papers/O7.pdf
 ---

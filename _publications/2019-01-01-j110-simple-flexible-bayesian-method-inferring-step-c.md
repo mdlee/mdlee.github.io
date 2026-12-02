@@ -16,7 +16,7 @@ topics:
 - methods
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/Lee2018StepChange.pdf
+  url: https://mdlee.github.io/files/papers/J110.pdf
 - label: osf
   url: https://osf.io/mw3u2/
 abstract: |

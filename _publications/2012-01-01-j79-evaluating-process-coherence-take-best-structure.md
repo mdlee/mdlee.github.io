@@ -15,6 +15,8 @@ topics:
 - decision-making
 - strategies
 links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/J79.pdf
 - label: link
   url: http://journal.sjdm.org/vol7.4.html
 ---

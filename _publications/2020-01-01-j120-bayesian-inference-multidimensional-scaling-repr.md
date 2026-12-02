@@ -14,6 +14,8 @@ number_index: 120
 topics:
 - representation
 links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/J120.pdf
 - label: osf
   url: https://osf.io/82g3r/
 - label: sharedIt

@@ -15,5 +15,5 @@ topics:
 - memory
 links:
 - label: pdf
-  url: https://webfiles.uci.edu/mdlee/DID.pdf
+  url: https://mdlee.github.io/files/papers/BC7.pdf
 ---
