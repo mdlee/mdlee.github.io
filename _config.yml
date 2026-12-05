@@ -29,7 +29,8 @@ author:
   location         : "Irvine, California"
   employer         : "University of California, Irvine"
   uri              : "https://mdlee.github.io/"
-  email            : "mdlee@uci.edu" 
+  email            : "mdlee@uci.edu"
+  cv               : "/files/cv.pdf"
 
   # Academic websites
   academia         : # URL
