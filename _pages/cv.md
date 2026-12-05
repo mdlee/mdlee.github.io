@@ -24,8 +24,6 @@ Areas of specialization: computational models of cognition, Bayesian statistics,
 
 ## Appointments held
 
-* 2026–. Honorary Professor of Linguistics, Cognitive Science, and Semiotics, Aarhus University
-* 2024–2026. Chancellor's Fellow, University of California, Irvine
 * 2010–. Full Professor, Department of Cognitive Sciences, University of California, Irvine
 * 2007–2009. Associate Professor, Department of Cognitive Sciences, University of California, Irvine
 * 2006–2007. Assistant Professor, Department of Cognitive Sciences, University of California, Irvine
