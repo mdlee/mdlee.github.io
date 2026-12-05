@@ -9,3 +9,6 @@ main:
   # Hidden for now; CV is in the sidebar. Uncomment to restore the tab:
   # - title: "CV"
   #   url: /cv/
+
+  - title: "Contact"
+    url: /contact/
