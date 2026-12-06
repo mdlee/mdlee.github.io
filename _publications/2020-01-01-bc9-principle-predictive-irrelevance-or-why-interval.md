@@ -15,6 +15,8 @@ topics:
 - bayes
 - statistics
 links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/BC9.pdf
 - label: osf
   url: https://psyarxiv.com/rqnu5/
 abstract: |

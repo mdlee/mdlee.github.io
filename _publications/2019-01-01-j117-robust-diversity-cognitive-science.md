@@ -14,6 +14,8 @@ number_index: 117
 topics:
 - commentaries
 links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/J117.pdf
 - label: osf
   url: https://psyarxiv.com/6bu7s/
 abstract: |
