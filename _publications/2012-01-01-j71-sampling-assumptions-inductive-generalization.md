@@ -16,7 +16,7 @@ topics:
 - categorization
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1y75sN2YuGnOi101yd6MXMhak5_XDKL2P/view?usp=sharing
+  url: /files/papers/J71.pdf
 - label: data
   url: https://github.com/djnavarro/generalisation2012
 abstract: |

@@ -16,7 +16,7 @@ topics:
 - cognitive-modeling
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/LeeNewell2011.pdf
+  url: /files/papers/J74.pdf
 - label: code
   url: http://www.socsci.uci.edu/%7Emdlee/LeeNewell2011_Code.zip
 abstract: |

@@ -16,7 +16,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1rotvf2v8oXYFIHwjnr9-AAZ8qn-Rn9w2/view?usp=sharing
+  url: /files/papers/J147.pdf
 - label: doi
   url: https://doi.org/10.1177/09637214241264292
 abstract: |
