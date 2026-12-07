@@ -16,7 +16,7 @@ topics:
 - statistics
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/IversonEtAl2008_Agony.pdf
+  url: https://mdlee.github.io/files/papers/J49.pdf
 abstract: |
   In 2005 Psychological Science, the flagship journal of the Association for Psychological Science, began their current practice of asking contributors to compute the statistic prep in lieu of the traditional p-value. In a polemic comprising five Fits we argue that prep is misnamed, commonly miscalculated, misapplied outside a narrow scope, and its large variability often produces values that invite mistrust and mislead the interpretation of data.
 ---

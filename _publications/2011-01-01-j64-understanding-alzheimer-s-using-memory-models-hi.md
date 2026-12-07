@@ -15,7 +15,7 @@ topics:
 - memory
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/PooleyEtAl2011JMP.pdf
+  url: https://mdlee.github.io/files/papers/J64.pdf
 abstract: |
   The study of human episodic memory is a topic that interests cognitive and mathematical psychologists as well as clinicians interested in the diagnosis and assessment of Alzheimer's disease and related disorders (ADRD). In this paper, we use simple cognitive models for the recognition and recall tasks typically applied in clinical assessments of ADRD to study memory performance in ADRD patients. Our models make use of hierarchical Bayesian methods as a way to model individual differences in patient performance and to facilitate the modeling of performance changes that occur during multiple recall tasks. We show how the models are able to account for different aspects of patient performance, and also discuss some of the predictive capabilities of the model. We conclude with a discussion on the scope to improve on our results by discussing the link between memory theory in psychology and clinical practice.
 ---

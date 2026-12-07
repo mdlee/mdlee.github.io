@@ -16,7 +16,7 @@ topics:
 - sequential-models
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1iPs1SmDE7pJd3APepNXKWR2u2O4E7gDg/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J143.pdf
 - label: doi
   url: https://doi.org/10.1007/s42113-023-00191-4
 abstract: |

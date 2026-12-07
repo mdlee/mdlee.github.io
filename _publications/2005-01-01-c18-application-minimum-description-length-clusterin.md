@@ -13,5 +13,5 @@ number: C18
 number_index: 18
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/navarro_lee_mdl_curves.pdf
+  url: https://mdlee.github.io/files/papers/C18.pdf
 ---

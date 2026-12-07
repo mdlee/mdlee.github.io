@@ -15,7 +15,7 @@ topics:
 - representation
 links:
 - label: pdf
-  url: https://djnavarro.net/papers/2003_hybridsimilarity.pdf
+  url: https://mdlee.github.io/files/papers/C9.pdf
 abstract: |
   This paper develops a new representational model of similarity data that combines continuous dimensions with discrete features. An algorithm capable of learning these representations is described, and a Bayesian model selection approach for choosing the appropriate number of dimensions and features is developed. The approach is demonstrated on a classic data set that considers the similarities between the numbers 0 through 9.
 ---

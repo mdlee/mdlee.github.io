@@ -15,5 +15,5 @@ topics:
 - representation
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/SarneckaLee2008.pdf
+  url: https://mdlee.github.io/files/papers/J50.pdf
 ---

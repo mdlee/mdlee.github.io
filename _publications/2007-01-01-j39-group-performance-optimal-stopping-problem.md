@@ -15,7 +15,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/lee_paradowski.pdf
+  url: https://mdlee.github.io/files/papers/J39.pdf
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/lee_paradowski_note.pdf
 ---

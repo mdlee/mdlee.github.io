@@ -16,7 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1QUel83TIQZeGohf--pyUVd1u0_UU5qbA/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J146.pdf
 - label: osf
   url: https://osf.io/nve5b/overview
 abstract: |

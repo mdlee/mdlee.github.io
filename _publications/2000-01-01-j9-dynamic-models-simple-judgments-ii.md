@@ -16,5 +16,5 @@ topics:
 - sequential-models
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/vickers_lee_ndpls2.pdf
+  url: https://mdlee.github.io/files/papers/J9.pdf
 ---

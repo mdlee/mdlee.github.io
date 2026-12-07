@@ -15,5 +15,5 @@ topics:
 - memory
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/MaguireEtAl2010.pdf
+  url: https://mdlee.github.io/files/papers/J57.pdf
 ---

@@ -16,7 +16,7 @@ topics:
 - strategies
 links:
 - label: pdf
-  url: https://drive.google.com/open?id=1kJkwjaTYwdDEBlzGaMnZZaIci0A_rmKQ
+  url: https://mdlee.github.io/files/papers/J125.pdf
 - label: sharedIt
   url: https://rdcu.be/b8KoB
 - label: git

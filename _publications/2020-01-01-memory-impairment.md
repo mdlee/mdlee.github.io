@@ -16,5 +16,5 @@ topics:
 - memory
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1NHml_YUsnpbUaqFhu0h8EiLeJCx6q403/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J119.pdf
 ---

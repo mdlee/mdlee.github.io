@@ -16,5 +16,5 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/SteyversEtAl2009.PDF
+  url: https://mdlee.github.io/files/papers/J48.pdf
 ---

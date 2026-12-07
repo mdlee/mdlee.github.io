@@ -16,7 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/LeeEtAl2011CSR.pdf
+  url: https://mdlee.github.io/files/papers/J62.pdf
 - label: data
   url: https://osf.io/26m4z/
 abstract: |

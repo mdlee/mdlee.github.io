@@ -16,7 +16,7 @@ topics:
 - categorization
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1X6JM1s_M-vcjZJukxkvTs3Cioda-J6m5/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J150.pdf
 - label: psyarxiv
   url: https://osf.io/preprints/psyarxiv/76g4d/
 - label: doi

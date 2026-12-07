@@ -15,7 +15,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: http://journal.sjdm.org/17/17406/jdm17406.pdf
+  url: https://mdlee.github.io/files/papers/J101.pdf
 - label: osf
   url: https://osf.io/3t3fp/
 - label: link

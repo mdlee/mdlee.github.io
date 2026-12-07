@@ -16,7 +16,7 @@ topics:
 - categorization
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1N-tu-kVn6p9KjMpe4kat8rRC6PSLTlbX/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/BC10.pdf
 - label: osf
   url: https://osf.io/sbgkw/
 - label: doi

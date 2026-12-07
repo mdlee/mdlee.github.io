@@ -15,7 +15,7 @@ topics:
 - representation
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/lee_pincombe_welsh_document.PDF
+  url: https://mdlee.github.io/files/papers/C15.pdf
 - label: data
   url: https://webfiles.uci.edu/mdlee/LeePincombeWelsh.zip
 abstract: |

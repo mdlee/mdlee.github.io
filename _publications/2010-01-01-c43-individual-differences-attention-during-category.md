@@ -16,5 +16,5 @@ topics:
 - cognitive-modeling
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/LeeWetzels2010.pdf
+  url: https://mdlee.github.io/files/papers/C43.pdf
 ---

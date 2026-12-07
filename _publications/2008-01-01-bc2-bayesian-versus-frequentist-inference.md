@@ -16,7 +16,7 @@ topics:
 - statistics
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/WagenmakersEtAl2008.pdf
+  url: https://mdlee.github.io/files/papers/BC2.pdf
 abstract: |
   Throughout this book, the topic of order restricted inference is dealt with almost exclusively from a Bayesian perspective. Some readers may wonder why the other main school for statistical inference – frequentist inference – has received so little attention here. Isn’t it true that in the field of psychology, almost all inference is frequentist inference?
 ---

@@ -15,7 +15,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/LeeEtAl2010b.pdf
+  url: https://mdlee.github.io/files/papers/J65.pdf
 - label: accompanying technical note
   url: http://www.socsci.uci.edu/%7Emdlee/LeeEtAl2010b_TN.pdf
 - label: data

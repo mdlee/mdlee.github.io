@@ -15,7 +15,7 @@ topics:
 - memory
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/107eHAkyDWPwm5kKIV0C3aWwjzXHBtsZB/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J138.pdf
 - label: osf
   url: http://(https://osf.io/t3jr6/
 abstract: |

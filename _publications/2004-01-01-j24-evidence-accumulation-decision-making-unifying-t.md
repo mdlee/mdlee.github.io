@@ -16,7 +16,7 @@ topics:
 - strategies
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/lee_cummins.pdf
+  url: https://mdlee.github.io/files/papers/J24.pdf
 - label: data
   url: https://osf.io/d5cgp/
 abstract: |

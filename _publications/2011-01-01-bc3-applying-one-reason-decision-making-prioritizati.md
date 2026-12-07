@@ -13,5 +13,5 @@ number: BC3
 number_index: 3
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/lee_loughlin_lundberg_ajp.pdf
+  url: https://mdlee.github.io/files/papers/BC3.pdf
 ---

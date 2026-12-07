@@ -16,7 +16,7 @@ topics:
 - categorization
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1iDXIs4iSs_hn40pV7y_Lv-ggYpQ4H5xr/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J129.pdf
 - label: osf
   url: https://osf.io/47jys/
 abstract: |

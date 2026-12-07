@@ -15,7 +15,7 @@ topics:
 - memory
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/DennisLeeKinnellJML.pdf
+  url: https://mdlee.github.io/files/papers/J45.pdf
 - label: code
   url: https://webfiles.uci.edu/mdlee/BayesianSDTRecognitionMemory.zip
 ---

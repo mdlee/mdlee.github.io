@@ -15,7 +15,7 @@ topics:
 - memory
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1DCJfu0G1wnkA8t2hOl1l-rjrKAWaiFhB/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J144.pdf
 - label: doi
   url: https://doi.org/10.1038/s41598-023-48792-0
 abstract: |

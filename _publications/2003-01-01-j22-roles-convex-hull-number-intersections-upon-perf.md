@@ -15,5 +15,5 @@ topics:
 - problem-solving
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/vickers_lee_dry_hughes.pdf
+  url: https://mdlee.github.io/files/papers/J22.pdf
 ---

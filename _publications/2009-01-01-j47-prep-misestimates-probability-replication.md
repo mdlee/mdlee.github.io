@@ -16,5 +16,5 @@ topics:
 - statistics
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/IversonEtAl2008.pdf
+  url: https://mdlee.github.io/files/papers/J47.pdf
 ---

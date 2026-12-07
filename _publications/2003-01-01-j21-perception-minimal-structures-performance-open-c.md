@@ -15,5 +15,5 @@ topics:
 - problem-solving
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/vickers_bovet_lee_hughes.pdf
+  url: https://mdlee.github.io/files/papers/J21.pdf
 ---

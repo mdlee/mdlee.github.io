@@ -16,7 +16,7 @@ topics:
 - methods
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/18_2dpysJ818BWt-RAm5RJSWtap7Ogu5x/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J135.pdf
 - label: git
   url: https://github.com/ManuelVU/ado_mnemonicsimtask
 abstract: |

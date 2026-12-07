@@ -16,7 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1pk10MJzxrz3OQ6JpiFUWfcly8nzKxHFq/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J124.pdf
 - label: link
   url: https://link.springer.com/article/10.1007/s42113-020-00085-9
 - label: sharedIt

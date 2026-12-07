@@ -15,5 +15,5 @@ topics:
 - commentaries
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/Lee2010_TICS.pdf
+  url: https://mdlee.github.io/files/papers/J59.pdf
 ---

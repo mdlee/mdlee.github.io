@@ -16,7 +16,7 @@ topics:
 - sequential-tasks
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/18S2IQAYjWerIZ4FC5y-MQryKD5JqeMzB/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J121.pdf
 - label: link
   url: http://journal.sjdm.org/vol15.5.html
 - label: osf

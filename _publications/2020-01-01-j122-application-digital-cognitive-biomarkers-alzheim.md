@@ -15,7 +15,7 @@ topics:
 - memory
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/17hyxGLS3oQncQC8sAbbvKDH0GE4RlTw8/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J122.pdf
 - label: sharedIt
   url: http://links.springernature.com/f/a/fjd3YVxyCI4zzY9NmUC5rQ~~/AABE5gA~/RgRhjnRFP0QwaHR0cDovL3d3dy5zcHJpbmdlci5jb20vLS8xL0FYVzh4UUZjNTh5YXNfWm12WEVIVwNzcGNCCgBIxUCtX3OeEw1SEWp1bmtvaEBtY2NhcmUuY29tWAQAAAbn
 abstract: |

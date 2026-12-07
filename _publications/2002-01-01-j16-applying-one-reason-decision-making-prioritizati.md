@@ -16,5 +16,5 @@ topics:
 - strategies
 links:
 - label: pdf
-  url: http://www.socsci.uci.edu/%7Emdlee/lee_loughlin_lundberg_ajp.pdf
+  url: https://mdlee.github.io/files/papers/J16.pdf
 ---

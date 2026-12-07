@@ -15,7 +15,7 @@ topics:
 - wisdom
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/17h45UKn6aziyH7Go02rJjSbdbC03lAL5/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J108.pdf
 - label: osf
   url: https://osf.io/3kjmu/
 - label: link

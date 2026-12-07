@@ -16,7 +16,7 @@ topics:
 - methods
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1p1DS6y49oaU4gXNNuFWgIv2ddq_7wAkN/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J132.pdf
 - label: sharedIt
   url: https://rdcu.be/cuKRu
 - label: osf
