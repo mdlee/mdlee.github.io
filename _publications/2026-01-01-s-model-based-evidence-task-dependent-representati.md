@@ -1,14 +1,21 @@
 ---
 title: Model-based evidence for task-dependent representations in psychological similarity and working memory
 collection: publications
-permalink: /publication/s-model-based-evidence-task-dependent-representati
-date: '2026-12-31'
-citation: Ngiam, W.X.Q., & Lee, M.D. (submitted). Model-based evidence for task-dependent representations in psychological similarity and working memory.
-pub_type: submitted
-status: submitted
+permalink: /publication/j153-model-based-evidence-task-dependent-representati
+redirect_from:
+- /publication/s-model-based-evidence-task-dependent-representati
+date: '2026-12-09'
+citation: Ngiam, W.X.Q., & Lee, M.D. (in press). Model-based evidence for task-dependent representations in psychological similarity and working memory. Computational Brain & Behavior. Accepted 09-Dec-2026.
+pub_type: journal
+status: in-press
 authors_short: Ngiam and Lee
+year: 2026
+venue: Computational Brain & Behavior
+number: J153
+number_index: 153
 topics:
-- submitted
+- memory
+- representation
 links:
 - label: psyarxiv
   url: https://osf.io/preprints/psyarxiv/fm9vz_v3
