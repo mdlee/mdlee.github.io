@@ -17,7 +17,7 @@ topics:
 - cognitive-modeling
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1IYht7ZD-8u8pNNqwQg93PJ3td4mAvqN1/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/BC8.pdf
 - label: osf
   url: https://osf.io/zur8m/
 abstract: |

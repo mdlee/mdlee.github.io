@@ -16,7 +16,7 @@ topics:
 - cognitive-modeling
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1WiNAfC9touo_jY7sAMHLWA-avZP3MnJW/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J86.pdf
 - label: code
   url: https://osf.io/37d6q/
 ---

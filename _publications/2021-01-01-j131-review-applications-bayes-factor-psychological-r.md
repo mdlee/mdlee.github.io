@@ -16,7 +16,7 @@ topics:
 - statistics
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1PZDBeU7PDyn9WywNjs1ygArhWA1OncT5/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J131.pdf
 - label: osf
   url: https://psyarxiv.com/cu43g
 - label: doi

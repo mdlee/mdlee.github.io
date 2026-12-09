@@ -17,7 +17,7 @@ topics:
 - strategies
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1OoM8dGWT89Xh6r8NaZ09e6u8Qa88jPyw/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J111.pdf
 - label: osf
   url: https://osf.io/s9u5x/
 abstract: |
