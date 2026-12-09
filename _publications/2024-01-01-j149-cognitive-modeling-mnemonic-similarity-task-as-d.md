@@ -14,6 +14,8 @@ number_index: 149
 topics:
 - memory
 links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/J149.pdf
 - label: doi
   url: https://doi.org/10.1002/alz.14163
 - label: bioRxiv

@@ -11,4 +11,7 @@ year: 2002
 venue: Journal of Classification
 number: O1
 number_index: 1
+links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/O1.pdf
 ---

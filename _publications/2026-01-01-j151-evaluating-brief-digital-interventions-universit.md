@@ -10,6 +10,8 @@ authors_short: Schueller et al.
 year: 2026
 venue: npj Mental Health Research
 links:
+- label: pdf
+  url: https://mdlee.github.io/files/papers/J151.pdf
 - label: doi
   url: https://doi.org/10.1038/s44184-026-00247-w
 number: J151

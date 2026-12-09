@@ -16,7 +16,7 @@ topics:
 - methods
 links:
 - label: pdf
-  url: https://drive.google.com/file/d/1ux72aOFGIU-C9git3rOuc_T_c47mEwi9/view?usp=sharing
+  url: https://mdlee.github.io/files/papers/J95.pdf
 - label: osf
   url: https://osf.io/8ftug/
 abstract: |
