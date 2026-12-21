@@ -6,7 +6,7 @@ date: '2004-01-01'
 citation: 'Lee, M.D., O’Connor, T.A., & Welsh, M.B. (2004). Decision making on the full-information secretary problem. In K. Forbus, D. Gentner & T. Regier, (Eds.), Proceedings of the 26th Annual Conference of the Cognitive Science Society, pp. 819-824. Mahwah, NJ: Erlbaum.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, O’Connor, and Welsh
 year: 2004
 venue: "Proceedings of the 26th Annual Conference of the Cognitive Science Society"
 number: C12

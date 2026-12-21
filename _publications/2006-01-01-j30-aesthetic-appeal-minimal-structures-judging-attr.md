@@ -6,7 +6,7 @@ date: '2006-01-01'
 citation: 'Vickers, D., Lee, M.D., Dry, M., Hughes, P., & McMahon, J.A. (2006). The aesthetic appeal of minimal structures: Judging the attractiveness of solutions to Traveling Salesperson problems. Perception & Psychophysics, 68, 32-42.'
 pub_type: journal
 status: published
-authors_short: Vickers et al.
+authors_short: Vickers, Lee, Dry, Hughes, and McMahon
 year: 2006
 venue: Perception & Psychophysics
 number: J30

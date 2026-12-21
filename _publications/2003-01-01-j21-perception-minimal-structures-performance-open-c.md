@@ -6,7 +6,7 @@ date: '2003-01-01'
 citation: 'Vickers, D., Bovet, P., Lee, M.D., & Hughes, P. (2003). The perception of minimal structures: Performance on open and closed versions of visually presented Euclidean Traveling Salesperson problems. Perception, 32, 871-886.'
 pub_type: journal
 status: published
-authors_short: Vickers et al.
+authors_short: Vickers, Bovet, Lee, and Hughes
 year: 2003
 venue: Perception
 number: J21

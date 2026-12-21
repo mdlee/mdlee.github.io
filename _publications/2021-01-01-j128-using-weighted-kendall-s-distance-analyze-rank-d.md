@@ -6,7 +6,7 @@ date: '2021-01-01'
 citation: van Doorn, J., Westfall, H.A., & Lee, M.D. (2021). Using the weighted Kendall’s distance to analyze rank data in psychology. The Quantitative Methods for Psychology, 17, 154-165.
 pub_type: journal
 status: published
-authors_short: van Doorn et al.
+authors_short: van Doorn, Westfall, and Lee
 year: 2021
 venue: The Quantitative Methods for Psychology
 number: J128

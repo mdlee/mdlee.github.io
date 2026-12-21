@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: 'Stephens, R.G., Navarro, D.J., Dunn, J.C., & Lee, M.D. (2009). The effect of causal strength on the use of causal and similarity-based information in feature inference. In ASC09: Proceedings of the 9th Conference of the Australasian Society for Cognitive Science. Edited by Wayne Christensen, Elizabeth Schier, and John Sutton. Sydney: Macquarie Centre for Cognitive Science.'
 pub_type: conference
 status: published
-authors_short: Stephens et al.
+authors_short: Stephens, Navarro, Dunn, and Lee
 year: 2009
 venue: "ASC09: Proceedings of the 9th Conference of the Australasian Society for Cognitive Science"
 number: C41

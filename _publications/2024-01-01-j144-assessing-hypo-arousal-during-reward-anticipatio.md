@@ -6,7 +6,7 @@ date: '2024-01-01'
 citation: 'Brendler, A., Schneider, M., Elbau, I.G., Sun, R., Nantawisarakul, T., Pöhlchen, D., Brückl, T., BeCOME Working Group, Czisch, M., Sämann, P.G., Lee, M.D., & Spoormaker, V.J. (2024). Assessing hypo‑arousal during reward anticipation with pupillometry in patients with major depressive disorder: replication and correlations with anhedonia. Scientific Reports, 13, 344.'
 pub_type: journal
 status: published
-authors_short: Brendler et al.
+authors_short: Brendler, Schneider, Elbau, Sun, Nantawisarakul, Pöhlchen, Brückl, BeCOME, Czisch, Sämann, Lee, and Spoormaker
 year: 2024
 venue: Scientific Reports
 number: J144

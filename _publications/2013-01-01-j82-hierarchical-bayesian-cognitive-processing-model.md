@@ -6,7 +6,7 @@ date: '2013-01-01'
 citation: Shankle, W.R., Hara, J., Mangrola, T., Hendrix, S., Alva, G., & Lee, M.D. (2013). Hierarchical Bayesian cognitive processing models to analyze clinical trial data. Alzheimer’s & Dementia, 9, 422-428.
 pub_type: journal
 status: published
-authors_short: Shankle et al.
+authors_short: Shankle, Hara, Mangrola, Hendrix, Alva, and Lee
 year: 2013
 venue: Alzheimer’s & Dementia
 number: J82

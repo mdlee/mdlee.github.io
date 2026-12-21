@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: 'Dennis, S.J., Lee, M.D., & Kinnell, A. (2008). Bayesian analysis of recognition memory: The case of the list-length effect. Journal of Memory & Language, 59, 361-376.'
 pub_type: journal
 status: published
-authors_short: Dennis et al.
+authors_short: Dennis, Lee, and Kinnell
 year: 2008
 venue: Journal of Memory & Language
 number: J45

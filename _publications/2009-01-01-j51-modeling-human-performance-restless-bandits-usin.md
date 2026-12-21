@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: Yi, S.K.M., Steyvers, M., & Lee, M.D. (2009). Modeling human performance in restless bandits using particle filters. Journal of Problem Solving, 2, 33-53.
 pub_type: journal
 status: published
-authors_short: Yi et al.
+authors_short: Yi, Steyvers, and Lee
 year: 2009
 venue: Journal of Problem Solving
 number: J51

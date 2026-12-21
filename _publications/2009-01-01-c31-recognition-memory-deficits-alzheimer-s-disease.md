@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: 'Pooley, J.P., Lee, M.D., & Shankle, W.R. (2009). Recognition memory deficits in Alzheimer’s disease: Modeling clinical groups and individual patients. In N. Taatgen, H. van Rijn, J. Nerbonne, & L. Shonmaker (Eds.), Proceedings of the 31st Annual Conference of the Cognitive Science Society, pp. 2849-2954. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Pooley et al.
+authors_short: Pooley, Lee, and Shankle
 year: 2009
 venue: "Proceedings of the 31st Annual Conference of the Cognitive Science Society"
 number: C31

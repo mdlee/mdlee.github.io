@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: Miller, B., Hemmer, P., Steyvers, M., & Lee, M.D. (2009). The wisdom of crowds in rank ordering problems. In A. Howes, D. Peebles, & R. Cooper (Eds.), 9th International Conference on Cognitive Modeling – ICCM2009, Manchester, UK.
 pub_type: conference
 status: published
-authors_short: Miller et al.
+authors_short: Miller, Hemmer, Steyvers, and Lee
 year: 2009
 venue: "9th International Conference on Cognitive Modeling"
 number: C38

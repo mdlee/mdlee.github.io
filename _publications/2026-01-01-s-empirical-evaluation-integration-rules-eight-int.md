@@ -6,7 +6,7 @@ date: '2026-12-31'
 citation: Villalobos, E., Bouzas, A., & Lee, M.D. (submitted). An empirical evaluation of the integration rules in eight intertemporal choice models.
 pub_type: submitted
 status: submitted
-authors_short: Villalobos et al.
+authors_short: Villalobos, Bouzas, and Lee
 topics:
 - submitted
 links:

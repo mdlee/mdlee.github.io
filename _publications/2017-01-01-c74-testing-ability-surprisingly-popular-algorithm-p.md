@@ -6,7 +6,7 @@ date: '2017-01-01'
 citation: Lee, M.D., Vi, J., & Danileiko, I. (2017), Testing the ability of the surprisingly popular algorithm to predict the 2017 NBA playoffs. Working paper.
 pub_type: other
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Vi, and Danileiko
 year: 2017
 venue: Working paper
 number: O5

@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: 'Navarro, D.J, Lee, M.D., Dry, M.J, & Schultz, B. (2008). Extending and testing the Bayesian theory of generalization. In V. Sloutsky, B. Love, & K. McRae (Eds.), Proceedings of the 30th Annual Conference of the Cognitive Science Society, pp. 1746-1751. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Navarro et al.
+authors_short: Navarro, Lee, Dry, and Schultz
 year: 2008
 venue: "Proceedings of the 30th Annual Conference of the Cognitive Science Society"
 number: C25

@@ -6,7 +6,7 @@ date: '2026-12-31'
 citation: Chen, V., Gonzalez, C., Woolley, A.W., Lee, M.D., Wu, T., Conitzer, V., Singh, A. (submitted). Align AI to dynamic human-AI workflows.
 pub_type: submitted
 status: submitted
-authors_short: Chen et al.
+authors_short: Chen, Gonzalez, Woolley, Lee, Wu, Conitzer, and Singh
 topics:
 - submitted
 links:

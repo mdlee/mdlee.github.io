@@ -6,7 +6,7 @@ date: '2024-06-01'
 citation: Villarreal, M., Chávez De la Peña, A.F., Mistry, P.K., Menon, V., Vandekerckhove, J., & Lee, M.D. (2024). Bayesian graphical modeling with the circular drift diffusion model. Computational Brain & Behavior, 7, 181-194.
 pub_type: journal
 status: published
-authors_short: Villarreal et al.
+authors_short: Villarreal, Chávez De la Peña, Mistry, Menon, Vandekerckhove, and Lee
 year: 2024
 venue: Computational Brain & Behavior
 number: J143

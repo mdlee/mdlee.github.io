@@ -6,7 +6,7 @@ date: '2021-01-01'
 citation: Banavar, N.V., Lee, M.D., & Bornstein, A.M. (2021). Sequential effects in non-sequential tasks. In T. Stewart (Ed.), Proceedings of the 19th International Conference on Cognitive Modeling.
 pub_type: conference
 status: published
-authors_short: Banavar et al.
+authors_short: Banavar, Lee, and Bornstein
 year: 2021
 venue: "Proceedings of the 19th International Conference on Cognitive Modeling"
 number: C62

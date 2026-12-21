@@ -6,7 +6,7 @@ date: '2019-01-01'
 citation: Steingroever, H., Jepma, M., Lee, M.D., Jansen, B.R.J., & Huizenga, H.M. (2019). Modeling decision strategies in the developmental sciences. Computational Brain & Behavior, 2, 128-140.
 pub_type: journal
 status: published
-authors_short: Steingroever et al.
+authors_short: Steingroever, Jepma, Lee, Jansen, and Huizenga
 year: 2019
 venue: Computational Brain & Behavior
 number: J113

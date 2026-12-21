@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: 'Lee, M.D., Steyvers, M., de Young, M., & Miller, B. (2011). A model-based approach to measuring expertise in ranking tasks. In L. Carlson, C. Hölscher, & T.F. Shipley (Eds.), Proceedings of the 33rd Annual Conference of the Cognitive Science Society, pp. 1304-1309. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Steyvers, de Young, and Miller
 year: 2011
 venue: "Proceedings of the 33rd Annual Conference of the Cognitive Science Society"
 number: C50

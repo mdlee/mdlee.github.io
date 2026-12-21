@@ -6,7 +6,7 @@ date: '2005-01-01'
 citation: 'Navarro, D.J., Griffiths, T.L., Steyvers, M., & Lee, M.D. (2005). Modeling individual differences with Dirichlet processes In B.G. Bara, L.W. Barsalou & M. Bucciarelli, (Eds.), Proceedings of the 27th Annual Conference of the Cognitive Science Society, pp. 1594-1599. Mahwah, NJ: Erlbaum.'
 pub_type: conference
 status: published
-authors_short: Navarro et al.
+authors_short: Navarro, Griffiths, Steyvers, and Lee
 year: 2005
 venue: "Proceedings of the 27th Annual Conference of the Cognitive Science Society"
 number: C16

@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: Butavicius, M.A., Lee, M.D., Pincombe, B.M., Mullen, L.G., Navarro, D.J., Parsons, K.M., & McCormac, A. (2012). An assessment of email and spontaneous dialogue visualizations. International Journal of Human-Computer Studies, 70, 432-439.
 pub_type: journal
 status: published
-authors_short: Butavicius et al.
+authors_short: Butavicius, Lee, Pincombe, Mullen, Navarro, Parsons, and McCormac
 year: 2012
 venue: International Journal of Human-Computer Studies
 number: J76

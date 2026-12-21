@@ -6,7 +6,7 @@ date: '2022-01-01'
 citation: 'Hayes, B.K., Stephens, R.G., Lee, M.D., Dunn, J.C., Kaluve, A., Choi-Christou, J., & Cruz, N. (2022). Always look on the bright side of logic? Testing explanations of intuitive sensitivity to logic in perceptual tasks. Journal of Experimental Psychology: Learning, Memory, and Cognition.'
 pub_type: journal
 status: published
-authors_short: Hayes et al.
+authors_short: Hayes, Stephens, Lee, Dunn, Kaluve, Choi-Christou, and Cruz
 year: 2022
 venue: "Journal of Experimental Psychology: Learning, Memory, and Cognition"
 number: J133

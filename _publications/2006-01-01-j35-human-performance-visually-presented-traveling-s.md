@@ -6,7 +6,7 @@ date: '2006-01-01'
 citation: Dry, M.J., Lee, M.D., Vickers, D., & Hughes, P. (2006). Human performance on visually presented traveling salesperson problems with varying numbers of nodes. Journal of Problem Solving, 1, 20-32.
 pub_type: journal
 status: published
-authors_short: Dry et al.
+authors_short: Dry, Lee, Vickers, and Hughes
 year: 2006
 venue: Journal of Problem Solving
 number: J35

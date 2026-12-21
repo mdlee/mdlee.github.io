@@ -6,7 +6,7 @@ date: '2013-01-01'
 citation: 'van Ravenzwaaij, D., Newell, B.R., Moore, C.P., & Lee, M.D. (2013). Using recognition in multi-attribute decision environments. In M. Knauff, M. Pauen, N. Sebanz, & I. Wachsmuth (Eds.), Proceedings of the 35th Annual Conference of the Cognitive Science Society, pp. 3627-3632. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: van Ravenzwaaij et al.
+authors_short: van Ravenzwaaij, Newell, Moore, and Lee
 year: 2013
 venue: "Proceedings of the 35th Annual Conference of the Cognitive Science Society"
 number: C53

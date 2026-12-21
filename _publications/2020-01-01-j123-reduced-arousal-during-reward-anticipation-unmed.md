@@ -6,7 +6,7 @@ date: '2020-01-01'
 citation: Schneider, M., Elbau, I.G., Nantawisarakul, T., Pöhlchen, D., Brückl, T., BeCOME working group, Czisch, M., Saemann P.G., Lee, M.D., Binder, E.B., & Spoormaker V. (2020). Reduced arousal during reward anticipation in unmedicated depressed patients. Brain Sciences, 10, 906.
 pub_type: journal
 status: published
-authors_short: Schneider et al.
+authors_short: Schneider, Elbau, Nantawisarakul, Pöhlchen, Brückl, BeCOME, Czisch, Saemann, Lee, Binder, and Spoormaker
 year: 2020
 venue: Brain Sciences
 number: J123

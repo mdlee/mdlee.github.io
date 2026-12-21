@@ -6,7 +6,7 @@ date: '2010-01-01'
 citation: Storms, G., Navarro, D.J., & Lee, M.D. (2010). Introduction to the special issue on formal modeling of semantic concepts. Acta Psychologica, 133, 213-215.
 pub_type: other
 status: published
-authors_short: Storms et al.
+authors_short: Storms, Navarro, and Lee
 year: 2010
 venue: Acta Psychologica
 number: O4

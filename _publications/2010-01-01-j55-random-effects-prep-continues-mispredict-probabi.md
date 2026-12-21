@@ -6,7 +6,7 @@ date: '2010-01-01'
 citation: Iverson, G.J, Lee, M.D., & Wagenmakers, E.-J. (2010). The random-effects prep continues to mispredict the probability of replication. Psychonomic Bulletin & Review, 17, 270-272. Accompanying technical note
 pub_type: journal
 status: published
-authors_short: Iverson et al.
+authors_short: Iverson, Lee, and Wagenmakers
 year: 2010
 venue: Psychonomic Bulletin & Review
 number: J55

@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: Fletcher, K.I., Butavicius, M.A., & Lee, M.D. (2008). Attention to internal features in unfamiliar face matching. British Journal of Psychology, 99, 379-394.
 pub_type: journal
 status: published
-authors_short: Fletcher et al.
+authors_short: Fletcher, Butavicius, and Lee
 year: 2008
 venue: British Journal of Psychology
 number: J41

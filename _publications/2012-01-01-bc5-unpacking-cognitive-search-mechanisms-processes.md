@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: 'Pachur, T., Raaijmakers, J. G. W., Davelaar, E. J., Daw, N. D., Dougherty, M. R., Hommel, B., Lee, M. D., Polyn, S. M., Ridderinkhof, K. R., Todd, P. M., & Wolfe, J. M. (2012). Unpacking cognitive search: Mechanisms and processes. In: P. M. Todd, T. T. Hills, & T. W. Robbins (eds.), Cognitive search: Evolution, algorithms, and the brain., Vol. 9. Cambridge, MA:.'
 pub_type: chapter
 status: published
-authors_short: Pachur et al.
+authors_short: Pachur, Raaijmakers, Davelaar, Daw, Dougherty, Hommel, Lee, Polyn, Ridderinkhof, Todd, and Wolfe
 year: 2012
 venue: "Cognitive search: Evolution, algorithms, and the brain"
 number: BC5

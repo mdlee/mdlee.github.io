@@ -6,7 +6,7 @@ date: '2019-01-01'
 citation: Lee, M.D., Criss, A.H., Devezer, B., Donkin, C., Etz, A., Leite, F.P., Matzke, D., Rouder, J.N., Trueblood, J.S., White, C.N., & Vandekerckhove, J. (2019). Robust modeling in cognitive science. Computational Brain & Behavior, 2, 141-153.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Criss, Devezer, Donkin, Etz, Leite, Matzke, Rouder, Trueblood, White, and Vandekerckhove
 year: 2019
 venue: Computational Brain & Behavior
 number: J116

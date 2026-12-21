@@ -6,7 +6,7 @@ date: '1997-01-01'
 citation: Lee, M.D., Vickers, D., & Brown, M. (1997). Neural network and tree search algorithms for the generation of path-following (trail making) tests. Journal of Intelligent Systems, 7, 117-143.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Vickers, and Brown
 year: 1997
 venue: Journal of Intelligent Systems
 number: J2

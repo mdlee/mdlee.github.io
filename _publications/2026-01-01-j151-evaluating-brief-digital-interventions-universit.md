@@ -6,7 +6,7 @@ date: '2026-09-24'
 citation: 'Schueller, S. M., Liu, R., Lee, M. D., Baum, E., Chan, M. H.-N., Chen, C., Chen, Y. A., Hong, T., Kong, T., Li, Y., Martin, E. A., Wang, P., Wen, Z., Wong, N., Wu, J., Ng, W., Yang, Y., Yu, Z., Zhang, W., Zhang, Y., & Luo, L. (2026). Evaluating brief digital interventions for university student mental health in mainland China: A randomized trial. npj Mental Health Research.'
 pub_type: journal
 status: published
-authors_short: Schueller et al.
+authors_short: Schueller, Liu, Lee, Baum, Chan, Chen, Chen, Hong, Kong, Li, Martin, Wang, Wen, Wong, Wu, Ng, Yang, Yu, Zhang, Zhang, and Luo
 year: 2026
 venue: npj Mental Health Research
 links:

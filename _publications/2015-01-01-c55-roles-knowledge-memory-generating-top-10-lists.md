@@ -6,7 +6,7 @@ date: '2015-01-01'
 citation: 'Lee, M.D., Liu, E.C., & Steyvers, M. (2015). The roles of knowledge and memory in generating top-10 lists. In D.C. Noelle & R. Dale (Eds.), Proceedings of the 37th Annual Conference of the Cognitive Science Society, pp. 1267-1272. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Liu, and Steyvers
 year: 2015
 venue: "Proceedings of the 37th Annual Conference of the Cognitive Science Society"
 number: C55

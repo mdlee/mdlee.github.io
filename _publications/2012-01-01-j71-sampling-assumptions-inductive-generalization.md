@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: Navarro, D.J., Dry, M.J., & Lee, M.D. (2012). Sampling assumptions in inductive generalization. Cognitive Science, 36, 187-223.
 pub_type: journal
 status: published
-authors_short: Navarro et al.
+authors_short: Navarro, Dry, and Lee
 year: 2012
 venue: Cognitive Science
 number: J71

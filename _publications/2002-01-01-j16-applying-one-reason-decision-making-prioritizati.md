@@ -6,7 +6,7 @@ date: '2002-01-01'
 citation: 'Lee, M.D., Loughlin, N., & Lundberg, I.B. (2002). Applying one reason decision making: The prioritization of literature searches. Australian Journal of Psychology, 54, 137-143.'
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Loughlin, and Lundberg
 year: 2002
 venue: Australian Journal of Psychology
 number: J16

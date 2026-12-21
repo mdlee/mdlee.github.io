@@ -6,7 +6,7 @@ date: '2016-01-01'
 citation: Lee, M.D., Blanco, G., & Bo, N. (2016). Testing take-the-best in new and changing environments. Behavior Research Methods, 49, 1420-1431.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Blanco, and Bo
 year: 2016
 venue: Behavior Research Methods
 number: J99

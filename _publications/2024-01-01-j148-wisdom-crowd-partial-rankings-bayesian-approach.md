@@ -6,7 +6,7 @@ date: '2024-07-30'
 citation: 'Montgomery, L.E., Bradford, N., & Lee, M.D. (2024). The wisdom of the crowd with partial rankings: A Bayesian approach implementing the Thurstone model in JAGS. Behavior Research Methods, 56, 8091-8104.'
 pub_type: journal
 status: published
-authors_short: Montgomery et al.
+authors_short: Montgomery, Bradford, and Lee
 year: 2024
 venue: Behavior Research Methods
 number: J148

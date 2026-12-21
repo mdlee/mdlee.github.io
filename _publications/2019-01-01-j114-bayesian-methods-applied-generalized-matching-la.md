@@ -6,7 +6,7 @@ date: '2019-01-01'
 citation: Villarreal, M., Velázquez, C. A., Baroja, J. L., Segura, A., Bouzas, A., & Lee, M.D. (2019). Bayesian methods applied to the generalized matching law. Journal of the Experimental Analysis of Behavior, 111, 252-273.
 pub_type: journal
 status: published
-authors_short: Villarreal et al.
+authors_short: Villarreal, Velázquez, Baroja, Segura, Bouzas, and Lee
 year: 2019
 venue: Journal of the Experimental Analysis of Behavior
 number: J114

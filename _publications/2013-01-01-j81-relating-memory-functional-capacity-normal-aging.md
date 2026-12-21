@@ -6,7 +6,7 @@ date: '2013-01-01'
 citation: Shankle, W.R., Pooley, J.P., Steyvers, M., Hara, J., Mangrola, T., Reisberg, B., & Lee, M.D. (2013). Relating memory to functional performance in normal aging to dementia using hierarchical Bayesian cognitive processing models. Alzheimer Disease & Associated Disorders, 27, 16-22.
 pub_type: journal
 status: published
-authors_short: Shankle et al.
+authors_short: Shankle, Pooley, Steyvers, Hara, Mangrola, Reisberg, and Lee
 year: 2013
 venue: Alzheimer Disease & Associated Disorders
 number: J81

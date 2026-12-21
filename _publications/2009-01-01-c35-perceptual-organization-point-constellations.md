@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: 'Dry, M.J., Navarro, D.J., Preiss, A.K., & Lee, M.D. (2009). The perceptual organization of point constellations. In N. Taatgen, H. van Rijn, J. Nerbonne, & L. Shonmaker (Eds.), Proceedings of the 31st Annual Conference of the Cognitive Science Society, pp. 1151-1156. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Dry et al.
+authors_short: Dry, Navarro, Preiss, and Lee
 year: 2009
 venue: "Proceedings of the 31st Annual Conference of the Cognitive Science Society"
 number: C35

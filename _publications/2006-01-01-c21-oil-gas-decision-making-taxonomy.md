@@ -6,7 +6,7 @@ date: '2006-01-01'
 citation: 'Mackie, S.I., Welsh, M.B., & Lee, M.D. (2006). An oil and gas decision-making taxonomy. SPE paper 100699 in Proceedings of the 2006 SPE Asia Pacific Oil and Gas Conference and Exhibition. Adelaide, Australia: SPE.'
 pub_type: conference
 status: published
-authors_short: Mackie et al.
+authors_short: Mackie, Welsh, and Lee
 year: 2006
 venue: "Proceedings of the 2006 SPE Asia Pacific Oil and Gas Conference and Exhibition"
 number: C21

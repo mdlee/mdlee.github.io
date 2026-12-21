@@ -6,7 +6,7 @@ date: '2005-01-01'
 citation: 'Lee, M.D., Pincombe, B.M., & Welsh, M.B. (2005). An empirical evaluation of models of text document similarity. In B.G. Bara, L.W. Barsalou & M. Bucciarelli, (Eds.), Proceedings of the 27th Annual Conference of the Cognitive Science Society, pp. 1254-1259. Mahwah, NJ: Erlbaum.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Pincombe, and Welsh
 year: 2005
 venue: "Proceedings of the 27th Annual Conference of the Cognitive Science Society"
 number: C15

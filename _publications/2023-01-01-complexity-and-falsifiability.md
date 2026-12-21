@@ -6,7 +6,7 @@ date: '2023-01-01'
 citation: Villarreal, M., Etz, A., & Lee, M.D. (2023). Evaluating the complexity and falsifiability of psychological models. Psychological Review, 130, 853-872.
 pub_type: journal
 status: published
-authors_short: Villarreal et al.
+authors_short: Villarreal, Etz, and Lee
 year: 2023
 venue: Psychological Review
 number: J140

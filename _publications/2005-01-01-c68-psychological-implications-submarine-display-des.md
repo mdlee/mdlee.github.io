@@ -6,7 +6,7 @@ date: '2005-01-01'
 citation: Dry, M., Lee, M.D., Vickers, D., & Huf, S. (2005). Psychological implications for submarine display design. Defence Science and Technology Organisation Technical Report, DSTO-TR-1766.
 pub_type: report
 status: published
-authors_short: Dry et al.
+authors_short: Dry, Lee, Vickers, and Huf
 year: 2005
 venue: Defence Science and Technology Organisation Technical Report
 number: R3

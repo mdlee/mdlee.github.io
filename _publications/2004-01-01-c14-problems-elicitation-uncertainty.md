@@ -6,7 +6,7 @@ date: '2004-01-01'
 citation: 'Welsh, M.B., Begg, S.H., Bratvold, R.B., & Lee, M.D. (2004). Problems with the elicitation of uncertainty. SPE paper 90338 in Proceedings of the 80th Annual Technical Conference and Exhibition of the Society of Petroleum Engineers. Richardson, TX: SPE.'
 pub_type: conference
 status: published
-authors_short: Welsh et al.
+authors_short: Welsh, Begg, Bratvold, and Lee
 year: 2004
 venue: "Proceedings of the 80th Annual Technical Conference and Exhibition of the Society of Petroleum Engineers"
 number: C14

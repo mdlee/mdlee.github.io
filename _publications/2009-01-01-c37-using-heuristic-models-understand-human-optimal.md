@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: Lee, M.D., Zhang, S., Munro. M.N., & Steyvers, M. (2009). Using heuristic models to understand human and optimal decision making on bandit problems. In A. Howes, D. Peebles, R. Cooper (Eds.), 9th International Conference on Cognitive Modeling – ICCM2009, Manchester, UK.
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Zhang, Munro, and Steyvers
 year: 2009
 venue: "9th International Conference on Cognitive Modeling"
 number: C37

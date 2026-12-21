@@ -6,7 +6,7 @@ date: '2017-01-01'
 citation: Selker, R., Lee, M.D., & Iyer, R. (2017). Thurstonian cognitive models for aggregating top-n lists. Decision, 4, 87-101.
 pub_type: journal
 status: published
-authors_short: Selker et al.
+authors_short: Selker, Lee, and Iyer
 year: 2017
 venue: Decision
 number: J100

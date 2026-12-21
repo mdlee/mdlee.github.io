@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: 'Wetzels, R., Matzke, D., Lee, M.D., Rouder, J.N., Iverson, G.J., & Wagenmakers, E.-J. (2011). Statistical evidence in experimental psychology: An empirical comparison using 855 t-tests. Perspectives in Psychological Science, 6, 291-298.'
 pub_type: journal
 status: published
-authors_short: Wetzels et al.
+authors_short: Wetzels, Matzke, Lee, Rouder, Iverson, and Wagenmakers
 year: 2011
 venue: Perspectives in Psychological Science
 number: J67

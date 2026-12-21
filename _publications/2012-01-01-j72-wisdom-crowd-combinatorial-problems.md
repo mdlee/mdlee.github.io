@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: Yi, S.K., Steyvers, M., Lee, M.D, & Dry, M.D. (2012). The wisdom of the crowd in combinatorial problems. Cognitive Science, 36,452-470.
 pub_type: journal
 status: published
-authors_short: Yi et al.
+authors_short: Yi, Steyvers, Lee, and Dry
 year: 2012
 venue: Cognitive Science
 number: J72

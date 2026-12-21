@@ -6,7 +6,7 @@ date: '2023-01-01'
 citation: 'Chwiesko, C., Janecek, J., Doering, S., Hollearn, M., McMillan, L., Vandekerckhove, J., Lee, M.D., Ratcliff, R., & Yassa, M.A. (2023). Parsing memory and non-memory contributions to age-related declines in mnemonic discrimination performance: A hierarchical Bayesian diffusion decision modeling approach. Learning and Memory, 30(11), 296-309.'
 pub_type: journal
 status: published
-authors_short: Chwiesko et al.
+authors_short: Chwiesko, Janecek, Doering, Hollearn, McMillan, Vandekerckhove, Lee, Ratcliff, and Yassa
 year: 2023
 venue: Learning and Memory
 number: J141

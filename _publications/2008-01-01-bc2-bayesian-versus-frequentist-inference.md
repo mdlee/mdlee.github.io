@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: 'Wagenmakers, E.-J., Lee, M.D., Lodewyckx, T., & Iverson, G. (2008). Bayesian versus frequentist inference. In H. Hoijtink, I. Klugkist, and P. Boelen (Eds.), Practical Evaluation of Informative Hypotheses, pp. 181-207. Springer: New York.'
 pub_type: chapter
 status: published
-authors_short: Wagenmakers et al.
+authors_short: Wagenmakers, Lee, Lodewyckx, and Iverson
 year: 2008
 venue: "Practical Evaluation of Informative Hypotheses"
 number: BC2

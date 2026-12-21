@@ -6,7 +6,7 @@ date: '2006-01-01'
 citation: 'Lee, M.D., Fuss, I.G, & Navarro, D.J. (2006). A Bayesian approach to diffusion models of decision making and response time. In B. Schölkopf, J.C. Platt, & T. Hoffman (Eds.), Advances in Neural Information Processing Systems 19, pp. 809-815. Cambridge, MA: MIT Press.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Fuss, and Navarro
 year: 2006
 venue: "Advances in Neural Information Processing Systems 19"
 number: C22

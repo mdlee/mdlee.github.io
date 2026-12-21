@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: 'Rubin, T.N., Lee, M.D., & Chubb, C.F. (2008). Hierarchical Bayesian modeling of individual differences in texture discrimination. In V. Sloutsky, B. Love, & K. McRae (Eds.), Proceedings of the 30th Annual Conference of the Cognitive Science Society, pp. 1404-1409 Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Rubin et al.
+authors_short: Rubin, Lee, and Chubb
 year: 2008
 venue: "Proceedings of the 30th Annual Conference of the Cognitive Science Society"
 number: C29

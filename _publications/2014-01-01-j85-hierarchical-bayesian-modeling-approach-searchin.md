@@ -6,7 +6,7 @@ date: '2014-01-01'
 citation: van Ravenzwaaij, D., Moore, C.P., Lee, M.D., & Newell, B.R. (2014). A hierarchical Bayesian modeling approach to searching and stopping in multi-attribute judgment. Cognitive Science, 38, 1384–1405.
 pub_type: journal
 status: published
-authors_short: van Ravenzwaaij et al.
+authors_short: van Ravenzwaaij, Moore, Lee, and Newell
 year: 2014
 venue: Cognitive Science
 number: J85

@@ -6,7 +6,7 @@ date: '2014-01-01'
 citation: Zhang, S., Lee. M.D., Vandekerckhove, J., Maris, G., and Wagenmakers, E.-J. (2014). Time-varying boundaries for diffusion models of decision making and response time. Frontiers in Psychology, Quantitative Psychology and Measurement, 5, 1-11.
 pub_type: journal
 status: published
-authors_short: Zhang et al.
+authors_short: Zhang, Lee, Vandekerckhove, Maris, and Wagenmakers
 year: 2014
 venue: Frontiers in Psychology
 number: J90

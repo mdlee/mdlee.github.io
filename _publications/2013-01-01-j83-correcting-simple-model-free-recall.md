@@ -6,7 +6,7 @@ date: '2013-01-01'
 citation: Lee, M.D., & Pooley. J.P. (2013). Correcting the SIMPLE model of free recall. Psychological Review, 120, 293-296.
 pub_type: journal
 status: published
-authors_short: Lee and Pooley. J.P.
+authors_short: Lee and Pooley
 year: 2013
 venue: Psychological Review
 number: J83

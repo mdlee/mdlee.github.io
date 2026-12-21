@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: 'Welsh, M.B., Lee, M.D., & Begg, S.H. (2008). More-Or-Less Elicitation (MOLE): Testing a heuristic elicitation model. In V. Sloutsky, B. Love, & K. McRae (Eds.), Proceedings of the 30th Annual Conference of the Cognitive Science Society, pp. 493-498. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Welsh et al.
+authors_short: Welsh, Lee, and Begg
 year: 2008
 venue: "Proceedings of the 30th Annual Conference of the Cognitive Science Society"
 number: C28

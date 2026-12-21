@@ -6,7 +6,7 @@ date: '2021-01-01'
 citation: Thomas, B., Coon, J., Westfall, H.A., & Lee, M.D. (2021). Model-based wisdom of the crowd for sequential decision-making tasks. Cognitive Science, 45, e13011.
 pub_type: journal
 status: published
-authors_short: Thomas et al.
+authors_short: Thomas, Coon, Westfall, and Lee
 year: 2021
 venue: Cognitive Science
 number: J127

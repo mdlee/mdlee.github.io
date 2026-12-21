@@ -6,7 +6,7 @@ date: '2010-01-01'
 citation: 'Macguire, A.M., Humphreys, M.S., Dennis, S.J., & Lee, M.D. (2010). Global similarity accounts of embedded-category designs: Test of the global matching models. Journal of Memory & Language, 63, 131-148.'
 pub_type: journal
 status: published
-authors_short: Macguire et al.
+authors_short: Macguire, Humphreys, Dennis, and Lee
 year: 2010
 venue: Journal of Memory & Language
 number: J57

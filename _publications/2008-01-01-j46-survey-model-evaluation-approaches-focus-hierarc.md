@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: Shiffrin, R.M., Lee, M.D., Wagenmakers, E.-J., & Kim, W.J. (2008). A survey of model evaluation approaches with a focus on hierarchical Bayesian methods. Cognitive Science, 32, 1248-1284.
 pub_type: journal
 status: published
-authors_short: Shiffrin et al.
+authors_short: Shiffrin, Lee, Wagenmakers, and Kim
 year: 2008
 venue: Cognitive Science
 number: J46

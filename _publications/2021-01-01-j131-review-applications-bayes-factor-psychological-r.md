@@ -6,7 +6,7 @@ date: '2023-06-01'
 citation: Heck, D., Boehm, U., Böing-Messing, F., Bürkner, P., Derks, K., Dienes, Z., … Hoijtink, H. (2023). A review of applications of the Bayes factor in psychological research. Psychological Methods, 28, 558-579.
 pub_type: journal
 status: published
-authors_short: Heck et al.
+authors_short: Heck, Boehm, Böing-Messing, Bürkner, Derks, Dienes, Fu, Gu, Karimova, Kiers, Klugkist, Kuiper, Lee, Leenders, Leplaa, Linde, Ly, Meijerink-Bosman, Moerbeek, Mulder, Palfi, Schönbrodt, Tendeiro, van den Bergh, Van Lissa, van Ravenzwaaij, Vanpaemel, Wagenmakers, Williams, Zondervan-Zwijnenburg, and Hoijtink
 year: 2023
 venue: Psychological Methods
 number: J131

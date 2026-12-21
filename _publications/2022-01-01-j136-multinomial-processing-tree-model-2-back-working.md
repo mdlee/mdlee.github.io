@@ -6,7 +6,7 @@ date: '2022-06-07'
 citation: Lee, M.D., Mistry, P.K., & Menon, V. (2022). A multinomial processing tree model of the 2-back working memory task. Computational Brain & Behavior, 5, 261-278.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Mistry, and Menon
 year: 2022
 venue: Computational Brain & Behavior
 number: J136

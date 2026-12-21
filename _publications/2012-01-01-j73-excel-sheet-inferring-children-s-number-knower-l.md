@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: Negen, J., Sarnecka, B.W., & Lee, M.D. (2012). An Excel sheet for inferring children’s number-knower-levels from Give-N data. Behavior Research Methods, 44, 57-66.
 pub_type: journal
 status: published
-authors_short: Negen et al.
+authors_short: Negen, Sarnecka, and Lee
 year: 2012
 venue: Behavior Research Methods
 number: J73

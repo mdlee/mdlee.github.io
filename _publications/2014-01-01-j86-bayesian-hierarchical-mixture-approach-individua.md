@@ -6,7 +6,7 @@ date: '2014-01-01'
 citation: 'Bartlema, A., Lee, M.D., Wetzels, R., & Vanpaemel, W. (2014). A Bayesian hierarchical mixture approach to individual differences: Case studies in selective attention and representation in category learning. Journal of Mathematical Psychology, 59, 132-150.'
 pub_type: journal
 status: published
-authors_short: Bartlema et al.
+authors_short: Bartlema, Lee, Wetzels, and Vanpaemel
 year: 2014
 venue: Journal of Mathematical Psychology
 number: J86

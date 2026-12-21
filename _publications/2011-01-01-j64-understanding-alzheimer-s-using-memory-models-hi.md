@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: Pooley. J.P., Lee, M.D., & Shankle. W.R. (2011). Understanding Alzheimer’s using memory models and hierarchical Bayesian analysis. Journal of Mathematical Psychology, 55, 47-56.
 pub_type: journal
 status: published
-authors_short: Pooley. J.P. et al.
+authors_short: Pooley, Lee, and Shankle
 year: 2011
 venue: Journal of Mathematical Psychology
 number: J64

@@ -6,7 +6,7 @@ date: '2007-01-01'
 citation: 'Newell, B.R., Collins, P., & Lee, M.D. (2007). Adjusting the spanner: Testing an evidence accumulation model of decision making. In D. McNamara and G. Trafton (Eds.), Proceedings of the 29th Annual Conference of the Cognitive Science Society, pp. 535-538. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Newell et al.
+authors_short: Newell, Collins, and Lee
 year: 2007
 venue: "Proceedings of the 29th Annual Conference of the Cognitive Science Society"
 number: C24

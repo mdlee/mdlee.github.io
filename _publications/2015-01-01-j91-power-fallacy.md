@@ -6,7 +6,7 @@ date: '2015-01-01'
 citation: Wagenmakers, E.-J., Verhagen, A.J., Ly, A., Bakker, M., Lee, M.D., Matzke, D., Rouder, J.N., & Morey, R.D. (2015). A power fallacy. Behavior Research Methods, 47, 913-917
 pub_type: journal
 status: published
-authors_short: Wagenmakers et al.
+authors_short: Wagenmakers, Verhagen, Ly, Bakker, Lee, Matzke, Rouder, and Morey
 year: 2015
 venue: Behavior Research Methods
 number: J91

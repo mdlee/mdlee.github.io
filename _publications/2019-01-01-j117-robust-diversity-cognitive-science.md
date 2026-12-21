@@ -6,7 +6,7 @@ date: '2019-01-01'
 citation: Vandekerckhove, J., White, C.N., Trueblood, J.S., Rouder, J.N., Matzke, D., Etz, A., Leite, F.P., Donkin, C., Devezer, B., Criss, A.H., & Lee, M.D. (2019). Robust diversity in cognitive science. Computational Brain & Behavior, 2, 271-276.
 pub_type: journal
 status: published
-authors_short: Vandekerckhove et al.
+authors_short: Vandekerckhove, White, Trueblood, Rouder, Matzke, Etz, Leite, Donkin, Devezer, Criss, and Lee
 year: 2019
 venue: Computational Brain & Behavior
 number: J117

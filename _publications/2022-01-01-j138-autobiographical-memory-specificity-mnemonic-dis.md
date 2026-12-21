@@ -6,7 +6,7 @@ date: '2022-01-01'
 citation: Matsumoto, N., Kobayashi, M., Takano, K., & Lee, M.D. (2022). Autobiographical memory specificity and mnemonic discrimination. Journal of Memory and Language, 127, 104366.
 pub_type: journal
 status: published
-authors_short: Matsumoto et al.
+authors_short: Matsumoto, Kobayashi, Takano, and Lee
 year: 2022
 venue: Journal of Memory and Language
 number: J138

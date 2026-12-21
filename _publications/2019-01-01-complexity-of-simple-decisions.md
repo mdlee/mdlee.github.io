@@ -6,7 +6,7 @@ date: '2019-01-01'
 citation: 'Lee, M.D., Gluck, K.A., & Walsh, M.M. (2019). Understanding the complexity of simple decisions: Modeling multiple behaviors and switching strategies. Decision, 6, 335-368.'
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Gluck, and Walsh
 year: 2019
 venue: Decision
 number: J111

@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: 'Pooley, J.P., Lee, M.D., & Shankle, W.R. (2011). Modeling multitrial free recall with unknown rehearsal times. In L. Carlson, C. Hölscher, & T.F. Shipley (Eds.), Proceedings of the 33rd Annual Conference of the Cognitive Science Society, pp. 108-113. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Pooley et al.
+authors_short: Pooley, Lee, and Shankle
 year: 2011
 venue: "Proceedings of the 33rd Annual Conference of the Cognitive Science Society"
 number: C51

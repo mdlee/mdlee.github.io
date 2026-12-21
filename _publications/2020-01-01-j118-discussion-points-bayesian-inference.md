@@ -6,7 +6,7 @@ date: '2020-01-01'
 citation: Aczel, B., Hoekstra, R., Gelman, A., Wagenmakers, E.-J., Kluglist, I. G., Rouder, J. N., Vandekerckhove, J., Lee, M.D., Morey, R.D., Vanpaemel, W., Dienes, Z., & van Ravenzwaaij, D. (2020). Discussion points for Bayesian inference. Nature Human Behaviour, 4, 561-563.
 pub_type: journal
 status: published
-authors_short: Aczel et al.
+authors_short: Aczel, Hoekstra, Gelman, Wagenmakers, Klugkist, Rouder, Vandekerckhove, Lee, Morey, Vanpaemel, Dienes, and van Ravenzwaaij
 year: 2020
 venue: Nature Human Behaviour
 number: J118

@@ -6,7 +6,7 @@ date: '2006-01-01'
 citation: Burns, N.R., Lee, M.D., & Vickers, D. (2006). Are individual differences in performance on perceptual and cognitive optimization problems determined by general intelligence? Journal of Problem Solving, 1, 5-19.
 pub_type: journal
 status: published
-authors_short: Burns et al.
+authors_short: Burns, Lee, and Vickers
 year: 2006
 venue: Journal of Problem Solving
 number: J34

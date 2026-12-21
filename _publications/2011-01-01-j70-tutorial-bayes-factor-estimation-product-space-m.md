@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: Lodewyckx, T., Kim, W.-J., Lee, M.D., Tuerlinckx, F., Kuppens, P., & Wagenmakers, E.-J. (2011). A tutorial on Bayes Factor estimation with the product space method. Journal of Mathematical Psychology, 55, 331-347.
 pub_type: journal
 status: published
-authors_short: Lodewyckx et al.
+authors_short: Lodewyckx, Kim, Lee, Tuerlinckx, Kuppens, and Wagenmakers
 year: 2011
 venue: Journal of Mathematical Psychology
 number: J70

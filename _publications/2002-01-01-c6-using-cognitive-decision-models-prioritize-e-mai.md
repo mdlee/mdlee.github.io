@@ -6,7 +6,7 @@ date: '2002-01-01'
 citation: 'Lee, M.D., Chandrasena, L.H., & Navarro, D.J. (2002). Using cognitive decision models to prioritize e-mails. In W.G. Gray & C. D. Schunn, (Eds.), Proceedings of the 24th Annual Conference of the Cognitive Science Society, pp. 478-483. Mahwah, NJ: Erlbaum.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Chandrasena, and Navarro
 year: 2002
 venue: "Proceedings of the 24th Annual Conference of the Cognitive Science Society"
 number: C6

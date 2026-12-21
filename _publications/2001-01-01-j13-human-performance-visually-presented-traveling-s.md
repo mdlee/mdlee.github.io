@@ -6,7 +6,7 @@ date: '2001-01-01'
 citation: Vickers, D., Butavicius, M.A., Lee, M.D., & Medvedev, A. (2001). Human performance on visually presented traveling salesman problems. Psychological Research, 65, 34-45.
 pub_type: journal
 status: published
-authors_short: Vickers et al.
+authors_short: Vickers, Butavicius, Lee, and Medvedev
 year: 2001
 venue: Psychological Research
 number: J13

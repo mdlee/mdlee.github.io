@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: Lee, M.D., Zhang, S., & Shi, J. (2011). The wisdom of the crowd playing the Price is Right. Memory & Cognition, 39, 914-923.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Zhang, and Shi
 year: 2011
 venue: Memory & Cognition
 number: J65

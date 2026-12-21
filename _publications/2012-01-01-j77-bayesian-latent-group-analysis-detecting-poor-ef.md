@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: Ortega, A., Wagenmakers, E.-J., Lee, M.D., Markowitsch, H.J., & Piefke, M. (2012). A Bayesian latent group analysis for detecting poor effort in the assessment of malingering. Archives of Clinical Neuropsychology, 27, 453-465.
 pub_type: journal
 status: published
-authors_short: Ortega et al.
+authors_short: Ortega, Wagenmakers, Lee, Markowitsch, and Piefke
 year: 2012
 venue: Archives of Clinical Neuropsychology
 number: J77

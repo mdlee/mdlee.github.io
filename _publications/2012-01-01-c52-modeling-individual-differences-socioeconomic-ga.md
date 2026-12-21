@@ -6,7 +6,7 @@ date: '2012-01-01'
 citation: 'Asher, D., Zhang, S., Zaldivar, A., Lee, M.D., & Krichmar, J. (2012). Modeling individual differences in socioeconomic game playing. In N. Miyake, D. Peebles, & R. Cooper (Eds.), Proceedings of the 34th Annual Conference of the Cognitive Science Society, pp. 90-95. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Asher et al.
+authors_short: Asher, Zhang, Zaldivar, Lee, and Krichmar
 year: 2012
 venue: "Proceedings of the 34th Annual Conference of the Cognitive Science Society"
 number: C52

@@ -6,7 +6,7 @@ date: '2020-01-01'
 citation: 'Bock, J.R., Hara, J., Fortier, D., Lee, M.D., Petersen, R.C., & Shankle, W.R. (2020). Application of digital cognitive biomarkers for Alzheimer’s disease: Toward predicting impending cognitive decline. The Journal of Prevention of Alzheimer’s Disease.'
 pub_type: journal
 status: published
-authors_short: Bock et al.
+authors_short: Bock, Hara, Fortier, Lee, Petersen, and Shankle
 year: 2020
 venue: The Journal of Prevention of Alzheimer’s Disease
 number: J122

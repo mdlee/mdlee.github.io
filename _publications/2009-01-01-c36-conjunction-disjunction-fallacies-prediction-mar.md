@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: 'Lee, M.D., Grothe, E., & Steyvers, M. (2009). Conjunction and disjunction fallacies in prediction markets. In N. Taatgen, H. van Rijn, J. Nerbonne, & L. Shonmaker (Eds.), Proceedings of the 31st Annual Conference of the Cognitive Science Society, pp. 1639-1644. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Grothe, and Steyvers
 year: 2009
 venue: "Proceedings of the 31st Annual Conference of the Cognitive Science Society"
 number: C36

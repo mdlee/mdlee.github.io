@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: Vandekerckhove, J., Tuerlinckx, F., & Lee, M.D. (2011). Hierarchical diffusion models for two-choice response time. Psychological Methods, 16, 44-62.
 pub_type: journal
 status: published
-authors_short: Vandekerckhove et al.
+authors_short: Vandekerckhove, Tuerlinckx, and Lee
 year: 2011
 venue: Psychological Methods
 number: J61

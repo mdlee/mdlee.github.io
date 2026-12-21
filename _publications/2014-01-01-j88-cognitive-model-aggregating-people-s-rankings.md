@@ -6,7 +6,7 @@ date: '2014-01-01'
 citation: Lee, M.D., Steyvers, M., & Miller, B.J. (2014). A cognitive model for aggregating people’s rankings. PLoS ONE, 9.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Steyvers, and Miller
 year: 2014
 venue: PLoS ONE
 number: J88

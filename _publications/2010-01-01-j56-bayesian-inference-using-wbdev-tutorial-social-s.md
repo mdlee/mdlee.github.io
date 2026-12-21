@@ -6,7 +6,7 @@ date: '2010-01-01'
 citation: 'Wetzels, R., Lee, M.D., & Wagenmakers, E.-J. (2010). Bayesian inference using WBDev: A tutorial for social scientists. Behavior Research Methods, 42, 884-897.'
 pub_type: journal
 status: published
-authors_short: Wetzels et al.
+authors_short: Wetzels, Lee, and Wagenmakers
 year: 2010
 venue: Behavior Research Methods
 number: J56

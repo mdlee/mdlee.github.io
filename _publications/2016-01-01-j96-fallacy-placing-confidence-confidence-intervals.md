@@ -6,7 +6,7 @@ date: '2016-01-01'
 citation: Morey, R.D., Hoekstra, R., Rouder, J.N., Lee, M.D., & Wagenmakers, E.-J. (2016). The fallacy of placing confidence in confidence intervals. Psychonomic Bulletin & Review, 23, 103-123.
 pub_type: journal
 status: published
-authors_short: Morey et al.
+authors_short: Morey, Hoekstra, Rouder, Lee, and Wagenmakers
 year: 2016
 venue: Psychonomic Bulletin & Review
 number: J96

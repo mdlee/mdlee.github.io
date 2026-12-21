@@ -6,7 +6,7 @@ date: '2008-01-01'
 citation: 'Vandekerckhove, J., Tuerlinckx, F., & Lee, M.D. (2008). A Bayesian approach to diffusion process models of decision making. In V. Sloutsky, B. Love, & K. McRae (Eds.), Proceedings of the 30th Annual Conference of the Cognitive Science Society, pp. 1429-1434. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Vandekerckhove et al.
+authors_short: Vandekerckhove, Tuerlinckx, and Lee
 year: 2008
 venue: "Proceedings of the 30th Annual Conference of the Cognitive Science Society"
 number: C27

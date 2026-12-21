@@ -6,7 +6,7 @@ date: '2020-01-01'
 citation: 'Wagenmakers, E.-J., Lee, M.D., Rouder, J.N., & Morey, R.D. (2020). The principle of predictive Irrelevance, or why intervals should not be used for model comparison featuring a point null hypothesis. In C. Gruber (Ed.), The Theory of Statistics in Psychology — Applications, Use and Misunderstandings, pp. 111-119. New York: Springer.'
 pub_type: chapter
 status: published
-authors_short: Wagenmakers et al.
+authors_short: Wagenmakers, Lee, Rouder, and Morey
 year: 2020
 venue: "The Theory of Statistics in Psychology — Applications, Use and Misunderstandings"
 number: BC9

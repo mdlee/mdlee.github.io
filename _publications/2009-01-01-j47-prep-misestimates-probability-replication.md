@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: Iverson, G.J., Lee, M.D., & Wagenmakers, E.-J. (2009). prep misestimates the probability of replication. Psychonomic Bulletin & Review, 16, 424-429.
 pub_type: journal
 status: published
-authors_short: Iverson et al.
+authors_short: Iverson, Lee, and Wagenmakers
 year: 2009
 venue: Psychonomic Bulletin & Review
 number: J47

@@ -6,7 +6,7 @@ date: '2010-01-01'
 citation: 'Pooley, J.P., Lee, M.D., & Shankle, W.R. (2010). Modeling change in recognition bias with the progression of Alzheimer’s. In R. Catrambone, & S. Ohlsson (Eds.), Proceedings of the 32nd Annual Conference of the Cognitive Science Society, pp. 103-108. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Pooley et al.
+authors_short: Pooley, Lee, and Shankle
 year: 2010
 venue: "Proceedings of the 32nd Annual Conference of the Cognitive Science Society"
 number: C46

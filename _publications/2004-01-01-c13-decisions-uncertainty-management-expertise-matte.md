@@ -6,7 +6,7 @@ date: '2004-01-01'
 citation: 'Malhotra, V., Lee, M.D., & Khurana, A.K. (2004). Decisions and uncertainty management: Expertise Matters. SPE paper 88511 in Proceedings of the 2004 SPE Asia Pacific Oil and Gas Conference and Exhibition. Perth, Australia: SPE.'
 pub_type: conference
 status: published
-authors_short: Malhotra et al.
+authors_short: Malhotra, Lee, and Khurana
 year: 2004
 venue: "Proceedings of the 2004 SPE Asia Pacific Oil and Gas Conference and Exhibition"
 number: C13

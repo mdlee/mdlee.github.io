@@ -6,7 +6,7 @@ date: '2024-04-08'
 citation: 'Montgomery, L.E., Baldini, C.M., Vandekerckhove, J., & Lee, M.D. (2024). Where’s Waldo, Ohio? Using cognitive models to improve the aggregation of spatial knowledge. Computational Brain & Behavior, 7, 242-254.'
 pub_type: journal
 status: published
-authors_short: Montgomery et al.
+authors_short: Montgomery, Baldini, Vandekerckhove, and Lee
 year: 2024
 venue: Computational Brain & Behavior
 number: J145

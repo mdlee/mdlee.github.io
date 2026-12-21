@@ -6,7 +6,7 @@ date: '2003-01-01'
 citation: 'Lee, M.D., Butavicius, M.A., & Reilly, R.E. (2003). Visualizations of binary data: A comparative evaluation. International Journal of Human-Computer Studies, 59, 569-602.'
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Butavicius, and Reilly
 year: 2003
 venue: International Journal of Human-Computer Studies
 number: J20

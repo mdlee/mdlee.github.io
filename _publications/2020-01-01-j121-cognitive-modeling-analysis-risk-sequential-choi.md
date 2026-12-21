@@ -6,7 +6,7 @@ date: '2020-01-01'
 citation: Guan, H., Stokes, R., Vandekerckhove, J., & Lee, M. D. (2020). A cognitive modeling analysis of risk in sequential choice tasks. Judgment and Decision Making, 15, 823-850.
 pub_type: journal
 status: published
-authors_short: Guan et al.
+authors_short: Guan, Stokes, Vandekerckhove, and Lee
 year: 2020
 venue: Judgment and Decision Making
 number: J121

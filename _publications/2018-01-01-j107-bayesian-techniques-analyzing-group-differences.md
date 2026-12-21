@@ -6,7 +6,7 @@ date: '2018-01-01'
 citation: 'Steingroever, H., Pachur, T., Smira, M., & Lee, M.D. (2018). Bayesian techniques for analyzing group differences in the Iowa Gambling Task: A case study of intuitive and deliberate decision makers. Psychonomic Bulletin & Review, 25, 951–970.'
 pub_type: journal
 status: published
-authors_short: Steingroever et al.
+authors_short: Steingroever, Pachur, Smira, and Lee
 year: 2018
 venue: Psychonomic Bulletin & Review
 number: J107

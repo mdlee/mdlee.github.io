@@ -6,7 +6,7 @@ date: '2019-01-01'
 citation: Lee, M.D., Doering, S., & Carr. A. (2019). A model for understanding recognition validity. Computational Brain & Behavior, 2, 49-63.
 pub_type: journal
 status: published
-authors_short: Lee and Doering
+authors_short: Lee, Doering, and Carr
 year: 2019
 venue: Computational Brain & Behavior
 number: J112

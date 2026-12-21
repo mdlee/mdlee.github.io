@@ -6,7 +6,7 @@ date: '2020-01-01'
 citation: Lee, M.D., Bock, J.R., Cushman, I., & Shankle, W.R. (2020). An application of multinomial processing tree models and Bayesian methods to understanding memory impairment. Journal of Mathematical Psychology, 95, 102328.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Bock, Cushman, and Shankle
 year: 2020
 venue: Journal of Mathematical Psychology
 number: J119

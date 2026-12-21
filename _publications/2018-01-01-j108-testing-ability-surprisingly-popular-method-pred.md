@@ -6,7 +6,7 @@ date: '2018-01-01'
 citation: Lee, M.D., Danileiko, I., & Vi, J. (2018). Testing the ability of the surprisingly popular method to predict NFL games. Judgment and Decision Making, 13, 322-333.
 pub_type: journal
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Danileiko, and Vi
 year: 2018
 venue: Judgment and Decision Making
 number: J108

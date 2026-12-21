@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: 'Iverson, G.J., Lee, M.D., Zhang, S., & Wagenmakers, E.-J. (2009). prep: An agony in five fits. Journal of Mathematical Psychology, 53, 195-202.'
 pub_type: journal
 status: published
-authors_short: Iverson et al.
+authors_short: Iverson, Lee, Zhang, and Wagenmakers
 year: 2009
 venue: Journal of Mathematical Psychology
 number: J49

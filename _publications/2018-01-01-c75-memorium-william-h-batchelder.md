@@ -6,7 +6,7 @@ date: '2018-01-01'
 citation: 'Lee, M.D., Narens, L., & Wagenmakers, E.-J. (2018). In memorium: William H. Batchelder.'
 pub_type: other
 status: published
-authors_short: Lee et al.
+authors_short: Lee, Narens, and Wagenmakers
 year: 2018
 number: O6
 number_index: 6

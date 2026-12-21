@@ -6,7 +6,7 @@ date: '2009-01-01'
 citation: Steyvers, M., Lee, M.D., & Wagenmakers, E.-J. (2009). A Bayesian analysis of human decision making on bandit problems. Journal of Mathematical Psychology, 53, 168-179. ’
 pub_type: journal
 status: published
-authors_short: Steyvers et al.
+authors_short: Steyvers, Lee, and Wagenmakers
 year: 2009
 venue: Journal of Mathematical Psychology
 number: J48

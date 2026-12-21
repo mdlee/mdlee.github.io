@@ -6,7 +6,7 @@ date: '2004-01-01'
 citation: Vickers, D., Mayo, T., Heitman, M., Lee, M.D., & Hughes, P. (2004). Intelligence and individual differences in performance on three types of visually presented optimisation problems. Personality and Individual Differences, 36, 1059-1071.
 pub_type: journal
 status: published
-authors_short: Vickers et al.
+authors_short: Vickers, Mayo, Heitman, Lee, and Hughes
 year: 2004
 venue: Personality and Individual Differences
 number: J23

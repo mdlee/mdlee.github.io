@@ -6,7 +6,7 @@ date: '2011-01-01'
 citation: 'Zhang, S, Lee, M.D., Yu, M., & Xin, J. (2011). Modeling category identification using sparse instance representation. In L. Carlson, C. Hölscher, & T.F. Shipley (Eds.), Proceedings of the 33rd Annual Conference of the Cognitive Science Society, pp. 2574-2579. Austin, TX: Cognitive Science Society.'
 pub_type: conference
 status: published
-authors_short: Zhang et al.
+authors_short: Zhang, Lee, Yu, and Xin
 year: 2011
 venue: "Proceedings of the 33rd Annual Conference of the Cognitive Science Society"
 number: C48

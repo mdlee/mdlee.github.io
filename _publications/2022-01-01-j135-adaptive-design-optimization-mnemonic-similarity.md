@@ -6,7 +6,7 @@ date: '2022-01-01'
 citation: Villarreal, M., Stark, C.E.L., & Lee, M.D. (2022). Adaptive design optimization for a Mnemonic Similarity Task. Journal of Mathematical Psychology, 108, 102665.
 pub_type: journal
 status: published
-authors_short: Villarreal et al.
+authors_short: Villarreal, Stark, and Lee
 year: 2022
 venue: Journal of Mathematical Psychology
 number: J135
