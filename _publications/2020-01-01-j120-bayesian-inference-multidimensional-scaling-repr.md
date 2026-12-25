@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J120.pdf
+- label: doi
+  url: https://doi.org/10.1007/s42113-020-00082-y
 - label: osf
   url: https://osf.io/82g3r/
 - label: sharedIt

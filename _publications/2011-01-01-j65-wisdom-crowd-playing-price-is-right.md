@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J65.pdf
+- label: doi
+  url: https://doi.org/10.3758/s13421-010-0059-7
 - label: accompanying technical note
   url: http://www.socsci.uci.edu/%7Emdlee/LeeEtAl2010b_TN.pdf
 - label: data

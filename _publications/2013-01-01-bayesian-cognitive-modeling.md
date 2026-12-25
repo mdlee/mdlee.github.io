@@ -32,4 +32,6 @@ links:
   url: https://webfiles.uci.edu/mdlee/Code.zip
 - label: answers
   url: https://webfiles.uci.edu/mdlee/BB_Answers.pdf
+- label: doi
+  url: https://doi.org/10.1017/cbo9781139087759
 ---

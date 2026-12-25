@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: https://webfiles.uci.edu/mdlee/OkadaLee2015.pdf
+- label: doi
+  url: https://doi.org/10.1016/j.jmp.2015.12.005
 ---

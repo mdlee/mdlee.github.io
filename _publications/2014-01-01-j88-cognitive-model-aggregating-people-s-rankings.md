@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J88.pdf
+- label: doi
+  url: https://doi.org/10.1371/journal.pone.0096431
 - label: supplementary material
   url: https://webfiles.uci.edu/mdlee/Appendix%20S1.pdf
 - label: data

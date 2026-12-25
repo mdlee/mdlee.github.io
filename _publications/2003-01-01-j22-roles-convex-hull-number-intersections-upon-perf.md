@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J22.pdf
+- label: doi
+  url: https://doi.org/10.3758/bf03196130
 ---

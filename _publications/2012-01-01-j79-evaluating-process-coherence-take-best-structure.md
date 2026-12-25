@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J79.pdf
+- label: doi
+  url: https://doi.org/10.1017/s1930297500002710
 - label: link
   url: http://journal.sjdm.org/vol7.4.html
 ---

@@ -19,4 +19,6 @@ links:
   url: https://osf.io/pbfgz/
 - label: link
   url: https://link.springer.com/article/10.1007/s42113-019-0024-x
+- label: doi
+  url: https://doi.org/10.1007/s42113-019-0024-x
 ---

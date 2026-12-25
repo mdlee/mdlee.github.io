@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: /files/papers/J71.pdf
+- label: doi
+  url: https://doi.org/10.1111/j.1551-6709.2011.01212.x
 - label: data
   url: https://github.com/djnavarro/generalisation2012
 abstract: |

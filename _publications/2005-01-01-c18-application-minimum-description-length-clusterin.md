@@ -14,4 +14,6 @@ number_index: 18
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/C18.pdf
+- label: doi
+  url: https://doi.org/10.1109/isit.2005.1523403
 ---

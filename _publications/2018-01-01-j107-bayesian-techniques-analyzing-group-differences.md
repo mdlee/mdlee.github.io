@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J107.pdf
+- label: doi
+  url: https://doi.org/10.3758/s13423-017-1331-7
 - label: supplement
   url: https://webfiles.uci.edu/mdlee/Appendix.pdf
 abstract: |

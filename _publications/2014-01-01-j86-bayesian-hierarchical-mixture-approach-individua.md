@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J86.pdf
+- label: doi
+  url: https://doi.org/10.1016/j.jmp.2013.12.002
 - label: code
   url: https://osf.io/37d6q/
 ---

@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J62.pdf
+- label: doi
+  url: https://doi.org/10.1016/j.cogsys.2010.07.007
 - label: data
   url: https://osf.io/26m4z/
 abstract: |

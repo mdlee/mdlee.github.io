@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J121.pdf
+- label: doi
+  url: https://doi.org/10.1017/S1930297500007956
 - label: link
   url: http://journal.sjdm.org/vol15.5.html
 - label: osf

@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J124.pdf
+- label: doi
+  url: https://doi.org/10.1007/s42113-020-00085-9
 - label: link
   url: https://link.springer.com/article/10.1007/s42113-020-00085-9
 - label: sharedIt

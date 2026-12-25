@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J118.pdf
+- label: doi
+  url: https://doi.org/10.1038/s41562-019-0807-z
 - label: osf
   url: https://psyarxiv.com/23m7f/
 - label: sharedIt

@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J24.pdf
+- label: doi
+  url: https://doi.org/10.3758/bf03196581
 - label: data
   url: https://osf.io/d5cgp/
 abstract: |

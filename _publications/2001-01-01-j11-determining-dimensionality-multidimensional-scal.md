@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J11.pdf
+- label: doi
+  url: https://doi.org/10.1006/jmps.1999.1300
 ---

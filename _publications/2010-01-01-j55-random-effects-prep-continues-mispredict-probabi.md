@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J55.pdf
+- label: doi
+  url: https://doi.org/10.3758/pbr.17.2.270
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/IversonEtAl2010_Note.pdf
 ---

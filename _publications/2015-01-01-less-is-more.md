@@ -18,6 +18,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J92.pdf
+- label: doi
+  url: https://doi.org/10.1017/s1930297500003156
 - label: data and code
   url: https://osf.io/8b3hf/
 - label: link

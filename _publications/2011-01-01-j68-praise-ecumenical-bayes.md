@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/BBS2011.pdf
+- label: doi
+  url: https://doi.org/10.1017/s0140525x11000343
 abstract: |
   Jones & Love (J&L) should have given more attention to Agnostic uses of Bayesian methods for the statistical analysis of models and data. Reliance on the frequentist analysis of Bayesian models has retarded their development and prevented their full evaluation. The Ecumenical integration of Bayesian statistics to analyze Bayesian models offers a better way to test their inferential and predictive capabilities.
 ---

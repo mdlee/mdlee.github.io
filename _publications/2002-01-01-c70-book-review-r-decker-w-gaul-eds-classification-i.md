@@ -14,4 +14,6 @@ number_index: 1
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/O1.pdf
+- label: doi
+  url: https://doi.org/10.1007/s00357-001-0039-5
 ---

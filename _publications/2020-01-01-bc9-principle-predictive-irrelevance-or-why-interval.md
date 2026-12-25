@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/BC9.pdf
+- label: doi
+  url: https://doi.org/10.1007/978-3-030-48043-1_8
 - label: osf
   url: https://psyarxiv.com/rqnu5/
 abstract: |

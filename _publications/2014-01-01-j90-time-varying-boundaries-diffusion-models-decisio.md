@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J90.pdf
+- label: doi
+  url: https://doi.org/10.3389/fpsyg.2014.01364
 - label: link
   url: http://journal.frontiersin.org/Journal/10.3389/fpsyg.2014.01364/full
 abstract: |

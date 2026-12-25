@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J39.pdf
+- label: doi
+  url: https://doi.org/10.7771/1932-6246.1012
 - label: pdf
   url: http://www.socsci.uci.edu/%7Emdlee/lee_paradowski_note.pdf
 ---

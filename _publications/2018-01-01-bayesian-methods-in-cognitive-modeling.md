@@ -18,6 +18,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/BC8.pdf
+- label: doi
+  url: https://doi.org/10.1002/9781119170174.epcn502
 - label: osf
   url: https://osf.io/zur8m/
 abstract: |

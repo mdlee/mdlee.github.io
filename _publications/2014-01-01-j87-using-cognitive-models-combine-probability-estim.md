@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J87.pdf
+- label: doi
+  url: https://doi.org/10.1017/s1930297500005799
 - label: data1
   url: https://webfiles.uci.edu/mdlee/GenKnowledgeProbs.xlsx
 - label: data2

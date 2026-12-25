@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J2.pdf
+- label: doi
+  url: https://doi.org/10.1515/jisys.1997.7.1-2.117
 ---

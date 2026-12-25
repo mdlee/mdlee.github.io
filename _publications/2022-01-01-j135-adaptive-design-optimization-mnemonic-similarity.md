@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J135.pdf
+- label: doi
+  url: https://doi.org/10.1016/j.jmp.2022.102665
 - label: git
   url: https://github.com/ManuelVU/ado_mnemonicsimtask
 abstract: |

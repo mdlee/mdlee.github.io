@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://webfiles.uci.edu/mdlee/SelkerEtAl2017.pdf
+- label: doi
+  url: https://doi.org/10.1037/dec0000056
 - label: osf
   url: https://osf.io/9pjgk/
 ---

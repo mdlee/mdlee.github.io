@@ -16,4 +16,6 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J59.pdf
+- label: doi
+  url: https://doi.org/10.1016/j.tics.2010.05.011
 ---

@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J114.pdf
+- label: doi
+  url: https://doi.org/10.1002/jeab.506
 - label: osf
   url: https://osf.io/nyxec/
 abstract: |

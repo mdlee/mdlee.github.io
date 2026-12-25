@@ -17,4 +17,6 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J47.pdf
+- label: doi
+  url: https://doi.org/10.3758/PBR.16.2.424
 ---

@@ -17,6 +17,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J129.pdf
+- label: doi
+  url: https://doi.org/10.1177/23328584211040083
 - label: osf
   url: https://osf.io/47jys/
 abstract: |

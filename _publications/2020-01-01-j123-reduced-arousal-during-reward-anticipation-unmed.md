@@ -16,6 +16,8 @@ topics:
 links:
 - label: pdf
   url: https://mdlee.github.io/files/papers/J123.pdf
+- label: doi
+  url: https://doi.org/10.3390/brainsci10120906
 - label: medrxiv
   url: https://www.medrxiv.org/content/10.1101/2020.03.03.20030478v1
 abstract: |
