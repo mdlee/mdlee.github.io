@@ -6,6 +6,12 @@ main:
   - title: "Behavioral Data Repository"
     url: /behavioral-data/
 
+  - title: "Archipelago"
+    url: /archipelago/
+
+  - title: "Twelve Angry Models"
+    url: /twelve-angry-models/
+
   # Hidden for now; CV is in the sidebar. Uncomment to restore the tab:
   # - title: "CV"
   #   url: /cv/
