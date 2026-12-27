@@ -3,14 +3,14 @@ main:
   - title: "Publications"
     url: /publications/
 
-  - title: "Behavioral Data Repository"
-    url: /behavioral-data/
-
   - title: "Archipelago"
     url: /archipelago/
 
   - title: "Twelve Angry Models"
     url: /twelve-angry-models/
+
+  - title: "Behavioral Data Repository"
+    url: /behavioral-data/
 
   # Hidden for now; CV is in the sidebar. Uncomment to restore the tab:
   # - title: "CV"
