@@ -1,0 +1,102 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Archipelago",
+    "section": "",
+    "text": "These four case studies are the same pages as the website, in one reading order: Bayes, Three Ways; Citizen Frogs; Life Expectancy; and Cha Sa-soon.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Archipelago</span>"
+    ]
+  },
+  {
+    "objectID": "cases/bayes-three-ways/index.html",
+    "href": "cases/bayes-three-ways/index.html",
+    "title": "2  Bayes, Three Ways",
+    "section": "",
+    "text": "2.1 Bayesian basics\nBayesian statistics uses probability distributions to represent what is known and unknown about parameters and potentially observable data.\nWhat most often changes our uncertainty about parameters and future data is observing new data. This is the basis of the scientific method used by the empirical sciences (Feynman, 1994). It is the basic motivation for running experiments or otherwise encountering data. Observed outcomes provide information about the plausible values of latent parameters and future observations.\nBayes’ rule is the statistical theorem that formalizes how the evidence provided by data should be used to update probability distributions to incorporate the new information. The distribution before the data are observed, p(\\mathrm{parameters}), is known as the prior distribution and the distribution that includes the information provided by the data, p(\\mathrm{parameters} \\mid \\mathrm{data}), is called the posterior distribution. They are linked by a predictive updating factor, shown in Equation 2.1.\n\\underbrace{p(\\mathrm{parameters} \\mid \\mathrm{data})}_{\\text{posterior distribution}}\n=\n\\underbrace{p(\\mathrm{parameters})}_{\\text{prior distribution}}\n\\times\n\\underbrace{\\dfrac{p(\\mathrm{data} \\mid \\mathrm{parameters})}{p(\\mathrm{data})}}_{\\substack{\\text{predictive}\\\\ \\text{updating factor}}}\n\\tag{2.1}\nThe predictive updating factor is made up of two parts. The numerator, p(\\mathrm{data} \\mid \\mathrm{parameters}), is known as the likelihood, and is the important part. The denominator, p(\\mathrm{data}), acts as a normalizing constant to ensure that the total mass or density of the posterior is 1.\nThe likelihood measures the predictive accuracy of each possible parameter value, or combination of parameter values for joint distributions. It quantifies the relative probability of the data arising for any given values of the parameters. Intuitively, parameter values that predicted the data are made more likely as the prior is updated to the posterior, while parameter values that did not predict the data are made less likely. Bayes’ rule formalizes and quantifies that intuition.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Bayes, Three Ways</span>"
+    ]
+  },
+  {
+    "objectID": "cases/bayes-three-ways/index.html#bayesian-basics",
+    "href": "cases/bayes-three-ways/index.html#bayesian-basics",
+    "title": "2  Bayes, Three Ways",
+    "section": "",
+    "text": "Figure 2.1: The generate-and-inference cycle of Bayesian cognitive modeling.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Bayes, Three Ways</span>"
+    ]
+  },
+  {
+    "objectID": "cases/bayes-three-ways/index.html#three-uses",
+    "href": "cases/bayes-three-ways/index.html#three-uses",
+    "title": "2  Bayes, Three Ways",
+    "section": "2.2 Three uses",
+    "text": "2.2 Three uses\n\n\n\n\n\n\nFigure 2.2: Three uses of Bayesian statistics in cognitive science. (This figure was drawn using generative AI, but it took careful prompting to get the misspellings.)\n\n\n\n\n2.2.1 Bayes in the head\nSince Bayesian statistics provides a rational solution to the problem of making inferences about structured hypotheses based on sparse and noisy data, it provides an interesting and potentially compelling metaphor for the mind, complementing other useful metaphors such as information processing and connectionism. Treating the mind as solving the problems it faces according to the principles of Bayesian inference has been applied broadly and productively in areas ranging from vision to language to development to decision making. It is often pitched at the computational level in Marr’s (1982) hierarchy, although there are models of cognitive processes inspired by Bayesian computational techniques. The Bayes-in-the-head application of Bayesian statistics is controversial and nuanced (see Jones and Love, 2011, and associated commentaries).\n\n\n2.2.2 Data analysis\nA cornerstone of psychology as an empirical science is the statistical analysis of data using standard statistical models, typically based on general linear models. It has long been appreciated—with various degrees of consternation and urgency for reform—that classical statistical methods for parameter estimation and hypothesis testing have serious conceptual problems and practical limitations (Edwards et al., 1963; Morey et al., 2015; Wagenmakers, 2007). Perhaps the most prominent application of Bayesian statistics to psychology is to replace classical t-tests, F-tests, p-values, and so on with Bayesian equivalents. This can be routinely achieved by considering the same statistical model as the classical test, but applying Bayesian methods for inference (Kruschke, 2010). This application of Bayesian statistics is relatively uncontroversial, although, as with any major change requiring new methodological training and thinking, its embedding into all areas of empirical psychology is a work in progress.\n\n\n2.2.3 Cognitive models\nAs empirical sciences mature, theoretical and empirical progress often leads to the development of models. Cognitive psychology has a rich set of models for phenomena ranging from low-level vision to high-order problem solving. To a statistician, these psychological models remain naturally interpretable as statistical models, and in this sense modeling can be considered an elaborate form of data analysis. The difference is that default statistic models like general linear models are no longer the focus, but the models use processes and parameters that have some claim to psychological interpretability. There is no clear dividing line between a statistical and a psychological model. Indeed, it is often possible for the same statistical model to have valid interpretations as a method of data analysis and a psychological model. Signal detection theory is a good example (Green and Swets, 1966). Originally developed as a method for analyzing binary decisions for noisy signals, in potentially entirely non-psychological contexts, it nonetheless has a natural psychological interpretation applied as a model of phenomena like recognition memory. Despite this duality, the distinction between data analysis and psychological modeling is a useful one.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Bayes, Three Ways</span>"
+    ]
+  },
+  {
+    "objectID": "cases/bayes-three-ways/index.html#references",
+    "href": "cases/bayes-three-ways/index.html#references",
+    "title": "2  Bayes, Three Ways",
+    "section": "2.3 References",
+    "text": "2.3 References\nFeynman, R. (1994). The character of physical law. Modern Press.\nMarr, D. (1982). Vision: A computational approach. Freeman & Co.\nGreen, D. M., and Swets, J. A. (1966). Signal detection theory and psychophysics. Wiley.\n\n\n\n\n\n\nWarningWhere next\n\n\n\nIn the source chapter, the short course, the full course, the stats course, and the modeling course each point at the same following chapter, labeled chap:heightGaussian. That chapter is not in this library, so those pointers are not links.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Bayes, Three Ways</span>"
+    ]
+  },
+  {
+    "objectID": "cases/citizen-frogs/index.html",
+    "href": "cases/citizen-frogs/index.html",
+    "title": "3  Citizen Frogs",
+    "section": "",
+    "text": "3.1 References\nThorpe et al. (2024) considered data from a “citizen science” project in which non-expert citizens listened to audio recordings of frogs. Using expert judgments to establish the ground truth of whether a frog’s call is present in each recording, it is possible to assess the citizens’ detection performance.\nPerformance can be characterized in terms of hit, miss, false alarm, and correct rejection counts, by treating recordings for which experts judge a frog is present as a signal stimulus. Thus, a hit is when a citizen correctly detects a frog, a miss occurs if they do not detect the presence of a frog, a false alarm occurs if they decide there is a frog when none is present, and a correct rejection occurs if they decide there is no frog when none is present.\nHigh threshold models are potentially useful for inferring detection rates and guessing biases. One interesting question is whether one high or two high threshold models are better accounts of the cognitive process. The choice of model depends on whether it is possible, in general, to perceive that a frog is absent from a recording. Without a general answer to this question, a sensible approach is to consider both models.\nThe posterior distribution for the accuracy rate \\theta has a 99% credible interval of (0.39, 0.41), which means that the probability of answering a question correctly is very close to 0.4. The source chapter points that sentence at a figure, but the figure environment is commented out, so it is not on this page.\nFinally, Figure 3.1 shows the posterior predictive distribution for x^{\\mathrm{pred}}. It is striking how improbable the final success test result of 30 correct answers was.\nThorpe, A., Kelly, O., Callen, A., Griffin, A. S., and Brown, S. D. (2024). Using a cognitive model to understand crowdsourced data from citizen scientists. Behavior Research Methods, 56(4), 3589–3605.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Citizen Frogs</span>"
+    ]
+  },
+  {
+    "objectID": "cases/citizen-frogs/index.html#references",
+    "href": "cases/citizen-frogs/index.html#references",
+    "title": "3  Citizen Frogs",
+    "section": "",
+    "text": "WarningWhere next\n\n\n\nIn the source chapter, the short course, the full course, the stats course, and the modeling course each point at the same following chapter, labeled chap:heightGaussian. That chapter is not in this library, so those pointers are not links.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Citizen Frogs</span>"
+    ]
+  },
+  {
+    "objectID": "cases/life-expectancy/index.html",
+    "href": "cases/life-expectancy/index.html",
+    "title": "4  Life Expectancy",
+    "section": "",
+    "text": "4.1 References\nGriffiths and Tenenbaum (2006) conducted an experiment asking participants to make simple predictions, such as:\nInstead of encountering the person when they were 80, the question could have said they were 20 or 90 or 110. The answers participants gave depended, of course, on how old the person was when they met them. A 20 year old might be predicted to live until they were 83, a 90 year old might be predicted to live to 95, and a 100 year old might be predicted to live to 111.\nThe predictions participants are being asked to make depend on just a single data (the current age of the person) and seem intuitively to depend heavily on prior information, in the form of the distribution of human life expectancy. This ability to deal with sparse data, and dependence on prior information, makes the problem participants encountered well modeled as a Bayesian reasoning process. Griffiths and Tenenbaum (2006) took this Bayes in the head approach, and showed how in different contexts—predicting cake baking times, years of political service, and so on—the different form of prior knowledge provided a way to understand the patterns of predictions participants made.\nTheir Bayesian cognitive can be implemented as a graphical model.\nGriffiths, T. L., and Tenenbaum, J. B. (2006). Optimal predictions in everyday cognition. Psychological Science, 17(9), 767–773.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Life Expectancy</span>"
+    ]
+  },
+  {
+    "objectID": "cases/life-expectancy/index.html#references",
+    "href": "cases/life-expectancy/index.html#references",
+    "title": "4  Life Expectancy",
+    "section": "",
+    "text": "WarningWhere next\n\n\n\nIn the source chapter, the short course, the full course, the stats course, and the modeling course each point at the same following chapter, labeled chap:heightGaussian. That chapter is not in this library, so those pointers are not links.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Life Expectancy</span>"
+    ]
+  },
+  {
+    "objectID": "cases/cha-sa-soon/index.html",
+    "href": "cases/cha-sa-soon/index.html",
+    "title": "5  Cha Sa-soon",
+    "section": "",
+    "text": "In 2010, a number of media reports told the story of Cha Sa-soon, a Korean woman who had failed a written driving test 959 times, before succeeding on her 960th attempt. (Some media reports say the success was on the 950th attempt, but most seem to say the 960th). The driving test involved 50 questions and required 30 to be answered correctly in order to pass. The media reports explained that she had got somewhere between 15 and 25 questions correct for each of the 959 failed attempts, and got exactly 30 questions correct on the final successful attempt.\nOne question that could be asked about this unusual situation is: “What is Cha Sa-soon’s probability of answering any question correctly, assuming all questions are equally difficult and there was no learning?” This question asks about Cha Sa-soon’s latent knowledge of driving rules. It is an interesting statistical challenge because most of the available information is censored. For most of the tests, we know a range within which her performance fell, but not the exact values.\nThe model of Cha Sa-soon’s performance assumes x_i is the number of correct answers on the ith test. If \\theta is the probability of a correct answer we want to infer, then\n\nx_i \\sim \\operatorname{binomial}(\\theta, 50).\n\nWe assume that all accuracy rates are equally plausible, so that \\theta \\sim \\operatorname{uniform}(0, 1).\n\n\n\n\n\n\nFigure 5.1: The cut points for censored observation of test scores.\n\n\n\nThe challenge is that we know that x_{960} = 30 but all of the other x_i are censored, with 15 \\leq x_i \\leq 25. This censoring process can be represented in terms of the cut points for the number of correct answers that are shown in Figure 5.1. They define the observed data y_i as\n\ny_i =\n\\begin{cases}\n0 & \\text{if } x_i \\leq 14 \\\\\n1 & \\text{if } 15 \\leq x_i \\leq 25 \\\\\n2 & \\text{if } 26 \\leq x_i \\leq 29 \\\\\n3 & \\text{if } x_i = 30 \\\\\n4 & \\text{if } x_i \\geq 31.\n\\end{cases}\n\n\n\ndata/chaSaSoonObservations.csv\nIn particular, y_i = 1 for the failed tests i = 1, 2, \\ldots, 959 and y_{960} = 3 for the final test for which the exact score is known. Those codes are recorded in the data file.\n\n\n\n\n\n\nFigure 5.2: The Cha Sa-soon graphical model.\n\n\n\nThe graphical model in Figure 5.2 shows how the accuracy rate \\theta generates the number of correct answers x_i out of n = 50 questions, but the x_i are only observed as y_i via censoring.\nThe JAGS model uses the dinterval function to implement the censoring. It also defines the posterior predictive xPred for the number of correct answers in a test. Note that the cut points are defined in the data block, before the main model block.\n\n\ncode/chaSaSoon_1_jags.txt\n\ncode/matlab/chaSaSoon.m\n\n# Cha Sa-soon\ndata{\n cutPoint[1] = 14.5\n cutPoint[2] = 25.5\n cutPoint[3] = 29.5\n cutPoint[4] = 30.5\n}\nmodel{\n  for (i in 1:nAttempts){\n    y[i] ~ dinterval(x[i], cutPoint)\n    x[i] ~ dbin(theta, 50)\n  }\n  theta ~ dunif(0, 1)\n  xPred ~ dbin(theta, 50)\n}\n\n\n\n\n\n\nFigure 5.3: The posterior distribution for the probability of answering a question correctly.\n\n\n\nFigure 5.3 shows the posterior distribution for the accuracy rate \\theta. The 99% credible interval is (0.39, 0.41), which means that the probability of answering a question correctly is very close to 0.4.\n\n\n\n\n\n\nFigure 5.4: The posterior predictive distribution for the number of correct answers on a test.\n\n\n\nFinally, Figure 5.4 shows the posterior predictive distribution for x^{\\mathrm{pred}}. It is striking how improbable the final success test result of 30 correct answers was.\n\n\n\n\n\n\nNoteExercises\n\n\n\n\nGiven the relatively imprecise censored information, in the form of a 10 point possible range of test scores for all but one of the tests, why is the posterior inference about accuracy so precise?\n\n\n\n\n\n\n\nTipAnswer\n\n\n\n\n\nBecause there are so many tests, even limited information per test adds up to a lot of information overall. There is a limited range of accuracy probabilities that are likely to generate scores in the 15 to 25 range repeatedly over 949 tests.\n\n\n\n\nWhat are some plausible explanations for the result from the posterior predictive analysis that the final test score of 30 out of 50 is very unlikely?\n\nModify the code to analyze a situation in which Cha Sa-soon only failed the test 10 times, again scoring in the 15 to 25 range, before succeeding with a score of 30.\n\nWhat is the 99% credible interval for \\theta now?\n\n\n\n\n\n\n\n\n\nWarningWhere next\n\n\n\nIn the source chapter, the short course, the full course, the stats course, and the modeling course each point at the same following chapter, labeled chap:heightGaussian. That chapter is not in this library, so those pointers are not links.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Cha Sa-soon</span>"
+    ]
+  }
+]
