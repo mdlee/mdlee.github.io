@@ -124,7 +124,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating slimcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -203,7 +203,7 @@ window.Quarto = {
         
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -224,10 +224,17 @@ window.Quarto = {
 </header>
 
 
-
-<div class="no-row-height column-margin column-container"><div class="">
-<p><img src="figures/chaSaSoonNYT.png" class="img-fluid" alt="Cha Sa-soon media reporting."></p>
-</div></div><p>In 2010, a number of media reports told the story of Cha Sa-soon, a Korean woman who had failed a written driving test 959 times, before succeeding on her 960th attempt. (Some media reports say the success was on the 950th attempt, but most seem to say the 960th). The driving test involved 50 questions and required 30 to be answered correctly in order to pass. The media reports explained that she had got somewhere between 15 and 25 questions correct for each of the 959 failed attempts, and got exactly 30 questions correct on the final successful attempt.</p>
+<div id="fig-nyt" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Cha Sa-soon media reporting.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nyt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/chaSaSoonNYT.png" class="img-fluid figure-img" alt="Cha Sa-soon media reporting.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nyt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Cha Sa-soon media reporting.
+</figcaption>
+</figure>
+</div>
+<p>In 2010, a number of media reports told the story of Cha Sa-soon, a Korean woman who had failed a written driving test 959 times, before succeeding on her 960th attempt. (Some media reports say the success was on the 950th attempt, but most seem to say the 960th). The driving test involved 50 questions and required 30 to be answered correctly in order to pass. The media reports explained that she had got somewhere between 15 and 25 questions correct for each of the 959 failed attempts, and got exactly 30 questions correct on the final successful attempt.</p>
 <p>One question that could be asked about this unusual situation is: “What is Cha Sa-soon’s probability of answering any question correctly, assuming all questions are equally difficult and there was no learning?” This question asks about Cha Sa-soon’s latent knowledge of driving rules. It is an interesting statistical challenge because most of the available information is censored. For most of the tests, we know a range within which her performance fell, but not the exact values.</p>
 <p>The model of Cha Sa-soon’s performance assumes <span class="math inline">x_i</span> is the number of correct answers on the <span class="math inline">i</span>th test. If <span class="math inline">\theta</span> is the probability of a correct answer we want to infer, then</p>
 <p><span class="math display">
@@ -240,11 +247,11 @@ x_i \sim \operatorname{binomial}(\theta, 50).
 <img src="figures/chaSaSoonCuts_tight.png" class="img-fluid figure-img" style="width:100.0%" alt="A line of test scores from 0 to 50, divided into five bands: 0 to 14, 15 to 25, 26 to 29, the single score 30, and 31 to 50.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cuts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.1: The cut points for censored observation of test scores.
+Figure&nbsp;5.2: The cut points for censored observation of test scores.
 </figcaption>
 </figure>
 </div>
-<p>The challenge is that we know that <span class="math inline">x_{960} = 30</span> but all of the other <span class="math inline">x_i</span> are censored, with <span class="math inline">15 \leq x_i \leq 25</span>. This censoring process can be represented in terms of the cut points for the number of correct answers that are shown in <a href="#fig-cuts" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>. They define the observed data <span class="math inline">y_i</span> as</p>
+<p>The challenge is that we know that <span class="math inline">x_{960} = 30</span> but all of the other <span class="math inline">x_i</span> are censored, with <span class="math inline">15 \leq x_i \leq 25</span>. This censoring process can be represented in terms of the cut points for the number of correct answers that are shown in <a href="#fig-cuts" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>. They define the observed data <span class="math inline">y_i</span> as</p>
 <p><span class="math display">
 y_i =
 \begin{cases}
@@ -255,28 +262,19 @@ y_i =
 4 &amp; \text{if } x_i \geq 31.
 \end{cases}
 </span></p>
-
-<div class="no-row-height column-margin column-container"><div class="">
-<p><a href="data/chaSaSoonObservations.csv">data/chaSaSoonObservations.csv</a></p>
-</div></div><p>In particular, <span class="math inline">y_i = 1</span> for the failed tests <span class="math inline">i = 1, 2, \ldots, 959</span> and <span class="math inline">y_{960} = 3</span> for the final test for which the exact score is known. Those codes are recorded in the data file.</p>
+<p>In particular, <span class="math inline">y_i = 1</span> for the failed tests <span class="math inline">i = 1, 2, \ldots, 959</span> and <span class="math inline">y_{960} = 3</span> for the final test for which the exact score is known. Those codes are recorded in the data file.</p>
 <div id="fig-gm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A graphical model. A node theta points to x sub i inside a plate over tests i. x sub i points to a shaded node y sub i. A constant n equals 50 also points to x sub i.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/chaSaSoon.png" class="img-fluid figure-img" style="width:80.0%" alt="A graphical model. A node theta points to x sub i inside a plate over tests i. x sub i points to a shaded node y sub i. A constant n equals 50 also points to x sub i.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.2: The Cha Sa-soon graphical model.
+Figure&nbsp;5.3: The Cha Sa-soon graphical model.
 </figcaption>
 </figure>
 </div>
-<p>The graphical model in <a href="#fig-gm" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> shows how the accuracy rate <span class="math inline">\theta</span> generates the number of correct answers <span class="math inline">x_i</span> out of <span class="math inline">n = 50</span> questions, but the <span class="math inline">x_i</span> are only observed as <span class="math inline">y_i</span> via censoring.</p>
+<p>The graphical model in <a href="#fig-gm" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> shows how the accuracy rate <span class="math inline">\theta</span> generates the number of correct answers <span class="math inline">x_i</span> out of <span class="math inline">n = 50</span> questions, but the <span class="math inline">x_i</span> are only observed as <span class="math inline">y_i</span> via censoring.</p>
 <p>The JAGS model uses the <code>dinterval</code> function to implement the censoring. It also defines the posterior predictive <code>xPred</code> for the number of correct answers in a test. Note that the cut points are defined in the <code>data</code> block, before the main <code>model</code> block.</p>
-
-<div class="no-row-height column-margin column-container"><div class="">
-<p><a href="code/chaSaSoon_1_jags.txt">code/chaSaSoon_1_jags.txt</a></p>
-</div><div class="">
-<p><a href="code/matlab/chaSaSoon.m">code/matlab/chaSaSoon.m</a></p>
-</div></div>
 <pre class="jags"><code># Cha Sa-soon
 data{
  cutPoint[1] = 14.5
@@ -298,22 +296,22 @@ model{
 <img src="figures/chaSaSoon_1_chaSaSoon_posterior.png" class="img-fluid figure-img" alt="A posterior histogram for theta, the probability of a correct answer. The mass sits in a narrow spike just under 0.40, with a 99 percent interval from 0.39 to 0.41.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-posterior-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.3: The posterior distribution for the probability of answering a question correctly.
+Figure&nbsp;5.4: The posterior distribution for the probability of answering a question correctly.
 </figcaption>
 </figure>
 </div>
-<p><a href="#fig-posterior" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> shows the posterior distribution for the accuracy rate <span class="math inline">\theta</span>. The 99% credible interval is <span class="math inline">(0.39, 0.41)</span>, which means that the probability of answering a question correctly is very close to 0.4.</p>
+<p><a href="#fig-posterior" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> shows the posterior distribution for the accuracy rate <span class="math inline">\theta</span>. The 99% credible interval is <span class="math inline">(0.39, 0.41)</span>, which means that the probability of answering a question correctly is very close to 0.4.</p>
 <div id="fig-predictive" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A posterior predictive histogram for the number of correct answers on a 50-question test. Counts from about 12 to 28 are plausible. A score of 30 is out in the far right tail.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="figures/chaSaSoon_1_chaSaSoon_posteriorPredictive.png" class="img-fluid figure-img" alt="A posterior predictive histogram for the number of correct answers on a 50-question test. Counts from about 12 to 28 are plausible. A score of 30 is out in the far right tail.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5.4: The posterior predictive distribution for the number of correct answers on a test.
+Figure&nbsp;5.5: The posterior predictive distribution for the number of correct answers on a test.
 </figcaption>
 </figure>
 </div>
-<p>Finally, <a href="#fig-predictive" class="quarto-xref">Figure&nbsp;<span>5.4</span></a> shows the posterior predictive distribution for <span class="math inline">x^{\mathrm{pred}}</span>. It is striking how improbable the final success test result of 30 correct answers was.</p>
+<p>Finally, <a href="#fig-predictive" class="quarto-xref">Figure&nbsp;<span>5.5</span></a> shows the posterior predictive distribution for <span class="math inline">x^{\mathrm{pred}}</span>. It is striking how improbable the final success test result of 30 correct answers was.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -350,19 +348,6 @@ Figure&nbsp;5.4: The posterior predictive distribution for the number of correct
 <ol start="3" type="1">
 <li>What is the 99% credible interval for <span class="math inline">\theta</span> now?</li>
 </ol>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Where next
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>In the source chapter, the short course, the full course, the stats course, and the modeling course each point at the same following chapter, labeled <code>chap:heightGaussian</code>. That chapter is not in this library, so those pointers are not links.</p>
 </div>
 </div>
 

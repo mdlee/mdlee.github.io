@@ -78,53 +78,10 @@ ul.task-list li input[type="checkbox"] {
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 
-  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script>document.addEventListener("DOMContentLoaded", function () {
- var mathElements = document.getElementsByClassName("math");
- var macros = [];
- for (var i = 0; i < mathElements.length; i++) {
-  var texText = mathElements[i].firstChild;
-  if (mathElements[i].tagName == "SPAN") {
-   katex.render(texText.data, mathElements[i], {
-    displayMode: mathElements[i].classList.contains('display'),
-    throwOnError: false,
-    macros: macros,
-    fleqn: false
-   });
-}}});
-  </script>
-  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
-<body class="nav-sidebar floating slimcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -209,7 +166,7 @@ window.Quarto = {
 </nav>
     </div>
 <!-- main -->
-<main class="content page-columns page-full" id="quarto-document-content">
+<main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -233,72 +190,9 @@ window.Quarto = {
 <p>Thorpe et al.&nbsp;(2024) considered data from a “citizen science” project in which non-expert citizens listened to audio recordings of frogs. Using expert judgments to establish the ground truth of whether a frog’s call is present in each recording, it is possible to assess the citizens’ detection performance.</p>
 <p>Performance can be characterized in terms of hit, miss, false alarm, and correct rejection counts, by treating recordings for which experts judge a frog is present as a signal stimulus. Thus, a hit is when a citizen correctly detects a frog, a miss occurs if they do not detect the presence of a frog, a false alarm occurs if they decide there is a frog when none is present, and a correct rejection occurs if they decide there is no frog when none is present.</p>
 <p>High threshold models are potentially useful for inferring detection rates and guessing biases. One interesting question is whether one high or two high threshold models are better accounts of the cognitive process. The choice of model depends on whether it is possible, in general, to perceive that a frog is absent from a recording. Without a general answer to this question, a sensible approach is to consider both models.</p>
-
-<div class="no-row-height column-margin column-container"><div class="">
-<p><code>code/chaSaSoon_1_jags.txt</code></p>
-</div></div><pre class="jags"><code># Cha Sa-soon
-data{
- cutPoint[1] = 14.5
- cutPoint[2] = 25.5
- cutPoint[3] = 29.5
- cutPoint[4] = 30.5
-}
-model{
-  for (i in 1:nAttempts){
-    y[i] ~ dinterval(x[i], cutPoint)
-    x[i] ~ dbin(theta, 50)
-  }
-  theta ~ dunif(0, 1)
-  xPred ~ dbin(theta, 50)
-}</code></pre>
-<p>The posterior distribution for the accuracy rate <span class="math inline">\theta</span> has a 99% credible interval of <span class="math inline">(0.39, 0.41)</span>, which means that the probability of answering a question correctly is very close to 0.4. The source chapter points that sentence at a figure, but the figure environment is commented out, so it is not on this page.</p>
-<p>Finally, <a href="#fig-frogs-predictive" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows the posterior predictive distribution for <span class="math inline">x^{\mathrm{pred}}</span>. It is striking how improbable the final success test result of 30 correct answers was.</p>
-<div id="fig-frogs-predictive" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A posterior predictive histogram for the number of correct answers on a 50-question test. Counts from about 12 to 28 are plausible. A score of 30 is out in the far right tail.">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-frogs-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="figures/chaSaSoon_1_chaSaSoon_posteriorPredictive.png" class="img-fluid figure-img" alt="A posterior predictive histogram for the number of correct answers on a 50-question test. Counts from about 12 to 28 are plausible. A score of 30 is out in the far right tail.">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-frogs-predictive-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.1: The posterior predictive distribution for the number of correct answers on a test.
-</figcaption>
-</figure>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Exercises
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ol type="1">
-<li>Given the relatively imprecise censored information, in the form of a 10 point possible range of test scores for all but one of the tests, why is the posterior inference about accuracy so precise?</li>
-<li>What are some plausible explanations for the result from the posterior predictive analysis that the final test score of 30 out of 50 is very unlikely?</li>
-</ol>
-<p>Modify the code to analyze a situation in which Cha Sa-soon only failed the test 10 times, again scoring in the 15 to 25 range, before succeeding with a score of 30.</p>
-<ol start="3" type="1">
-<li>What is the 99% credible interval for <span class="math inline">\theta</span> now?</li>
-</ol>
-</div>
-</div>
 <section id="references" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="references"><span class="header-section-number">3.1</span> References</h2>
 <p>Thorpe, A., Kelly, O., Callen, A., Griffin, A. S., and Brown, S. D. (2024). Using a cognitive model to understand crowdsourced data from citizen scientists. <em>Behavior Research Methods</em>, 56(4), 3589–3605.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>Where next
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>In the source chapter, the short course, the full course, the stats course, and the modeling course each point at the same following chapter, labeled <code>chap:heightGaussian</code>. That chapter is not in this library, so those pointers are not links.</p>
-</div>
-</div>
 
 
 </section>
