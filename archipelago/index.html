@@ -74,6 +74,29 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
+<style>
+  #quarto-document-content .catalog-table {
+    width: 100%;
+    max-width: 56rem;
+  }
+  #quarto-document-content .catalog-table th:first-child,
+  #quarto-document-content .catalog-table td:first-child {
+    width: 42%;
+    min-width: 14rem;
+    white-space: nowrap;
+    padding-right: 1.5rem;
+  }
+  #quarto-document-content .catalog-table th:nth-child(2),
+  #quarto-document-content .catalog-table td:nth-child(2) {
+    width: 42%;
+  }
+  #quarto-document-content .catalog-table th:last-child,
+  #quarto-document-content .catalog-table td:last-child {
+    width: 16%;
+    text-align: right;
+    padding-right: 0;
+  }
+</style>
 
 
 </head>
@@ -95,20 +118,12 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Contents</h2>
-   
-  <ul>
-  <li><a href="#cases" id="toc-cases" class="nav-link active" data-scroll-target="#cases">Cases</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -117,7 +132,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -129,30 +144,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>The book PDF is <a href="https://mdlee.github.io/files/archipelago.pdf">archipelago.pdf</a>.</p>
-<section id="cases" class="level2">
-<h2 data-anchor-id="cases">Cases</h2>
-<table class="caption-top table">
+<p>The compiled book: <a href="https://mdlee.github.io/files/archipelago.pdf">archipelago.pdf</a></p>
+<table class="catalog-table caption-top table">
 <thead>
 <tr class="header">
-<th>Title</th>
-<th style="text-align: right;">Difficulty</th>
-<th>Theory</th>
-<th>Method</th>
+<th data-quarto-table-cell-role="th">Title</th>
+<th data-quarto-table-cell-role="th">Methods</th>
+<th data-quarto-table-cell-role="th">Difficulty</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><a href="./cases/cha-sa-soon/index.html">Cha Sa-soon</a></td>
-<td style="text-align: right;">2</td>
-<td>Knowledge</td>
 <td>Binomial, Censoring, Posterior prediction</td>
+<td>2</td>
 </tr>
 </tbody>
 </table>
 
 
-</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

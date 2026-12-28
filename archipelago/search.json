@@ -11,13 +11,6 @@
     "href": "index.html",
     "title": "Archipelago",
     "section": "",
-    "text": "The book PDF is archipelago.pdf."
-  },
-  {
-    "objectID": "index.html#cases",
-    "href": "index.html#cases",
-    "title": "Archipelago",
-    "section": "Cases",
-    "text": "Cases\n\n\n\nTitle\nDifficulty\nTheory\nMethod\n\n\n\n\nCha Sa-soon\n2\nKnowledge\nBinomial, Censoring, Posterior prediction"
+    "text": "The compiled book: archipelago.pdf\n\n\n\nTitle\nMethods\nDifficulty\n\n\n\n\nCha Sa-soon\nBinomial, Censoring, Posterior prediction\n2"
   }
 ]
