@@ -305,6 +305,13 @@
     "href": "index.html",
     "title": "Twelve Angry Models",
     "section": "",
+    "text": "Compiled book\nCode on GitHub\nOnline version"
+  },
+  {
+    "objectID": "title/index.html",
+    "href": "title/index.html",
+    "title": "Twelve Angry Models",
+    "section": "",
     "text": "The compiled book: twelveAngryModels.pdf\n\n\n\n\nChapter\nExamples\n\n\n\n\n0\nIntroduction\n\n\n\n1\nSuccess Rate\nCoin Tossing, Online Sellers, Free Throws, Student Grades, Hierarchical Grades, Movie Ratings, US Election\n\n\n2\nTwo-Choice Signal Detection\nWine Tasting, The Mentalist, Siblings or Dating, Pilot Landing, Grammatical Acceptability, Amyloid Memory\n\n\n3\nHigh Threshold Models\nHead Injury, Citizen Frogs, Pilot Landing, Amyloid Memory\n\n\n4\nLogistic Choice\nMixed Gambles, Duration Perception, Modality Duration Discrimination\n\n\n5\nMultiple-Choice Signal Detection\nVisual Metacognition, Conditioned Recognition, Baggage Screening, Fake News\n\n\n6\nRasch Model\nClass Exam, Risk Perception, Cricket Santa, Critic Content\n\n\n7\nThurstone Scaling\nUS States, Piano Advertisements, Basketball Predictions, Star Wars\n\n\n8\nEZ Diffusion\nRandom Dot Motion, Speed-Accuracy Tradeoff, Book Pages, Numerosity"
   },
   {
