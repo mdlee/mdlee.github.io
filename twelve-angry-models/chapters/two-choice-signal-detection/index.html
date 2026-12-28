@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2 Two-Choice Signal Detection – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#the-two-choice-signal-detection-model" id="toc-the-two-choice-signal-detection-model" class="nav-link active" data-scroll-target="#the-two-choice-signal-detection-model"><span class="book-number">2.1</span> The Two-Choice Signal Detection Model</a>
+  <ul class="collapse">
+  <li><a href="#the-two-choice-signal-detection-model-motivation" id="toc-the-two-choice-signal-detection-model-motivation" class="nav-link" data-scroll-target="#the-two-choice-signal-detection-model-motivation"><span class="book-number">2.1.1</span> Motivation</a></li>
+  <li><a href="#the-two-choice-signal-detection-model-model" id="toc-the-two-choice-signal-detection-model-model" class="nav-link" data-scroll-target="#the-two-choice-signal-detection-model-model"><span class="book-number">2.1.2</span> Model</a></li>
+  <li><a href="#the-two-choice-signal-detection-model-mechanics" id="toc-the-two-choice-signal-detection-model-mechanics" class="nav-link" data-scroll-target="#the-two-choice-signal-detection-model-mechanics"><span class="book-number">2.1.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#wine-tasting" id="toc-wine-tasting" class="nav-link" data-scroll-target="#wine-tasting"><span class="book-number">2.2</span> <em>Wine Tasting</em></a>
+  <ul class="collapse">
+  <li><a href="#wine-tasting-data" id="toc-wine-tasting-data" class="nav-link" data-scroll-target="#wine-tasting-data">Data</a></li>
+  <li><a href="#wine-tasting-results" id="toc-wine-tasting-results" class="nav-link" data-scroll-target="#wine-tasting-results">Results</a></li>
+  </ul></li>
+  <li><a href="#the-mentalist" id="toc-the-mentalist" class="nav-link" data-scroll-target="#the-mentalist"><span class="book-number">2.3</span> <em>The Mentalist</em></a>
+  <ul class="collapse">
+  <li><a href="#the-mentalist-data" id="toc-the-mentalist-data" class="nav-link" data-scroll-target="#the-mentalist-data">Data</a></li>
+  <li><a href="#the-mentalist-results" id="toc-the-mentalist-results" class="nav-link" data-scroll-target="#the-mentalist-results">Results</a></li>
+  </ul></li>
+  <li><a href="#siblings-or-dating" id="toc-siblings-or-dating" class="nav-link" data-scroll-target="#siblings-or-dating"><span class="book-number">2.4</span> <em>Siblings or Dating</em></a>
+  <ul class="collapse">
+  <li><a href="#siblings-or-dating-data" id="toc-siblings-or-dating-data" class="nav-link" data-scroll-target="#siblings-or-dating-data">Data</a></li>
+  <li><a href="#siblings-or-dating-results" id="toc-siblings-or-dating-results" class="nav-link" data-scroll-target="#siblings-or-dating-results">Results</a></li>
+  </ul></li>
+  <li><a href="#pilot-landing" id="toc-pilot-landing" class="nav-link" data-scroll-target="#pilot-landing"><span class="book-number">2.5</span> <em>Pilot Landing</em></a>
+  <ul class="collapse">
+  <li><a href="#pilot-landing-data" id="toc-pilot-landing-data" class="nav-link" data-scroll-target="#pilot-landing-data">Data</a></li>
+  <li><a href="#pilot-landing-results" id="toc-pilot-landing-results" class="nav-link" data-scroll-target="#pilot-landing-results">Results</a></li>
+  </ul></li>
+  <li><a href="#the-hierarchical-two-choice-signal-detection-model" id="toc-the-hierarchical-two-choice-signal-detection-model" class="nav-link" data-scroll-target="#the-hierarchical-two-choice-signal-detection-model"><span class="book-number">2.6</span> The Hierarchical Two-Choice Signal Detection Model</a>
+  <ul class="collapse">
+  <li><a href="#the-hierarchical-two-choice-signal-detection-model-motivation" id="toc-the-hierarchical-two-choice-signal-detection-model-motivation" class="nav-link" data-scroll-target="#the-hierarchical-two-choice-signal-detection-model-motivation"><span class="book-number">2.6.1</span> Motivation</a></li>
+  <li><a href="#the-hierarchical-two-choice-signal-detection-model-model" id="toc-the-hierarchical-two-choice-signal-detection-model-model" class="nav-link" data-scroll-target="#the-hierarchical-two-choice-signal-detection-model-model"><span class="book-number">2.6.2</span> Model</a></li>
+  <li><a href="#the-hierarchical-two-choice-signal-detection-model-mechanics" id="toc-the-hierarchical-two-choice-signal-detection-model-mechanics" class="nav-link" data-scroll-target="#the-hierarchical-two-choice-signal-detection-model-mechanics"><span class="book-number">2.6.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#grammatical-acceptability" id="toc-grammatical-acceptability" class="nav-link" data-scroll-target="#grammatical-acceptability"><span class="book-number">2.7</span> <em>Grammatical Acceptability</em></a>
+  <ul class="collapse">
+  <li><a href="#grammatical-acceptability-data" id="toc-grammatical-acceptability-data" class="nav-link" data-scroll-target="#grammatical-acceptability-data">Data</a></li>
+  <li><a href="#grammatical-acceptability-results" id="toc-grammatical-acceptability-results" class="nav-link" data-scroll-target="#grammatical-acceptability-results">Results</a></li>
+  </ul></li>
+  <li><a href="#amyloid-memory" id="toc-amyloid-memory" class="nav-link" data-scroll-target="#amyloid-memory"><span class="book-number">2.8</span> <em>Amyloid Memory</em></a>
+  <ul class="collapse">
+  <li><a href="#amyloid-memory-data" id="toc-amyloid-memory-data" class="nav-link" data-scroll-target="#amyloid-memory-data">Data</a></li>
+  <li><a href="#amyloid-memory-results" id="toc-amyloid-memory-results" class="nav-link" data-scroll-target="#amyloid-memory-results">Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">2.9</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-the-two-choice-signal-detection-model" id="toc-formal-details-the-two-choice-signal-detection-model" class="nav-link" data-scroll-target="#formal-details-the-two-choice-signal-detection-model"><span class="book-number">2.9.1</span> The Two-Choice Signal Detection Model</a></li>
+  <li><a href="#formal-details-jasp-implementation" id="toc-formal-details-jasp-implementation" class="nav-link" data-scroll-target="#formal-details-jasp-implementation"><span class="book-number">2.9.2</span> JASP Implementation</a></li>
+  <li><a href="#formal-details-the-hierarchical-two-choice-signal-detection-model" id="toc-formal-details-the-hierarchical-two-choice-signal-detection-model" class="nav-link" data-scroll-target="#formal-details-the-hierarchical-two-choice-signal-detection-model"><span class="book-number">2.9.3</span> The Hierarchical Two-Choice Signal Detection Model</a></li>
+  <li><a href="#formal-details-jasp-implementation-2" id="toc-formal-details-jasp-implementation-2" class="nav-link" data-scroll-target="#formal-details-jasp-implementation-2"><span class="book-number">2.9.4</span> JASP Implementation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">2 Two-Choice Signal Detection</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-two-choice-signal-detection-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-two-choice-signal-detection-model"><span class="book-number">2.1</span> The Two-Choice Signal Detection Model</h2>
+<section id="the-two-choice-signal-detection-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-two-choice-signal-detection-model-motivation"><span class="book-number">2.1.1</span> Motivation</h3>
+<p>Signal detection theory <span class="citation" data-cites="GreenSwets1966 macmillan2001signal">(<a href="#ref-GreenSwets1966" role="doc-biblioref">Green and Swets 1966</a>; <a href="#ref-macmillan2001signal" role="doc-biblioref">Macmillan 2001</a>)</span> is a widely used framework for data analysis in science and engineering. As a cognitive model, signal detection theory deals with the general situation in which people have to decide whether or not there is a “signal” or “target” in the environment. As one concrete example imagine you are a submarine sonar operator and your job is to monitor the outside surrounding environment trying to distinguish between a signal that indicates a missile is coming towards you, and just general noise caused by fish in the seabed or normal currents or something that does not require action. Or imagine that your job is to spot forged paintings. The signal in this case is the presence of a forgery among genuine paintings.</p>
+<p>In both of these situations there are two possible states of the world. There is either really a “signal,” a missile or a forgery, or there is only what is termed “noise,” which is just the normal environment absent any signal. The decision to be made is whether a signal is present or not. This leads to the <span class="math inline">2\times 2</span> table with four possibilities shown in <a href="#table-sdt">Table&nbsp;2.1</a>.</p>
+<div id="table-sdt">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.1:</span> The four outcomes in a signal detection task.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">really signal</th>
+<th style="text-align: center;">really noise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">detect signal</td>
+<td style="text-align: center;">hit</td>
+<td style="text-align: center;">false alarm</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">detect no signal</td>
+<td style="text-align: center;">miss</td>
+<td style="text-align: center;">correct rejection</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The four possibilities are:</p>
+<ul>
+<li><p>If the decision is that there is a signal when there really is one, the decision is called a <em>hit</em>. This corresponds to there really being a missile and you detecting it, or a painting really being a forgery and you spotting it.</p></li>
+<li><p>If the decision is that there is a signal when there really is not, the decision is called a <em>false alarm</em>. This corresponds to thinking you detected a missile when there really was not one, or claiming a painting is a forgery when it is genuine.</p></li>
+<li><p>If the decision is that there is no signal when there really is one, the decision is called a <em>miss</em>. This corresponds to failing to detect an incoming missile, or not noticing that a painting is a forgery.</p></li>
+<li><p>If the decision is that there is not a signal and there really is not, the decision is called a <em>correct rejection</em>. This corresponds to deciding there is no missile when there is not one, or correctly believing a painting to be authentic.</p></li>
+</ul>
+<p>Signal detection theory provides a modeling framework for understanding and interpreting patterns of hits, false alarms, misses, and correct rejections in psychological terms. It does this by making assumptions about both stimulus representation and decision making.</p>
+<p>The representational assumption leads to the concept of <em>discriminability</em>. Signal detection theory assumes there is a uni-dimensional latent continuum on which stimuli are experienced. The idea is that whatever perceptual and cognitive processes are involved in detecting missiles, spotting forgeries, or generally identifying target stimuli can be summarized in terms of a number that measures “strength” of evidence for a signal. That strength is called discriminability. It is a measure of how far the signal and noise distribution are separated from each other, and is often a property of the stimulus.</p>
+<p>The decision-making assumption leads to the concept of <em>bias</em>. Signal detection theory assumes there is a criterion level of strength that determines whether or not a signal is present. Given that perfect discriminability is rarely possible, it is inevitable that errors will be made. A tendency to believe signals are present will lead to many false alarms but few misses. This would correspond to deciding that every hint of a missile was in fact a missile. A tendency to believe signals are not present will lead to many misses but few false alarms. This would correspond to discounting the possibility of forgery and deciding paintings are usually genuine. This decision-making tendency is called bias, and is usually under some level of conscious control.</p>
+</section>
+<section id="the-two-choice-signal-detection-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-two-choice-signal-detection-model-model"><span class="book-number">2.1.2</span> Model</h3>
+<div id="figure-sdtFramework" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/signalDetectionTheory.png" class="img-fluid" style="width: 100%;" alt="Figure 2.1: The assumptions of the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.1:</span> The assumptions of the two-choice signal detection model.</p></div>
+<p><a href="#figure-sdtFramework">Figure&nbsp;2.1</a> shows the representational and decision-making assumptions for a two-choice signal detection model. The signal and noise distributions have equal variance and are separated by a discriminability <span class="math inline">d^\prime</span> (pronounced “d prime”). A decision criterion <span class="math inline">k</span> is also shown. On each trial, the model assumes a strength value for the current stimulus is sampled from either the signal or noise distribution, depending on whether or not the stimulus really does include a signal. If the sampled strength is above a decision criterion&nbsp;<span class="math inline">k</span>, the decision is made that a signal is present.</p>
+<div id="figure-sdtProbs" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/signalDetectionTheoryProbabilities.png" class="img-fluid" style="width: 100%;" alt="Figure 2.2: Hit, false alarm, miss, and correct rejection decision probabilities according to the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.2:</span> Hit, false alarm, miss, and correct rejection decision probabilities according to the two-choice signal detection model.</p></div>
+<p><a href="#figure-sdtProbs">Figure&nbsp;2.2</a> shows how the probabilities of hits, false alarms, misses, and correct rejections are determined by the discriminability&nbsp;<span class="math inline">d^\prime</span> and the criterion&nbsp;<span class="math inline">k</span> parameters. If there really is a signal, and the sample is greater than the criterion, then a hit will result, because there was a signal and the “detect signal” decision is made. That corresponds to the blue area. If the sample is smaller than the criterion, then a miss will result. That corresponds to the green area. Together the hit and miss probabilities have to sum to one, since they are the only two possibilities when a signal is present. Geometrically, the area under the signal distribution is one, and the blue and green areas partition it into the complementary hit and miss probabilities. The same logic applies if there is no signal, and the sample is drawn from the noise distribution. Samples greater than the criterion will lead to false alarms, and correspond to the red area. Samples smaller than the criterion will lead to correct rejections, and correspond to the yellow area. The sum of false alarms and correct rejections is also one.</p>
+<div id="figure-SDTmeasures" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/signalDetectionTheoryMeasures.png" class="img-fluid" style="width: 100%;" alt="Figure 2.3: Measures of bias in the two-choice signal detection theory model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.3:</span> Measures of bias in the two-choice signal detection theory model.</p></div>
+<p><a href="#figure-SDTmeasures">Figure&nbsp;2.3</a> shows how <span class="math inline">d^\prime</span> and <span class="math inline">k</span> can be used to measure bias. One way is to compare the criterion value&nbsp;<span class="math inline">k</span> to the value <span class="math inline">\frac{1}{2}d^\prime</span>. Exactly halfway between the means of of the signal and noise distributions, at <span class="math inline">\frac{1}{2}d^\prime</span>, is where the two distributions have equal probability. That makes the value <span class="math inline">\frac{1}{2}d^\prime</span> an unbiased criterion, because it guarantees an equal probability for both false alarms and misses. Accordingly, the difference <span class="math inline">c=k-\frac{1}{2}d^\prime</span> provides a measure of bias. The criterion is unbiased if <span class="math inline">c=0</span>. If the criterion is smaller than the unbiased value, the bias&nbsp;<span class="math inline">c</span> becomes negative, it becomes more like to make “detect signal” responses, and false alarms become more likely than misses. If the criterion is greater than the unbiased value, the bias <span class="math inline">c</span> becomes positive, it becomes more like to make “detect noise” responses, and misses become more likely than false alarms.</p>
+<p>Another way to measure bias is in terms of the relative probability of signal versus noise at the criterion value. The relative heights of the signal and noise distributions provide this relative probability. In <a href="#figure-SDTmeasures">Figure&nbsp;2.3</a> the noise distribution is about three times higher than the signal distribution at the criterion value&nbsp;<span class="math inline">k</span>. This means that the probability is three times greater that a sample with strength&nbsp;<span class="math inline">k</span> will correspond to noise rather than signal. Thus, setting the criterion here corresponds to a prior bias in favor of the “detect noise” response. This relative bias&nbsp;<span class="math inline">\beta</span> compares the two heights shown in <a href="#figure-SDTmeasures">Figure&nbsp;2.3</a>.</p>
+<div id="figure-sdtModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdtModel.png" class="img-fluid" style="width: 100%;" alt="Figure 2.4: The structure of the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.4:</span> The structure of the two-choice signal detection model.</p></div>
+<p><a href="#figure-sdtModel">Figure&nbsp;2.4</a> summarizes the structure of the two-choice signal detection model, showing how it relates the discriminability&nbsp;<span class="math inline">d^\prime</span> and the bias&nbsp;<span class="math inline">c</span> parameters to the observed counts of hits&nbsp;<span class="math inline">k^{\mathrm{h}}</span>, false alarms&nbsp;<span class="math inline">k^{\mathrm{f}}</span>, misses&nbsp;<span class="math inline">k^{\mathrm{m}}</span>, and correct rejections&nbsp;<span class="math inline">k^{\mathrm{c}}</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Inference about <span class="math inline">d^\prime</span> and <span class="math inline">c</span> come from the counts. The model can use what is inferred about <span class="math inline">d^\prime</span> and <span class="math inline">c</span>s to make predictions about how many hits <span class="math inline">\hat{k}^{\mathrm{h}}</span> will be observed in <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal trials, and how many false alarms <span class="math inline">\hat{k}^{\mathrm{f}}</span> will be observed in <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise trials. These predicted counts immediately also determine predictions about misses and correct rejections, since every signal trial must produce either a hit or a miss, and every noise trial must produce either a false alarm or a correct rejection.</p>
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;It is unfortunate that the standard symbol the literature uses for the criterion is <span class="math inline">k</span>, and that this clashes with the hit, false alarm, miss, and correct rejection counts <span class="math inline">k^{\mathrm{h}}</span>, <span class="math inline">k^{\mathrm{f}}</span>, <span class="math inline">k^{\mathrm{m}}</span>, and <span class="math inline">k^{\mathrm{c}}</span>. They can be distinguished by the labeling superscripts for the counts.</p></div></div><p>The bias parameter&nbsp;<span class="math inline">c</span> is shown in <a href="#figure-sdtModel">Figure&nbsp;2.4</a> because it is the most commonly used, but it would also be reasonable to use either the criterion&nbsp;<span class="math inline">k</span> or relative bias&nbsp;<span class="math inline">\beta</span> parameters. Any of these three parameters paired with <span class="math inline">d^\prime</span> define the two-choice signal detection model. One reason to prefer the bias&nbsp;<span class="math inline">c</span> or relative bias&nbsp;<span class="math inline">\beta</span> over the criterion&nbsp;<span class="math inline">k</span> is that they are often more independent of the discriminability&nbsp;<span class="math inline">d^\prime</span>. Whether bias&nbsp;<span class="math inline">c</span> or relative bias&nbsp;<span class="math inline">\beta</span> is more useful varies according to context, as the worked examples demonstrate.</p>
+</section>
+<section id="the-two-choice-signal-detection-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-two-choice-signal-detection-model-mechanics"><span class="book-number">2.1.3</span> Mechanics</h3>
+<p><a href="#table-sdtModelJASP">Table&nbsp;2.2</a> details the meaning of the parameters and variables in the signal detection theory model, their name in the model as shown in <a href="#figure-sdtModel">Figure&nbsp;2.4</a>, and their name in JASP.</p>
+<div id="table-sdtModelJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.2:</span> The meaning of the observed variables and latent parameters in the two-choice signal detection model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">discriminability</td>
+<td style="text-align: center;"><span class="math inline">d^\prime</span></td>
+<td style="text-align: left;"><code>d</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">bias</td>
+<td style="text-align: center;"><span class="math inline">c</span></td>
+<td style="text-align: left;"><code>c</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">hit count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hit</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">false alarm count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>fa</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">miss count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{m}}</span></td>
+<td style="text-align: left;"><code>miss</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">correct rejection count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{c}}</span></td>
+<td style="text-align: left;"><code>cr</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="rule-above"></span>criterion</td>
+<td style="text-align: center;"><span class="math inline">k</span></td>
+<td style="text-align: left;"><code>k</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">relative bias</td>
+<td style="text-align: center;"><span class="math inline">\beta</span></td>
+<td style="text-align: left;"><code>beta</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">predicted hit count</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hitPrd</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">predicted false alarm count</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>faPrd</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of signal observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{s}}</span></td>
+<td style="text-align: left;"><code>nPrdSig</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of noise observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{n}}</span></td>
+<td style="text-align: left;"><code>nPrdNoi</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first set of variables in <a href="#table-sdtModelJASP">Table&nbsp;2.2</a> are the core parameters and data included in <a href="#figure-sdtModel">Figure&nbsp;2.4</a>. These are the discriminability&nbsp;<span class="math inline">d^\prime</span> and the bias&nbsp;<span class="math inline">c</span> parameters, and the four signal detection data counts. The second set of variables include the alternative criterion&nbsp;<span class="math inline">k</span> and relative bias&nbsp;<span class="math inline">\beta</span> measures of decision making, and the variables associated with posterior predictive analysis.</p>
+<section id="the-two-choice-signal-detection-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-two-choice-signal-detection-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-sdtData">Table&nbsp;2.3</a> shows the general JASP data format using the data from the <em>Pilot Landing</em> example.</p>
+<div id="table-sdtData" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.3:</span> JASP data format for the two-choice signal detection model.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> hit</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> fa</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> miss</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> cr</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdSig</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdNoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">99</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">99</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first four columns correspond to the signal detection counts. The final two columns correspond to the number of signal and noise trials to be used for the posterior predictive analysis. Each row in the data corresponds to an individual. Note that there is no requirement that any individual has the same number of signal and noise observations in the observed counts. There is also no requirement that the posterior predictive analysis for different individuals involve the same numbers of signal and noise observations.</p>
+</section>
+<section id="the-two-choice-signal-detection-model-mechanics-output-inferences" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-two-choice-signal-detection-model-mechanics-output-inferences">Output inferences</h4>
+<p>The JASP implementation provides three analyses:</p>
+<ul>
+<li><p><strong>discriminability, criterion, and bias marginal posteriors</strong>: the marginal posterior distributions of the discriminability&nbsp;<span class="math inline">d^\prime</span>, bias&nbsp;<span class="math inline">c</span>, criterion&nbsp;<span class="math inline">k</span>, and relative bias&nbsp;<span class="math inline">\beta</span> for each individual</p></li>
+<li><p><strong>discriminability and bias joint posteriors</strong>: the joint and marginal posterior distribution of the discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span> for each individual</p></li>
+<li><p><strong>hit and false alarm count posterior predictions</strong>: the posterior predictive distribution of the hit count&nbsp;<span class="math inline">\hat{k}^{\mathrm{h}}</span> and false alarm count&nbsp;<span class="math inline">\hat{k}^{\mathrm{f}}</span> for each individual from <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal observations and <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise observations</p></li>
+</ul>
+<p>The first analysis provides marginal posterior distributions for all four parameters. The second analysis focuses on discriminability and bias, showing both their marginal and joint posterior distributions. The posterior predictive analysis examines the distribution of predicted hit and false alarm counts for the specified number of signal and noise observations.</p>
+</section>
+</section>
+</section>
+<section id="wine-tasting" class="level2 page-columns page-full">
+<h2 data-anchor-id="wine-tasting"><span class="book-number">2.2</span> <em>Wine Tasting</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/02-twoChoiceSDT/wineTasting/wineTasting.jasp"><code>wineTasting.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="abdi2007signal">Abdi (<a href="#ref-abdi2007signal" role="doc-biblioref">2007</a>)</span> presents an example with a wine taster who is trying to detect the presence of added Gamay in a Pinot Noir wine. According to <a href="https://winefolly.com/deep-dive/tasters-guide-to-gamay-wine/">this source</a>, Gamay is an inferior grape that has dominant flavors including “banana” and “potting soil.” The signal detection problem is to identify the possible presence of contaminating Gamay grape as each wine is tasted.</p>
+<section id="wine-tasting-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="wine-tasting-data">Data</h3>
+<p>The data <span class="citation" data-cites="abdi2007signal">Abdi (<a href="#ref-abdi2007signal" role="doc-biblioref">2007</a>)</span> provides are shown in <a href="#table-wineData">Table&nbsp;2.4</a>, and involve 10 contaminated wines and 10 non-contaminated ones.</p>
+<div id="table-wineData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.4:</span> Wine tasting data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">gamay</th>
+<th style="text-align: center;">pure pinot noir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">detect gamay</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">detect no gamay</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The wine taster detects Gamay for 9 of the 10 contaminated wines, which corresponds to 9 hits and 1 miss. They incorrectly identify Gamay in 2 of the 10 non-contaminated wines, which corresponds to 2 false alarms and 8 correct rejections.</p>
+</section>
+<section id="wine-tasting-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="wine-tasting-results">Results</h3>
+<section id="wine-tasting-results-marginal-posterior-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="wine-tasting-results-marginal-posterior-distributions">Marginal posterior distributions</h4>
+<div id="figure-marginalWine" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/twoChoiceSDT_1_wineTasting_marginals.png" class="img-fluid" style="width: 100%;" alt="Figure 2.5: The marginal posterior distributions of discriminability d^prime, criterion k, bias c, and relative bias beta for the wine tasting data, based on the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.5:</span> The marginal posterior distributions of discriminability&nbsp;<span class="math inline">d^\prime</span>, criterion&nbsp;<span class="math inline">k</span>, bias <span class="math inline">c</span>, and relative bias&nbsp;<span class="math inline">\beta</span> for the wine tasting data, based on the two-choice signal detection model.</p></div>
+<p><a href="#figure-marginalWine">Figure&nbsp;2.5</a> shows the marginal posterior distributions for the discriminability&nbsp;<span class="math inline">d^\prime</span>, bias&nbsp;<span class="math inline">c</span>, criterion&nbsp;<span class="math inline">k</span>, and relative bias <span class="math inline">\beta</span> parameters. The mean posterior discriminability is <span class="math inline">d^\prime=2.13</span> and the 95% credible interval is <span class="math inline">\left(0.81, 3.56\right)</span>. The mean posterior bias is <span class="math inline">c=-0.25</span> and the 95% credible interval is <span class="math inline">\left(-0.95, 0.42\right)</span>. The mean posterior criterion is <span class="math inline">k=0.81</span> and the 95% credible interval is <span class="math inline">\left(-0.03, 1.72\right)</span>. The mean posterior relative bias is <span class="math inline">\beta=0.77</span> and the 95% credible interval is <span class="math inline">\left(0.06, 2.59\right)</span>.</p>
+<p>These inferences provide one way to reach conclusions about the Gamay detection abilities of the wine taster. The most important conclusion is that there is large uncertainty about how well the taster can distinguish the presence of Gamay, as reflected in the posterior for discriminability. A <span class="math inline">d^\prime=0.8</span> would correspond to quite modest detection ability while a <span class="math inline">d^\prime=3.6</span> would correspond to excellent detection ability, and both are possible. Most likely the <span class="math inline">d^\prime</span> is around 2, which is good detection ability. But, it is impossible to reach a strong conclusion, because of the uncertainty in the posterior. This uncertainty comes from the limited available data: the taster only evaluated 20 wines.</p>
+<p>Similarly, it is hard to say anything definitive about the decision-making strategy of the wine taster. This is measured by the bias&nbsp;<span class="math inline">c</span>, or its re-expression as criterion&nbsp;<span class="math inline">k</span> or relative bias&nbsp;<span class="math inline">\beta</span>. All of these measures also have significant posterior uncertainty. The criterion, for example, could be as low as <span class="math inline">k=-0.03</span>, which below the mean of the noise distribution and would lead to lots of false alarms, or as high as <span class="math inline">k=1.7</span>, which is well into the right tail of the noise distribution, and would lead to few false alarms.</p>
+</section>
+<section id="wine-tasting-results-joint-posterior-distribution-of-discriminability-and-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="wine-tasting-results-joint-posterior-distribution-of-discriminability-and-bias">Joint posterior distribution of discriminability and bias</h4>
+<div id="figure-jointDiscriminabilityBiasWine" class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="figures/sdtSingle_1_wineTasting_bias.png" class="img-fluid" style="width: 100%;" alt="Figure 2.6: The joint and marginal posterior distributions of the discriminability d^prime and bias c for the wine tasting data, and two-choice signal detection model interpretations of five specific possibilities labeled a–e."></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="figures/sdtSingle_1_wineTasting_SDT.png" class="img-fluid" style="width: 100%;" alt="Figure 2.6: The joint and marginal posterior distributions of the discriminability d^prime and bias c for the wine tasting data, and two-choice signal detection model interpretations of five specific possibilities labeled a–e."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.6:</span> The joint and marginal posterior distributions of the discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span> for the wine tasting data, and two-choice signal detection model interpretations of five specific possibilities labeled a–e.</p></div>
+<p><a href="#figure-jointDiscriminabilityBiasWine">Figure&nbsp;2.6</a> shows the joint and marginal posteriors for discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span>. The marginal distributions at the top and the right are the same as those shown in <a href="#figure-marginalWine">Figure&nbsp;2.5</a>. The joint distribution is shown in the main central panel.</p>
+<p>Five points a–e in the joint posterior distribution are highlighted. Each of these corresponds to a specific combination of discriminability and bias that is possible, based on the data. To help understand how to interpret joint posterior distributions, each of these points is explicitly represented in terms of the two-choice signal detection model below.</p>
+<p>Point a is in the heart of the joint posterior, and is representative of what is the most likely state of affairs. It corresponds to a discriminability of about 2 and a bias just slightly below zero. The interpretation of this combination of parameter values would be that the wine taster has good detection ability, and is slightly more likely to produce false alarms than misses.</p>
+<p>The other points b–e are less likely, but remain possible given the limited data. Point b, for example, corresponds to much smaller discriminability and a much greater bias in favor of making false alarms over misses. Point e corresponds to much higher discriminability and a slight bias in favor of misses over false alarms, although with such high discriminability that very few errors are likely. Points b and d complete the extreme possibilities.</p>
+<p>A good substantive summary of the wine tasters performance in the task should acknowledge what is likely, but also what is possible given the uncertainty. This summary could be something like:</p>
+<blockquote class="blockquote">
+<p>“There is some evidence that the wine taster is good at distinguishing Gamay and that they have a bias, when they make errors, towards saying Gamay is present when it is not rather than failing to detect Gamay. The mean posterior discriminability is <span class="math inline">d^\prime=2.13</span> and the mean posterior bias is <span class="math inline">c=-0.25</span>. But the evidence is far from conclusive. The taster could have much better or much worse detection abilities, since the 95% credible interval for discriminability&nbsp;<span class="math inline">d^\prime</span> is <span class="math inline">\left(0.81, 3.56\right)</span>. They could be also using decision-making strategies that are not biased towards false alarms, since the 95% credible interval for bias&nbsp;<span class="math inline">c</span> is <span class="math inline">\left(-0.95, 0.42\right)</span>.”</p>
+</blockquote>
+</section>
+<section id="wine-tasting-results-joint-posterior-distribution-of-discriminability-and-criterion" class="level4 page-columns page-full">
+<h4 data-anchor-id="wine-tasting-results-joint-posterior-distribution-of-discriminability-and-criterion">Joint posterior distribution of discriminability and criterion</h4>
+<div id="figure-jointDiscriminabilityCriterionWine" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdtSingle_1_wineTasting.png" class="img-fluid" style="width: 100%;" alt="Figure 2.7: The joint posterior distribution between the discriminability d^prime and criterion k for the wine tasting data, based on the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.7:</span> The joint posterior distribution between the discriminability&nbsp;<span class="math inline">d^\prime</span> and criterion&nbsp;<span class="math inline">k</span> for the wine tasting data, based on the two-choice signal detection model.</p></div>
+<p>It is interesting to contrast the results using discriminability and bias in <a href="#figure-jointDiscriminabilityBiasWine">Figure&nbsp;2.6</a> with those based on the discriminability and criterion. <a href="#figure-jointDiscriminabilityCriterionWine">Figure&nbsp;2.7</a> shows this analysis.</p>
+<p>One clear difference between the two analyses is that the joint distribution of discriminability and bias is well summarized by the marginal distributions, but the joint distribution between discriminability and criterion is not. For discriminability and bias, if a <span class="math inline">d^\prime</span> value has significant marginal density and a <span class="math inline">c</span> value has significant marginal density, then their combination also has significant density in the joint distribution. This is the idea discussed in <a href="../../chapters/introduction/index.html#bayesian-methods-probability-distributions-joint-and-marginal-distributions">Chapter&nbsp;0.2.1</a> of the joint distribution eing the product of the marginal distributions.</p>
+<p>The same is not true for discriminability and criterion. For example, <span class="math inline">d^\prime=3</span> and <span class="math inline">k=0</span> both have non-negligible posterior densities in the marginal distributions, but their combination has negligible density in the joint distribution. Intuitively, if it turns out that the wine taster is good at distinguishing Gamay, it will turn out they are not using a criterion near zero. The possibility of a such low criterion being used will only be borne out if it also turns out discriminability is low.</p>
+<p>The dependency evident in the joint posterior distribution for discriminability and criterion makes the marginals difficult to interpret in isolation. This is why it is often better to use discriminability and bias.</p>
+</section>
+</section>
+</section>
+<section id="the-mentalist" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-mentalist"><span class="book-number">2.3</span> <em>The Mentalist</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/02-twoChoiceSDT/mentalist/mentalist.jasp"><code>mentalist.jasp</code></a><br>
+(thanks to Joachim Vandekerckhove for developing this example)</p>
+</div></div><p><span class="citation" data-cites="anderson2015teaching">Anderson (<a href="#ref-anderson2015teaching" role="doc-biblioref">2015</a>)</span> considers an example involving a psychic detective (a “mentalist”), who is consulted by the police to help with 50 missing person cases for which bodies have been discovered. The research question is whether the psychic is sensitive to the location of the bodies relative to water.</p>
+<section id="the-mentalist-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-mentalist-data">Data</h3>
+<p>The mentalist claimed that 31 of the bodies would be discovered close to water. It turned out 28 of the bodies were discovered within 500 meters of a body of water. Of these, 17 were ones predicted by the mentalist, but the remaining 11 were not predicted. That means the mentalist incorrectly predicted 14 bodies would be found near water, and for only 8 bodies did they correctly predicted that the body would not be found near water. <a href="#table-mentalistData">Table&nbsp;2.5</a> summarizes the data.</p>
+<div id="table-mentalistData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.5:</span> The mentalist data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">found near water</th>
+<th style="text-align: center;">found not near water</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">say near water</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">say not near water</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In signal detection terms, it is reasonable to treat a body near water as the signal, and bodies not near water as noise. That means, for example, a hit occurs when the mentalist says a body will be found near water, and it turns out that it is. Under this coding, the the mentalist’s performance corresponds to 17 hits, 11 misses, 14 false alarms, and 8 correct rejections.</p>
+</section>
+<section id="the-mentalist-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-mentalist-results">Results</h3>
+<section id="the-mentalist-results-posterior-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-mentalist-results-posterior-distributions">Posterior distributions</h4>
+<p><a href="#figure-jointDiscriminabilityBiasMentalist">Figure&nbsp;2.8</a> shows the joint and marginal posterior distributions of discriminability and bias for the mentalist’s performance. The joint distribution is well summarized by the two marginal distributions.</p>
+<div id="figure-jointDiscriminabilityBiasMentalist" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdtSingle_1_mentalist_bias.png" class="img-fluid" style="width: 100%;" alt="Figure 2.8: The joint and marginal posterior distributions for discriminability d^prime and bias c for the mentalist data based on the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.8:</span> The joint and marginal posterior distributions for discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span> for the mentalist data based on the two-choice signal detection model.</p></div>
+<p>One clear result is that the mentalist’s ability to detect when bodies will be found near water is poor. The mean posterior discriminability is <span class="math inline">d^\prime=-0.07</span> with a 95% credible interval <span class="math inline">\left(-0.75,0.65\right)</span>. A second clear result is it is very likely the mentalist has a bias for predicting bodies will be found near water. The mean posterior bias is <span class="math inline">c=-0.31</span> with a 95% credible interval <span class="math inline">\left(-0.66,0.03\right)</span>.</p>
+<p>These two conclusions provide a fairly complete understanding of the mentalist’s predictions. They do not seem to know whether bodies will be found near water or not, but they have a bias towards guessing that they will be. This is a good example of how, despite significant remaining uncertainty about the details—for example, it is not clear whether the mentalist has a lot of bias towards predicting water, or just a little bias—the important conclusions can be clear.</p>
+</section>
+<section id="the-mentalist-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-mentalist-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<p><a href="#figure-posteriorPredictiveMentalist">Figure&nbsp;2.9</a> shows the posterior predictive distribution for <span class="math inline">\hat{n}^\mathrm{s}=28</span> signal and <span class="math inline">\hat{n}^\mathrm{n}=22</span> noise observations. These counts match the observed data. The area of each square corresponds to the posterior probability for that number of hits and false alarms. The blue square corresponds to the 17 hits and 14 false alarms that were observed.</p>
+<div id="figure-posteriorPredictiveMentalist" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdt_1_mentalist_posteriorPredictive.png" class="img-fluid" style="width: 80%;" alt="Figure 2.9: Posterior predictive distribution of hits and false alarm counts for the mentalist’s performance detecting bodies near water, with the observed data shown in blue."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.9:</span> Posterior predictive distribution of hits and false alarm counts for the mentalist’s performance detecting bodies near water, with the observed data shown in blue.</p></div>
+<p>One use for the posterior predictive analysis is to check the descriptive adequacy of the two-choice signal detection model. The observed data, shown in blue, are given high probability by the posterior predictive distribution, which provides evidence that the model can describe the data. This capability, in turn, gives some basis to trust the inferences about discriminability and bias as being valid.</p>
+<p>Another use of the posterior predictive analysis is to think of it in terms of a repeat of the same experiment. Suppose the psychic was asked about another 50 missing person cases, and the truth was again that 28 would be found near water. The posterior predictive distribution now makes a prediction about the hit and false alarm counts in this replication experiment, based on what we know about them from the completed experiment. From this perspective, the posterior predictive analysis emphasizes the uncertainty coming from the limited data. It is possible, for example, that the outcome of the future experiment could be much better performance, such as 25 hits and 10 false alarms, or much worse performance, such as 10 hits and 20 false alarms.</p>
+</section>
+</section>
+</section>
+<section id="siblings-or-dating" class="level2 page-columns page-full">
+<h2 data-anchor-id="siblings-or-dating"><span class="book-number">2.4</span> <em>Siblings or Dating</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/02-twoChoiceSDT/siblingsOrDating/siblingsOrDating.jasp"><code>siblingsOrDating.jasp</code></a><br>
+(thanks to Vinutha Sandadi for developing this example)</p>
+</div></div><p>“Siblings or dating?” is a popular Instagram account that shows photos of people, and asks viewers to vote as to if the two people are siblings or if are dating. The final vote and the correct answer are eventually provided. One research question that can be examined from the votes is how well the majority vote discriminates between siblings and dating.</p>
+<section id="siblings-or-dating-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="siblings-or-dating-data">Data</h3>
+<p>We use the majority vote and ground truth for 127 images posted between April 2021 and February 2023. Images that included more than two people, or lead to tied votes, were excluded.</p>
+<div id="figure-siblingOrDatingStimuli" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/siblingOrDatingStimuli.png" class="img-fluid" style="width: 100%;" alt="Figure 2.10: Demonstration of close contact (left) and distant posing (right) categories of couples."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.10:</span> Demonstration of close contact (left) and distant posing (right) categories of couples.</p></div>
+<p>The images were also subjectively divided into 50 “close contact” and 77 “distant posing” groups. <a href="#figure-siblingOrDatingStimuli">Figure&nbsp;2.10</a> demonstrates the distinction. The left couple is an example of a close images: pairs of people with faces were close together or tilted towards each other, with arms were placed around each other, with torsos and lower bodies close together, holding hands, and so on. The couple on the right is an example of a distant image: pairs of people with faces spaced apart, with only one (or no) arm around the other’s body, with one person in the front and one in the background, selfies, and so on.</p>
+<div id="table-siblingsData">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;2.6:</span> Siblings or dating data.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+truth
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+close contact
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+distant posing
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+decision
+</td>
+<td style="text-align: center;">
+dating
+</td>
+<td style="text-align: center;">
+siblings
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+dating
+</td>
+<td style="text-align: center;">
+siblings
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+dating
+</td>
+<td style="text-align: center;">
+16
+</td>
+<td style="text-align: center;">
+15
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+16
+</td>
+<td style="text-align: center;">
+10
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+siblings
+</td>
+<td style="text-align: center;">
+14
+</td>
+<td style="text-align: center;">
+5
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+36
+</td>
+<td style="text-align: center;">
+15
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In signal detection theory terms, we treat dating images as the signal and sibling images as noise. This coding leads to the hit, miss, false alarm, and correct rejections for the close contact and distant conditions shown in <a href="#table-siblingsData">Table&nbsp;2.6</a>. It is clear that both conditions include many more errors (misses and false alarms) than correct decisions (hits and correct rejections). In the close condition, the small number of correct rejections is striking, suggesting a bias towards believing that siblings are dating. In the distant condition, the large number of misses is similarly striking, suggesting a bias towards believing dating couples are siblings.</p>
+</section>
+<section id="siblings-or-dating-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="siblings-or-dating-results">Results</h3>
+<section id="siblings-or-dating-results-discriminability-and-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="siblings-or-dating-results-discriminability-and-bias">Discriminability and bias</h4>
+<p><a href="#figure-jointDiscriminabilityBiasSiblings">Figure&nbsp;2.11</a> shows the joint and marginal posterior distributions of discriminability and bias for the close and distant conditions. It is clear that discriminability is very likely to be negative for both conditions. Conceptually, it means that the center of the signal distribution <span class="math inline">d^\prime</span> is to the left of the center of the noise distribution. In this situation, no matter where the criterion&nbsp;<span class="math inline">k</span> is placed, false alarms will always be more likely than hits, and misses will always be more likely than correct rejections. This corresponds to worse-than-chance performance, as observed in the data. One reasonable explanation for this unusual result is that the images being presented are deliberately chosen to be misleading.</p>
+<div id="figure-jointDiscriminabilityBiasSiblings" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdt_1_siblingsOrDating_bias.png" class="img-fluid" style="width: 100%;" alt="Figure 2.11: The joint posterior distribution between the discriminability d^prime and bias c for the siblings or dating data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.11:</span> The joint posterior distribution between the discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span> for the siblings or dating data.</p></div>
+<p>The inferences about bias show an interesting difference between the close and distance conditions. The close condition shows a negative bias consistent with favoring a dating response, while the distant condition shows a positive bias, consistent with favoring a siblings response. These biases are consistent with the patterns of errors in the raw data noted in relation to <a href="#table-siblingsData">Table&nbsp;2.6</a>. One interpretation is that the way close contact images are defined is naturally associated with dating, while the nature of the distant posing images is better associated with siblings.</p>
+</section>
+<section id="siblings-or-dating-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="siblings-or-dating-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<p><a href="#figure-posteriorPredictiveMentalist">Figure&nbsp;2.9</a> shows the posterior predictive distribution for the hypothetical balanced experiment with <span class="math inline">\hat{n}^\mathrm{s}=40</span> signal and <span class="math inline">\hat{n}^\mathrm{n}=40</span> noise trials for both conditions. The area of each square corresponds to the posterior probability for that number of hits and false alarms in this experiment. Besides quantifying the probabilities of outcomes, the posterior predictive distribution visualizes the expected high number of false alarms in the close condition, and the expected low number of hits in the distant condition. These patterns are another way of understanding the changes in bias between the conditions presented in <a href="#figure-jointDiscriminabilityBiasSiblings">Figure&nbsp;2.11</a>.</p>
+<div id="figure-posteriorPredictiveSiblings" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdt_1_siblingsOrDating_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 2.12: Posterior predictive distribution of hits and false alarm counts for a hypothetical balanced siblings or dating experiment."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.12:</span> Posterior predictive distribution of hits and false alarm counts for a hypothetical balanced siblings or dating experiment.</p></div>
+</section>
+</section>
+</section>
+<section id="pilot-landing" class="level2 page-columns page-full">
+<h2 data-anchor-id="pilot-landing"><span class="book-number">2.5</span> <em>Pilot Landing</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/02-twoChoiceSDT/pilotLanding/pilotLanding.jasp"><code>pilotLanding.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="salvan2022pilots">Salvan et al. (<a href="#ref-salvan2022pilots" role="doc-biblioref">2022</a>)</span> studied the decision making of pilots in a series of landing situations, in which they had to make the decision whether or not to “go-around” (i.e., abort the landing and continue flying). The two-choice signal detection model provides one way of understanding the pilots’ abilities to discriminate safe from dangerous landing conditions, and the sorts of errors that they make.</p>
+<section id="pilot-landing-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="pilot-landing-data">Data</h3>
+<p><span class="citation" data-cites="salvan2022pilots">Salvan et al. (<a href="#ref-salvan2022pilots" role="doc-biblioref">2022</a>)</span> report the decision making of four pilots in a set of about 30 landing situations. On each trial, the pilots were shown a primary flight display interface with 21 features of the situation: headwind, distance to nearest aircraft, pitch, vertical speed, and so on. They had to decide whether they would land the plane in this situation, or execute a “go-around.”</p>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p>According to <a href="https://www.flysfo.com/information-about-go%E2%80%90arounds">this source</a> the rate of go arounds at San Francisco international airport is about 0.3–0.4%.</p>
+</div></div><p>A ground truth was established for each landing situation, which allows the results to be presented as a table of counts for each pilot, as shown in <a href="#table-pilotData">Table&nbsp;2.7</a>. It is worth noting that all of the pilots were mostly given landing situations in which there was no problem, consistent with the low base-rate of go-arounds in the real world.</p>
+<p>&nbsp;</p>
+<div id="table-pilotData">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;2.7:</span> Pilot landing data.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+truth
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 1
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 2
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 3
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 4
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+decision
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+go-around
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+4
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+land
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+27
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+25
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+24
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+23
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In terms of signal detection theory, we treat a go-around situation as a signal and a landing situation as noise. The interpretation is that, when the pilot is coming in to land, there may be some signal or indication that there is a problem. If they detect that problem then they should go-around. In the absence of the problem, they should land the plane as normal. Under this interpretation, a hit is when a pilot executes a go-around when there is a problem, a false alarm is when they execute a go-around when there is no problem, a miss is trying to land the plane when there is a problem, and a correct rejection is landing the plane when there is no problem.</p>
+</section>
+<section id="pilot-landing-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="pilot-landing-results">Results</h3>
+<section id="pilot-landing-results-discriminability-and-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="pilot-landing-results-discriminability-and-bias">Discriminability and bias</h4>
+<p><a href="#figure-jointDiscriminabilityBiasPilot">Figure&nbsp;2.13</a> shows the joint and marginal posterior distributions of discriminability and bias for all four pilots.</p>
+<div id="figure-jointDiscriminabilityBiasPilot" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/sdt_1_pilotLanding_bias.png" class="img-fluid" style="width: 100%;" alt="Figure 2.13: The joint posterior distribution between the discriminability d^prime and bias c for the pilot landing data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.13:</span> The joint posterior distribution between the discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span> for the pilot landing data.</p></div>
+<p>These results suggest some conclusions about how well the different pilots detect problems and how they make go-around decisions.</p>
+<ul>
+<li><p>Pilot 1 is likely the best able to detect problems, with a mean posterior of <span class="math inline">d_1^\prime=4.95</span> and 95% credible interval <span class="math inline">\left(2.17, 8.86\right)</span>. It is very uncertain what decision strategy Pilot 1 uses, with <span class="math inline">c_1</span> having a 95% credible interval <span class="math inline">\left(-1.68,2.09\right)</span>. This is because they did not make any errors.</p></li>
+<li><p>Pilot 2 is likely the least able to detect problems, with a mean posterior <span class="math inline">d_2^\prime=1.82</span> and 95% credible interval <span class="math inline">\left(0.32, 3.46\right)</span>. It is most likely, although not certain, that they have a positive bias, based on their posterior mean of <span class="math inline">c_2=0.54</span> and 95% credible interval <span class="math inline">\left(-0.320, 1.33\right)</span>. This corresponds to a propensity for misses rather than false alarms when making errors. Intuitively, even though the pilot had two false alarms and only one miss, there were only three trials in which there was a problem. The fact that they missed one of these three leads to the (highly uncertain) possibility of having too high a threshold for going around when there is a problem.</p></li>
+<li><p>Pilots 3 and 4 have very similar data and hence very similar inferences. A small difference is that Pilot 3 received one more signal trial in which there was a problem, but neither pilot missed any of the problems presented to them. The other difference is that Pilot 3 had one fewer false alarm, deciding to go-around 3 times out of 27 noise trials. The false alarms for both pilots lead to a likely inference of a negative bias, with a mean posterior of <span class="math inline">c_3=-0.64</span> and 95% credible interval <span class="math inline">\left(-2.61, 0.64\right)</span> for Pilot 3, and mean posterior of <span class="math inline">c_4=-0.61</span> and 95% credible interval <span class="math inline">\left(-2.62, 0.74\right)</span> for Pilot 4.</p></li>
+</ul>
+<p>Note that <a href="#figure-jointDiscriminabilityBiasPilot">Figure&nbsp;2.13</a> violates the general property of the joint distribution of discriminability and bias being well approximated by the product of the marginals. Accordingly, it is important to base results on the joint posterior distribution rather than the marginals. The violation stems from unusual imbalance between signal and noise trials. Making inferences about discriminability depends on having information about decisions on both signal and noise trials. The small number of signal trials in the experiment limits this information.</p>
+</section>
+<section id="pilot-landing-results-relative-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="pilot-landing-results-relative-bias">Relative bias</h4>
+<p>The behavior of the pilots provides an interesting example of the measure of relative bias provided by&nbsp;<span class="math inline">\beta_i</span>. Pilot 2 has a mean posterior of <span class="math inline">\beta_2=2.76</span> and 95% credible interval <span class="math inline">\left(0.47, 8.53\right)</span>. So, while it is uncertain, it is likely their relative bias is greater than 1, meaning they set their criterion where noise is more likely than signal. Pilot 4, meanwhile, has a mean posterior of <span class="math inline">\beta_4=0.57</span> and 95% credible interval <span class="math inline">\left(0.00, 2.38\right)</span>. So they most likely set their criterion where signal is assumed to be more likely than noise.</p>
+<p>There are two ways to interpret these contrasting decisions strategies as measured the relative bias&nbsp;<span class="math inline">\beta_i</span>. One interpretation is in terms of the base-rates of signal and noise trials, problems are rare, so <span class="math inline">\beta_i&lt;1</span> is well calibrated to the environment. This would argue in favor of Pilot 2’s decision strategy. The other interpretation is in terms of the consequences of errors. From this perspective, it seems like a bad idea to land when a go-around is warranted. It seems much less problematic to go-around when it was not strictly necessary. These real-world utilities (costs, payoffs) for miss versus false alarm errors justify Pilot 4’s likely use of <span class="math inline">\beta_4&gt;1</span>, on the basis of being very sensitive to the possibility of a signal.</p>
+</section>
+<section id="pilot-landing-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="pilot-landing-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<p>A final way of understanding the performance of the pilots is provided by posterior predictive analysis. We consider a situation with <span class="math inline">\hat{n}^\mathrm{s}=1</span> signal and <span class="math inline">\hat{n}^\mathrm{n}=99</span> noise trials. The motivation is to examine the predicted performance in an expanded set of 100 trials that follow a real-world base rate of 1% signal trials.</p>
+<p><a href="#table-postPredPilots">Table&nbsp;2.8</a> summarizes the mean and 95% credible intervals the hit and false alarm counts for each pilot.</p>
+<div id="table-postPredPilots">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;2.8:</span> Posterior predictive marginal distributions for the hit and false alarm counts with 1 signal and 99 noise trials.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+hits
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+false alarms
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+mean
+</td>
+<td style="text-align: left;">
+95% CI
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+mean
+</td>
+<td style="text-align: left;">
+95% CI
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 1
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.90</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.97</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 7)</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 2
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.62</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">8.26</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 22)</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 3
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.92</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">12.19</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(2, 28)</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 4
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.89</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">15.77</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(4, 33)</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The mean posterior predicted number of hits can be interpreted as the probability the pilot will correctly go-around on the one problem landing. That probability is only 62% for pilot 2, but around 90% for the other three pilots. The mean posterior posterior predicted number of false alarms, and the associated credible intervals, quantify how many times the pilot will mistakenly go-around on the 99 non-problematic landings. Pilot 1 performs the best, almost certainly mistakenly going around fewer than 10 times, with an expectation of <span class="math inline">1.44</span> times. Pilots 3 and 4 fare much worse by this measure, with the possible of going around unnecessary as many as 30 times.</p>
+</section>
+</section>
+</section>
+<section id="the-hierarchical-two-choice-signal-detection-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-hierarchical-two-choice-signal-detection-model"><span class="book-number">2.6</span> The Hierarchical Two-Choice Signal Detection Model</h2>
+<section id="the-hierarchical-two-choice-signal-detection-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-two-choice-signal-detection-model-motivation"><span class="book-number">2.6.1</span> Motivation</h3>
+<p>The basic motivation for extending hierarchical models is explained in detail for the success rate model in <a href="../../chapters/success-rate/index.html">Chapter&nbsp;1</a>. If hierarchical models are unfamiliar, it is worth reading Chapters&nbsp; and <a href="../../chapters/success-rate/index.html#the-hierarchical-success-rate-model">1.6</a>. The hierarchical extension of the two-chocie signal detection model shares the same motivation of providing a group level account of how different individuals are related to each other in their signal detection behavior.</p>
+<div id="figure-conceptualSDTHierarchical" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/SDTHierarchical.png" class="img-fluid" style="width: 50%;" alt="Figure 2.14: Conceptual representation of the hierarchical two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.14:</span> Conceptual representation of the hierarchical two-choice signal detection model.</p></div>
+<p>The hierarchical extension is shown schematically in <a href="#figure-conceptualSDTHierarchical">Figure&nbsp;2.14</a>. Each individual has a discriminability&nbsp;<span class="math inline">d_i^\prime</span> and bias&nbsp;<span class="math inline">c_i</span> that generate their observed hit&nbsp;<span class="math inline">k_i^\mathrm{h}</span> and false alarm&nbsp;<span class="math inline">k_i^\mathrm{f}</span> counts. The topmost level in the hierarchical model ties together the individuals by introducing a group distributions for both discriminability and bias. The group distribution for discriminability is represented by a Gaussian distribution with mean <span class="math inline">\mu^{d^\prime}</span> and standard deviation <span class="math inline">\sigma^{d^\prime}</span> and group distribution for bias is represented by a Gaussian distribution with mean <span class="math inline">\mu^c</span> and standard deviation <span class="math inline">\sigma^c</span>. The introduction of the group distribution means that the individual discriminabilities and biases are no longer independent of one another, but are connected by their common membership of the group.</p>
+<p>The potential advantages of the hierarchical two-choice signal model are the same as those spelled out for the hierarchical success rate model in <a href="../../chapters/success-rate/index.html#the-hierarchical-success-rate-model">Chapter&nbsp;1.6</a>. They are the ability to make inferences about discriminability and bias at both the group and individual level, and the ability to make inferences and predictions related to a representative individual. As for the hierarchical success rate model, different groups are possible, with subsets of the individuals assigned to each group.</p>
+</section>
+<section id="the-hierarchical-two-choice-signal-detection-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-two-choice-signal-detection-model-model"><span class="book-number">2.6.2</span> Model</h3>
+<div id="figure-hierarchicalSDTModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSDTModel.png" class="img-fluid" style="width: 100%;" alt="Figure 2.15: The structure of the hierarchical two-choice signal model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.15:</span> The structure of the hierarchical two-choice signal model.</p></div>
+<p><a href="#figure-hierarchicalSDTModel">Figure&nbsp;2.15</a> summarizes the structure of the hierarchical two-choice signal detection model. The multiple individuals are shown with their own discriminabilities&nbsp;<span class="math inline">d^\prime_i</span> and biases&nbsp;<span class="math inline">c_i</span>. The group that an individual belongs to is provided by the observed variable <span class="math inline">g_i</span>. The discriminabilities and biases of individuals in the same group are linked by group distributions with means <span class="math inline">\mu^{d^\prime}</span> and <span class="math inline">\mu^c</span>, and standard deviations <span class="math inline">\sigma^{d^\prime}</span> and <span class="math inline">\sigma^c</span>.</p>
+<p>Inferences about the discriminabilities and biases comes from the observed hit <span class="math inline">k_i^\mathrm{h}</span>, false alarm <span class="math inline">k_i^\mathrm{f}</span>, miss <span class="math inline">k_i^\mathrm{m}</span>, and correct rejection <span class="math inline">k_i^\mathrm{c}</span> counts. Inferences about the discriminabilities and biases, in turn, allow inferences about the mean and standard deviation of their group distributions.</p>
+<p>Inferences about the group distributions allow the discriminability and biases of a representative individual <span class="math inline">\tilde{d}^\prime</span> and bias <span class="math inline">\tilde{c}</span> from each group to be generated. This, in turn, allows a predictions to be made about the hit <span class="math inline">\hat{k}_i^{\mathrm{h}}</span> and false alarm <span class="math inline">\hat{k}_i^{\mathrm{f}}</span> counts for a representative individual in each group from <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal and <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise trials.</p>
+</section>
+<section id="the-hierarchical-two-choice-signal-detection-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-two-choice-signal-detection-model-mechanics"><span class="book-number">2.6.3</span> Mechanics</h3>
+<div id="table-hierarchicalSDTModelMeaning">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.9:</span> The meaning of the observed variables and latent parameters in the hierarchical two-choice signal detection model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">discriminability</td>
+<td style="text-align: center;"><span class="math inline">d^\prime_i</span></td>
+<td style="text-align: left;"><code>d[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">bias</td>
+<td style="text-align: center;"><span class="math inline">c_i</span></td>
+<td style="text-align: left;"><code>c[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group</td>
+<td style="text-align: center;"><span class="math inline">g_i</span></td>
+<td style="text-align: left;"><code>group[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean discriminability for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g^{d^\prime}</span></td>
+<td style="text-align: left;"><code>muD[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">standard deviation for discriminability of group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g^{d^\prime}</span></td>
+<td style="text-align: left;"><code>sigmaD[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean bias for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g^c</span></td>
+<td style="text-align: left;"><code>muC[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">standard deviation of bias for group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g^c</span></td>
+<td style="text-align: left;"><code>sigmaC[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">hit count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hit[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">false alarm count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>fa[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">miss count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{m}}</span></td>
+<td style="text-align: left;"><code>miss[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">correct rejection count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{c}}</span></td>
+<td style="text-align: left;"><code>cr[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>criterion</td>
+<td style="text-align: center;"><span class="math inline">k_i</span></td>
+<td style="text-align: left;"><code>k[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">relative bias</td>
+<td style="text-align: center;"><span class="math inline">\beta_i</span></td>
+<td style="text-align: left;"><code>beta[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">representative discriminability for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{d}_g^\prime</span></td>
+<td style="text-align: left;"><code>dRep[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">representative bias for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{c}_g</span></td>
+<td style="text-align: left;"><code>cRep[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">posterior predicted hit count for group</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}_g^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hitPrd[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">posterior predicted false alarm count for group</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}_g^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>faPrd[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of signal observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{s}}</span></td>
+<td style="text-align: left;"><code>nPrdSig</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of noise observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{n}}</span></td>
+<td style="text-align: left;"><code>nPrdNoi</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-hierarchicalSDTModelMeaning">Table&nbsp;2.9</a> lists the observed variables and latent parameters and variables for the hierarchical two-choice signal detection model, giving both their statistical symbol and their JASP code name. The first set of variables above the dividing line are the core parameters and data included in <a href="#figure-hierarchicalSDTModel">Figure&nbsp;2.15</a>. The core parameters are the discriminabilities&nbsp;<span class="math inline">d^\prime_i</span> and biases&nbsp;<span class="math inline">c_i</span> and their group means and standard deviations <span class="math inline">\mu_g^{d^\prime}</span>, <span class="math inline">\mu_g^c</span>, <span class="math inline">\sigma_g^{d^\prime}</span>, and <span class="math inline">\sigma_g^c</span> . The core observations are the signal detection counts <span class="math inline">k_i^{\mathrm{h}}</span>, <span class="math inline">k_i^{\mathrm{f}}</span>, <span class="math inline">k_i^{\mathrm{m}}</span>, and <span class="math inline">k_i^{\mathrm{c}}</span> for each individual, and the group <span class="math inline">g_i</span> to which they belong.</p>
+<p><a href="#table-hierarchicalSDTModelMeaning">Table&nbsp;2.9</a> also lists additional parameters and variables. These include the derived criterion&nbsp;<span class="math inline">k_i</span> and relative bias&nbsp;<span class="math inline">\beta_i</span> for each individual. The inclusion of group distributions allow the discriminability <span class="math inline">\tilde{d}_g^\prime</span> and bias <span class="math inline">\tilde{c}_g</span> of a representative individual for each group to be inferred. This representative success rate is used, in turn, to make predictions about the number of hits <span class="math inline">\hat{k}_g^{\mathrm{h}}</span> and false alarms <span class="math inline">\hat{k}_g^{\mathrm{f}}</span> from <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal and <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise trials.</p>
+<section id="the-hierarchical-two-choice-signal-detection-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-two-choice-signal-detection-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-sdtData">Table&nbsp;2.3</a> shows the general JASP data format using the data from the <em>Amyloid Memory</em> example.</p>
+<div id="table-hierarchicalSDTModelJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;2.10:</span> JASP data format for the hierarchical two choice signal detection model.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> hit</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> fa</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> miss</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> cr</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> group</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdSig</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdNoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-hierarchicalSDTModelJASP">Table&nbsp;2.10</a> shows the JASP data format for the hierarchical success model. The additional columns are <code>nPrdSig</code> and <code>nPrdNoi</code>, which specify the number of signal and noise trials for the posterior predictive analysis. These are both single numbers that only occupy the first row of their columns.</p>
+</section>
+<section id="the-hierarchical-two-choice-signal-detection-model-mechanics-output-inferences" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-two-choice-signal-detection-model-mechanics-output-inferences">Output Inferences</h4>
+<p>The JASP implementation provides four analyses.</p>
+<ul>
+<li><p><strong>individual discriminability, criterion, and bias</strong>: the marginal posterior distributions of the discriminability&nbsp;<span class="math inline">d_i^\prime</span>, bias&nbsp;<span class="math inline">c_i</span>, criterion&nbsp;<span class="math inline">k_i</span>, and relative bias&nbsp;<span class="math inline">\beta_i</span> for each individual</p></li>
+<li><p><strong>group discriminability and bias</strong>: the joint and marginal posterior distribution of the mean discriminability&nbsp;<span class="math inline">\mu_g^{d^\prime}</span> and mean bias&nbsp;<span class="math inline">\mu_g^c</span> for each group</p></li>
+<li><p><strong>representative individual discriminability and bias</strong>: the joint and marginal posterior distribution of the discriminability&nbsp;<span class="math inline">\tilde{d}_i^\prime</span> and bias&nbsp;<span class="math inline">\tilde{c}_i</span> for the representative individual in each group</p></li>
+<li><p><strong>representative posterior predictive analysis</strong>: the marginal posterior predictive distributions of the representative hit count <span class="math inline">\hat{k}_g^\mathrm{h}</span> and false alarm count <span class="math inline">\hat{k}_g^\mathrm{f}</span> from <span class="math inline">\hat{n}^\mathrm{s}</span> signal observations and <span class="math inline">\hat{n}^\mathrm{n}</span> noise trials for the representative individual in each group</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="grammatical-acceptability" class="level2 page-columns page-full">
+<h2 data-anchor-id="grammatical-acceptability"><span class="book-number">2.7</span> <em>Grammatical Acceptability</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/02-twoChoiceSDT/grammaticalAcceptability/grammaticalAcceptability.jasp"><code>grammaticalAcceptability.jasp</code></a></p>
+</div><div id="fn2"><p><sup>2</sup>&nbsp;The paper has confusing typographical error at the top of page 6. It says”The subject of the unergative verb (e.g., run) is base-generated as the external argument, whereas the subject of the unergative verb (e.g., arrive) is originally generated as the internal argument.” The second “unergative" should be”unaccusative.”</p></div></div><p><span class="citation" data-cites="huang2020application">Huang and Ferreira (<a href="#ref-huang2020application" role="doc-biblioref">2020</a>)</span> studied how people make acceptability judgments about the –er nominalization of verbs. For example, adding “er” to the verb “run" gives”runner,” which seems grammatically acceptable, but adding “er” to “arrive" gives”arriver” does not. The verb “run” is an example of an <em>unergative</em> (agent) verb: other examples are “dance,” “hop,” and “jog.” The verb “arrive” is an example of an <em>unaccusative</em> (theme) verb: other examples are “melt,” “sink,” and “fall.” The Unaccusative Hypothesis predicts that only the unergative verbs will lead to acceptable –er words.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div id="figure-unaccusativeHypothesis" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/acceptabilityJudgmentsSDT.png" class="img-fluid" style="width: 100%;" alt="Figure 2.16: The signal detection framework used by for testing the Unaccusative Hypothesis."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.16:</span> The signal detection framework used by <span class="citation" data-cites="huang2020application">Huang and Ferreira (<a href="#ref-huang2020application" role="doc-biblioref">2020</a>)</span> for testing the Unaccusative Hypothesis.</p></div>
+<p><span class="citation" data-cites="huang2020application">Huang and Ferreira (<a href="#ref-huang2020application" role="doc-biblioref">2020</a>)</span> used signal detection theory as a framework for analyzing their data to test the Unaccusative Hypothesis. As shown in <a href="#figure-unaccusativeHypothesis">Figure&nbsp;2.16</a>, they treated unergative verbs as signal stimuli and unaccusative verbs as noise stimuli, with the criterion determining whether a participant judges the –er nominalization to be grammatically acceptable or unacceptable. Using this approach, the discriminability between the unergative and unaccusative distributions measures whether the distinction is useful for explaining people’s judgments. A large discriminability is evidence for the Unaccusative Hypothesis. An advantage of using signal detection theory is that it controls for response strategies that people may use, such as a bias towards judging words as grammatically acceptable.</p>
+<section id="grammatical-acceptability-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="grammatical-acceptability-data">Data</h3>
+<p>The <span class="citation" data-cites="huang2020application">Huang and Ferreira (<a href="#ref-huang2020application" role="doc-biblioref">2020</a>)</span> experiment involved 20 native English speakers judging the acceptability of 60 –er words, made up of 30 unergative and 30 unaccusative verb. <a href="#figure-grammaticalAcceptabilityData">Figure&nbsp;2.17</a> shows the hit and false alarm counts for the participants. Larger circles indicate that more participants had that combination of hit and false alarm count.</p>
+<div id="figure-grammaticalAcceptabilityData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_grammaticalAcceptability_data.png" class="img-fluid" style="width: 75%;" alt="Figure 2.17: Individual hit and false alarm count combinations for the grammatical acceptability data"></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.17:</span> Individual hit and false alarm count combinations for the grammatical acceptability data</p></div>
+<p>It is clear from <a href="#figure-grammaticalAcceptabilityData">Figure&nbsp;2.17</a> that there are individual differences. Some participants made as few as five false alarms, while others made more than 20. The number of hits shows less variation, but still ranges from 20 to 30. Collectively, this suggests that participants tended to judge unergative –er words as grammatically acceptable, but varied in whether they also regarded unaccusative words as acceptable.</p>
+</section>
+<section id="grammatical-acceptability-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="grammatical-acceptability-results">Results</h3>
+<section id="grammatical-acceptability-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="grammatical-acceptability-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<div id="figure-grammaticalAcceptabilityPosteriorPredictive" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_grammaticalAcceptability_posteriorPredictive.png" class="img-fluid" style="width: 75%;" alt="Figure 2.18: Posterior predictive analysis for the hierarchical two-choice signal detection model of the grammatical acceptability data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.18:</span> Posterior predictive analysis for the hierarchical two-choice signal detection model of the grammatical acceptability data.</p></div>
+<p><a href="#figure-grammaticalAcceptabilityPosteriorPredictive">Figure&nbsp;2.18</a> shows the posterior predictive analysis for the hierarchical signal detection theory model. The data are shown by red circles, as in <a href="#figure-grammaticalAcceptabilityData">Figure&nbsp;2.17</a>. The posterior predictive distribution is shown by the gray shading, with darker squares representing hit and false alarm count combinations with greater posterior predictive density. The key result of the analysis is that the posterior predictive distribution gives significant mass to the range over which the data vary. This provides evidence that the hierarchical two-choice signal detection model is descriptively adequate.</p>
+</section>
+<section id="grammatical-acceptability-results-group-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="grammatical-acceptability-results-group-analysis">Group analysis</h4>
+<p><a href="#figure-grammaticalAcceptabilityGroup">Figure&nbsp;2.19</a> shows the joint and marginal posterior distribution for the group mean discriminability&nbsp;<span class="math inline">\mu^{d^\prime}</span> and mean bias&nbsp;<span class="math inline">\mu^c</span> in blue, and for the representative discriminability&nbsp;<span class="math inline">\hat{d}^\prime</span> and bias&nbsp;<span class="math inline">\hat{c}</span> in yellow. The center panel shows the joint posterior distributions, the top panel shows the marginal posterior distributions for the discriminability, and the right panel shows the marginal posterior distributions for the bias.</p>
+<div id="figure-grammaticalAcceptabilityGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_grammaticalAcceptability.png" class="img-fluid" style="width: 100%;" alt="Figure 2.19: The joint and marginal posterior distributions of the mean discriminability mu^mathrmd^prime and mean bias mu^c (blue) and the representative individual discriminability tilded^prime and representative individual bias tildec (yellow) for the hierarchical two-choice signal detection model of the grammatical acceptability data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.19:</span> The joint and marginal posterior distributions of the mean discriminability&nbsp;<span class="math inline">\mu^{\mathrm{d^\prime}}</span> and mean bias&nbsp;<span class="math inline">\mu^c</span> (blue) and the representative individual discriminability&nbsp;<span class="math inline">\tilde{d^\prime}</span> and representative individual bias&nbsp;<span class="math inline">\tilde{c}</span> (yellow) for the hierarchical two-choice signal detection model of the grammatical acceptability data.</p></div>
+<p><a href="#figure-grammaticalAcceptabilityGroup">Figure&nbsp;2.19</a> shows that <span class="math inline">\mu^{d^\prime}=1.40</span> with a 95% credible interval of <span class="math inline">\left(1.18, 1.62\right)</span>. This suggests that the distinction between unergative and unaccusative words does provide some basis for understanding grammaticality judgments, but it does not clearly divide those –er words judged to be acceptable from those that are not. The mean bias is <span class="math inline">\mu^c=-0.56</span> with a 95% credible interval of <span class="math inline">\left(-0.78, -0.35\right)</span>. This shows an average bias towards judging words as grammatically acceptable.</p>
+<p>The individual-level representative distribution shows greater uncertainty than the mean, consistent with individual-level variability. The 95% credible interval for <span class="math inline">\hat{d}^\prime</span> is <span class="math inline">\left(0.73, 2.05\right)</span>, and for <span class="math inline">\hat{d}^\prime</span> is <span class="math inline">\left(-1.44, 0.38\right)</span>. This means that it is possible for individuals to judge grammaticality in ways that are weakly consistent or strongly consistent with the Unaccusative Hypothesis, and it is possible for individuals to be strongly biased towards grammaticality or weakly biased against it. In this way, the representative individual analysis provides additional scientific context in using the data to test the hypothesis. It allows more nuanced findings that unpack what it means to claim “people behave according to the predictions of the Unaccusative Hypothesis” by testing that claims across the range of individual differences.</p>
+</section>
+<section id="grammatical-acceptability-results-individual-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="grammatical-acceptability-results-individual-analysis">Individual analysis</h4>
+<div id="figure-grammaticalAcceptabilityIndividual" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_grammaticalAcceptability_individual.png" class="img-fluid" style="width: 100%;" alt="Figure 2.20: The joint and marginal posterior distributions of the mean representative individual discriminability tilded^prime and representative individual bias tildec (yellow), and the individual participant posterior means and 95% credible intervals (blue), for the hierarchical two-choice signal detection model of the grammatical acceptability data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.20:</span> The joint and marginal posterior distributions of the mean representative individual discriminability&nbsp;<span class="math inline">\tilde{d^\prime}</span> and representative individual bias&nbsp;<span class="math inline">\tilde{c}</span> (yellow), and the individual participant posterior means and 95% credible intervals (blue), for the hierarchical two-choice signal detection model of the grammatical acceptability data.</p></div>
+<p><a href="#figure-grammaticalAcceptabilityIndividual">Figure&nbsp;2.20</a> extends the individual analysis. The joint and marginal posterior distributions for the representative individual are again shown in yellow, repeating the information provided in <a href="#figure-grammaticalAcceptabilityGroup">Figure&nbsp;2.19</a>. Also shown are the posterior mean discriminabilities <span class="math inline">d^prime_i</span> and biases <span class="math inline">c_i</span> and 95% credible intervals for each of the individual participants. Circular blue markers show the posterior means and error bars show the credible intervals.</p>
+<p>While <a href="#figure-grammaticalAcceptabilityGroup">Figure&nbsp;2.19</a> compares the representative individual to the group means, <a href="#figure-grammaticalAcceptabilityIndividual">Figure&nbsp;2.20</a> shows how the representative individual relates to the specific individuals for whom data are available. In particular, it is clear that the representative individual spans the range of individual differences observed in the participants, and allows for a slighter wider range of plausible discriminability and bias. In this sense, the representative individual captures the observed range of individual differences, and allows for the future observation of specific individuals who expand that range.</p>
+</section>
+</section>
+</section>
+<section id="amyloid-memory" class="level2 page-columns page-full">
+<h2 data-anchor-id="amyloid-memory"><span class="book-number">2.8</span> <em>Amyloid Memory</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/02-twoChoiceSDT/amyloidMemory/amyloidMemorySDT.jasp"><code>amyloidMemorySDT.jasp</code></a></p>
+</div></div><p>In clinical settings, recognition memory tests are often used to assess people’s memory, especially as quick and cheap screening tests for the early detection of Alzheimer’s disease and related disorders. This example uses a clinical data from <a href="https://embic.us/">Embic</a> to examine the relationship between an individual’s recognition memory performance and their biological level of beta amyloid. Amyloid positivity is thought to be a pre-symptomatic indicator of Alzheimer’s disease.</p>
+<section id="amyloid-memory-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="amyloid-memory-data">Data</h3>
+<p>The data involve 200 patients aged over 75 years. Based on a cerebrospinal fluid measurement, 100 of the patients are classified as amyloid positive and the other 100 are amyloid negative.</p>
+<p>Every patient completed the Rey auditory verbal learning test <span class="citation" data-cites="bean2011rey">(RALVT: <a href="#ref-bean2011rey" role="doc-biblioref">Bean 2011</a>)</span>. The RAVLT is a recognition memory task in which a person studies a set of 15 words, before being tested on 30 words, made up of 15 words that were on the study list and 15 words that were not. During the test, the person has to identify whether each presented word is one of the “old” study words or a “new” word.</p>
+<p>In signal detection theory terms, it is natural to treat the study list words as signal, and the new words as noise. This means that correctly identifying a word as old is a hit, correctly identifying a word as new is a correct rejection, mistakenly responding a new word was studied is a false alarm, and mistakenly responding that a studied word is new is a miss.</p>
+<div id="figure-amyloidMemoryData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_amyloidMemory_data.png" class="img-fluid" style="width: 100%;" alt="Figure 2.21: Individual hit and false alarm count combinations for the amyloid memory data, for amyloid negative patients in the left panel and amyloid positive patients in the right panel."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.21:</span> Individual hit and false alarm count combinations for the amyloid memory data, for amyloid negative patients in the left panel and amyloid positive patients in the right panel.</p></div>
+<p>The hit and false alarm counts for the amyloid negative and amyloid positive patients are shown in <a href="#figure-amyloidMemoryData">Figure&nbsp;2.21</a>. Larger circles indicate that more patients had that combination of hit and false alarm counts. It is clear that there are individual differences within each group, and differences in the distributions of performance between the two groups. In particular, many amyloid positive patients have fewer hits than are observed in the amyloid negative patients.</p>
+</section>
+<section id="amyloid-memory-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="amyloid-memory-results">Results</h3>
+<section id="amyloid-memory-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="amyloid-memory-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<div id="figure-amyloidMemoryPosteriorPredictive" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_amyloidMemory_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 2.22: Posterior predictive analysis for the hierarchical signal detection theory analysis of the amyloid memory data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.22:</span> Posterior predictive analysis for the hierarchical signal detection theory analysis of the amyloid memory data.</p></div>
+<p><a href="#figure-amyloidMemoryPosteriorPredictive">Figure&nbsp;2.22</a> shows the posterior predictive analysis. The data are shown by green and red circles for the amyloid negative and amyloid positive groups, as in <a href="#figure-amyloidMemoryData">Figure&nbsp;2.21</a>. The posterior predictive distributions are shown by the gray shading, with darker squares representing hit and false alarm count combinations with greater posterior predictive density. The key result of the analysis is that the posterior predictive distribution gives significant mass to the range over which the data vary for both the amyloid negative and amyloid positive groups. This provides evidence that the hierarchical model is descriptively adequate.</p>
+</section>
+<section id="amyloid-memory-results-group-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="amyloid-memory-results-group-analysis">Group analysis</h4>
+<p><a href="#figure-amyloidMemoryGroup">Figure&nbsp;2.23</a> shows the joint and marginal posterior distribution of the group mean discriminabilities and biases, and the posterior representative distribution, for the amyloid negative and amyloid positive groups. The group mean distributions for the amyloid negative group <span class="math inline">\mu_1^{d^\prime}</span> and <span class="math inline">\mu_1^c</span> are shown in darker green, and for the amyloid negative group <span class="math inline">\mu_2^{d^\prime}</span> and <span class="math inline">\mu_2^c</span> in darker red. The representative distributions for the amyloid negative group <span class="math inline">\tilde{\mu}_1^{d^\prime}</span> and <span class="math inline">\tilde{\mu}_1^c</span> are shown in lighter green, and for the amyloid negative group <span class="math inline">\tilde{\mu}_2^{d^\prime}</span> and <span class="math inline">\tilde{\mu}_2^c</span> in lighter red. The joint distributions are shown in the central panel, the marginal distributions for discriminability are shown in the top panel, and the marginal distributions for bias are shown in the right panel.</p>
+<div id="figure-amyloidMemoryGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSDT_1_amyloidMemory-eps-converted-to.png" class="img-fluid" style="width: 100%;" alt="Figure 2.23: Inferences for the discriminability and bias of the amyloid negative and amyloid positive groups, based on the hierarchical two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.23:</span> Inferences for the discriminability and bias of the amyloid negative and amyloid positive groups, based on the hierarchical two-choice signal detection model.</p></div>
+<p>At the group level, the amyloid positive group clearly has worse mean discriminability than the amyloid negative group. The posterior mean discriminability for the amyloid negative group is <span class="math inline">\mu_1^{d^\prime}=3.19</span> with a 95% credible interval <span class="math inline">\left(2.90, 3.50\right)</span>, but for the amyloid positive group <span class="math inline">\mu_2^{d^\prime}=1.84</span> with a 95% credible interval <span class="math inline">\left(1.61, 2.09\right)</span>. The presence of individual differences leads to the 95% credible intervals for the posterior representative distributions being much wider: <span class="math inline">\left(1.04, 5.32\right)</span> for the amyloid negative group and <span class="math inline">\left(-0.28, 3.90\right)</span> for the amyloid positive group. It seems reasonable to conclude there are meaningfully large difference in discriminability between the two groups as wholes, but those differences do not guarantee that every individual amyloid negative patient has better discriminability than every amyloid positive patient.</p>
+<p>The inferences for group mean bias also show evidence of differences between the groups, but the differences are not as large. The posterior mean bias for the amyloid negative group is <span class="math inline">\mu_1^{c}=0.18</span> with a 95% credible interval <span class="math inline">\left(0.09, 0.27\right)</span>, but for the amyloid positive group <span class="math inline">\mu_2^{c}=0.41</span> with a 95% credible interval <span class="math inline">\left(0.31, 0.51\right)</span>. A reasonable conclusion is that both groups show, on average, a slightly conservative bias to avoid false alarms, and that the amyloid positive group probably has a little more of this bias.</p>
+<p>The much more uncertain posterior representative distributions for bias show that this pattern does not reliably apply at the individual level. Their 95% credible intervals are <span class="math inline">\left(-0.31, 0.68\right)</span> for the amyloid negative group and <span class="math inline">\left(-0.33, 1.15\right)</span> for the amyloid positive group.</p>
+<p>These results provide good examples of the need to resist the temptation to base conclusions about significant differences on whether credible intervals overlap. The credible intervals for the posterior representative distribution of discriminability, for example, just fail to overlap. This really does not mean anything. Practically, it is likely their 99% credible intervals overlap, and there is nothing special about the 95% bound (or a 99% one). There are also other 95% credible intervals besides those based on the 2.5% and 97.5% percentiles, and some of those will overlap. Most fundamentally, choosing between null and alternative hypotheses using credible intervals is illogical, because the credible intervals already assume the alternative hypothesis is true. This conceptual problem is at the heart of the principle of predictive irrelevance, and <span class="citation" data-cites="wagenmakers2020principle">Wagenmakers et al. (<a href="#ref-wagenmakers2020principle" role="doc-biblioref">2020</a>)</span> show that using credible interval overlap to choose between hypotheses violates this principle.</p>
+</section>
+<section id="amyloid-memory-results-individual-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="amyloid-memory-results-individual-analysis">Individual analysis</h4>
+<div id="figure-amyloidMemoryIndividual" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTwoChoiceSDT_1_amyloidMemory_individual.png" class="img-fluid" style="width: 100%;" alt="Figure 2.24: The joint and marginal posterior distributions of the mean representative individual discriminability tilded^prime and representative individual bias tildec (yellow), and the individual participant posterior means and 95% credible intervals (blue), for the hierarchical two-choice signal detection model of the amyloid memory data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.24:</span> The joint and marginal posterior distributions of the mean representative individual discriminability&nbsp;<span class="math inline">\tilde{d^\prime}</span> and representative individual bias&nbsp;<span class="math inline">\tilde{c}</span> (yellow), and the individual participant posterior means and 95% credible intervals (blue), for the hierarchical two-choice signal detection model of the amyloid memory data.</p></div>
+<p><a href="#figure-amyloidMemoryIndividual">Figure&nbsp;2.24</a> extends the individual analysis to show both the representative individual and the specific patients. The joint and marginal posterior distributions for the representative individual are again shown in red and green, respectively, for the amyloid and positive and negative groups. Also shown are the posterior mean discriminabilities <span class="math inline">d^prime_i</span> and biases <span class="math inline">c_i</span> and 95% credible intervals for each of the individual patients, using the same coloring scheme. Circular markers show the posterior means and error bars show the credible intervals.</p>
+<p>The marginal posterior distributions for the representative individuals are more legible in <a href="#figure-amyloidMemoryIndividual">Figure&nbsp;2.24</a> than <a href="#figure-amyloidMemoryGroup">Figure&nbsp;2.23</a>. In particular, it is clear that the distributions for both discriminability and bias have large overlap. Thus, while there are clear differences in mean discriminability at the group level, showing that amyloid positivity reduces memory discriminability, that finding does not necessarily mean that a random amyloid positive patient will have worse memory than a random amyloid negative one. This disconnect is not contradictory in any way. It simply means that the individual differences are large enough that what is true on average is not true in each case. Scientific claims about groups and individuals are answering different questions, and hierarchical models allow both to be addressed simultaneously.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">2.9</span> Formal Details</h2>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/ticTacToeBird.png" class="img-fluid" alt=""></p>
+</div></div><section id="formal-details-the-two-choice-signal-detection-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-the-two-choice-signal-detection-model"><span class="book-number">2.9.1</span> The Two-Choice Signal Detection Model</h3>
+<section id="formal-details-the-two-choice-signal-detection-model-unit-normal-pdfs-and-cdfs" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-two-choice-signal-detection-model-unit-normal-pdfs-and-cdfs">Unit normal PDFs and CDFs</h4>
+<p>To understand how the two-choice signal detection model is formally defined, it is important to understand the probability density function (PDF) and cumulative density functions (CDF) for the “unit Normal” distribution. The unit Normal is the Gaussian distribution with a mean of zero and a standard deviation of one.</p>
+<div id="figure-probabilityCumulative" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/gaussianPdfCdf.png" class="img-fluid" style="width: 100%;" alt="Figure 2.25: Probability density varphileft(xright) and cumulative density Phileft(xright) functions for the unit Normal distribution evaluated at the point x."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.25:</span> Probability density <span class="math inline">\varphi\left(x\right)</span> and cumulative density <span class="math inline">\Phi\left(x\right)</span> functions for the unit Normal distribution evaluated at the point <span class="math inline">x</span>.</p></div>
+<p><a href="#figure-probabilityCumulative">Figure&nbsp;2.25</a> shows this Gaussian distribution. The height of the point <span class="math inline">\varphi\left(x\right)</span> is the probability density function at the value <span class="math inline">x</span>. This is a measure of how relatively likely the value <span class="math inline">x</span> is within the distribution, so that if <span class="math inline">\varphi\left(x_1\right)</span> is twice as large as <span class="math inline">\varphi\left(x_2\right)</span>, <span class="math inline">x_1</span> is twice as likely as <span class="math inline">x_2</span>.</p>
+<p>The shaded area <span class="math inline">\Phi\left(x\right)</span> shows the cumulative probability density function for the value <span class="math inline">x</span>. This is the area under the curve to the left of <span class="math inline">x</span>. It is the probability of a sampled value from the unit Normal being less than <span class="math inline">x</span>. The area under the unit Normal is one, so it looks like <span class="math inline">\Phi\left(x\right)\approx 0.30</span>, since it involves about 30% of the area.</p>
+<p>More formally, the probability density for the unit Normal, which is the Gaussian distribution with mean <span class="math inline">\mu=0</span> and standard deviation <span class="math inline">\sigma=1</span>, at the value <span class="math inline">x</span> is <span class="math display">
+\varphi\left(x\right) = \frac{1}{\sqrt{2\pi}}\exp\left(-\frac{x^2}{2}\right).
+</span> The cumulative probability density for the unit Gaussian distribution up to the value <span class="math inline">x</span> is <span class="math display">
+\Phi\left(x\right) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{x}\exp\left(-\frac{t^2}{2}\right)\ \mathrm{d}t.
+</span></p>
+</section>
+<section id="formal-details-the-two-choice-signal-detection-model-choice-probabilities" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-two-choice-signal-detection-model-choice-probabilities">Choice probabilities</h4>
+<p>The CDF for the unit Normal is the key to calculating the probability of hits, misses, correct rejections, and false alarms. The noise distribution is exactly a unit Normal, since it is centered at zeros and has unit variance.</p>
+<div id="figure-sdtProbsRedux" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/signalDetectionTheoryProbabilities.png" class="img-fluid" style="width: 100%;" alt="Figure 2.26: Hit, false alarm, miss, and correct rejection decision probabilities according to the two-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2.26:</span> Hit, false alarm, miss, and correct rejection decision probabilities according to the two-choice signal detection model.</p></div>
+<p>Looking at <a href="#figure-sdtProbsRedux">Figure&nbsp;2.26</a>, which just presents <a href="#figure-sdtProbs">Figure&nbsp;2.2</a> again, the area under the noise distribution to the left of the criterion&nbsp;<span class="math inline">k</span> is <span class="math inline">\Phi\left(k\right)</span>. This corresponds to the probability of a correct rejection. Because the area under any distribution is one, the area to the right of <span class="math inline">k</span> is <span class="math inline">1-\Phi\left(k\right)</span>. This corresponds to the probability of a false alarm.</p>
+<p>The areas for the signal distribution can be calculated in the same way, after accounting for the fact that the distribution is centered at <span class="math inline">d^\prime</span> rather than zero. The area under the signal distribution to the left of the criterion&nbsp;<span class="math inline">k</span> is <span class="math inline">\Phi\left(k-d^\prime\right)</span>. This corresponds to the probability of a miss. The area to the right of <span class="math inline">k</span> is <span class="math inline">1-\Phi\left(k-d^\prime\right)</span>. This corresponds to the probability of a hit. It is a mathematical identity that <span class="math inline">1-\Phi\left(x\right)=\Phi\left(-x\right)</span>, so it is also possible to express false alarms as <span class="math inline">\Phi\left(-k\right)</span> and hits as <span class="math inline">\Phi\left(d^\prime-k\right)</span>.</p>
+<p>Through calculating these areas, the two-choice signal detection model connects the discriminability&nbsp;<span class="math inline">d^\prime</span> and the criterion&nbsp;<span class="math inline">k</span> to the hit, miss, false alarm and correct rejection probabilities: <span class="math display">
+\begin{align}
+\theta^\mathrm{h} &amp;= 1 - \Phi\left(k-d^\prime\right) \nonumber \\
+\theta^\mathrm{f} &amp;= 1 - \Phi\left(k\right) \nonumber \\
+\theta^\mathrm{m} &amp;= \Phi\left(k-d^\prime\right) \nonumber \\
+\theta^\mathrm{c} &amp;= \Phi\left(k\right) . \nonumber
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-the-two-choice-signal-detection-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-two-choice-signal-detection-model-priors">Priors</h4>
+<p>There are no widely-agreed priors for the discriminability and criterion parameters. They both lie on the same scale, which is effectively a <span class="math inline">z</span>-score scale. The noise distribution is a unit Normal, and the signal distribution is expressed in terms of how many unit standard deviations it is centered from the noise distribution. On this scale, a standard rule of thumb in psychology is that three standard deviations is a large difference. On this basis, reasonable priors for both <span class="math inline">d^\prime</span> and <span class="math inline">c</span> are Gaussian distributions centered on zero with a standard deviation of 3. JAGS parametrizes the Gaussian distribution in terms of the mean and precision, with precision being simply the reciprocal of the variance, giving priors: <span class="math display">
+\begin{align}
+d^\prime &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+    c &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr). \nonumber
+\end{align}
+</span> Other priors could also be reasonable. One worth considering is restricting <span class="math inline">d_i^\prime</span> to be positive, which corresponds to assuming that individuals do not have worse-than-chance ability in the detection task. This is often true, although it is possible to think of exceptions. For example, if the detection task involves trick questions and people’s performance is below chance, discriminability will be negative. More mundanely, if a participant misunderstands the task instructions, and presses the wrong keys to indicate “signal” and “noise,” their discriminability will be negative.</p>
+</section>
+<section id="formal-details-the-two-choice-signal-detection-model-derived-parameters" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-two-choice-signal-detection-model-derived-parameters">Derived parameters</h4>
+<p>It is straightforward to calculate the criterion&nbsp;<span class="math inline">k</span> and relative bias&nbsp;<span class="math inline">\beta</span> measures of bias from the discriminability&nbsp;<span class="math inline">d^\prime</span> and bias&nbsp;<span class="math inline">c</span>. Since the bias&nbsp;<span class="math inline">c</span> is the difference between the criterion and the unbiased value <span class="math inline">\frac{1}{2}d^\prime</span>, it follows that: <span class="math display">
+k = \frac{1}{2}d^\prime + c.
+</span> The relative bias&nbsp;<span class="math inline">\beta</span> is: <span class="math display">
+\beta_i = \frac{\varphi\left(k_i-d_i^\prime\right)}{\varphi\left(k_i\right)}.
+</span></p>
+<p>It would be possible to place a prior on the criterion&nbsp;<span class="math inline">k</span> instead of the bias <span class="math inline">c</span>, and derive <span class="math inline">c</span> from <span class="math inline">k</span> instead of the other way around. This is perhaps more natural in terms of the mechanics of signal detection modeling. The reason for the current approach is that the zero-centered prior for the bias&nbsp;<span class="math inline">c</span> seems better justified. A prior centered on a lack of bias, but allowing some level of bias in either direction, is a reasonable default expectation, and is more easily expressed in terms of the bias&nbsp;<span class="math inline">c</span> than the criterion&nbsp;<span class="math inline">k</span>.</p>
+</section>
+<section id="formal-details-the-two-choice-signal-detection-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-two-choice-signal-detection-model-likelihood">Likelihood</h4>
+<p>The goal of two-choice signal detection model is to describe, explain, and predict data that take the form of <span class="math inline">k^\mathrm{h}</span> hits out of <span class="math inline">n^\mathrm{s}=k^\mathrm{h}+k^\mathrm{m}</span> signal trials and <span class="math inline">k^\mathrm{f}</span> false alarms out of <span class="math inline">n^\mathrm{n}=k^\mathrm{f}+k^\mathrm{c}</span> noise trials. This leads to the likelihood function <span class="math display">
+\begin{align}
+k^\mathrm{h} &amp;\sim \operatorname{binomial}\bigl(\theta^\mathrm{h}, n^\mathrm{s}\bigr) \nonumber \\
+k^\mathrm{f} &amp;\sim \operatorname{binomial}\bigl(\theta^\mathrm{f}, n^\mathrm{n}\bigr). \nonumber
+\end{align}
+</span></p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation"><span class="book-number">2.9.2</span> JASP Implementation</h3>
+<p>The JAGS script for the two-choice signal detection model is shown below.</p>
+<pre class="jags"><code># Two-Choice Signal Detection Model
+data{
+  nIndividuals = length(hit)
+  nSignal = hit + miss
+  nNoise = fa + cr
+}
+model{
+  for (i in 1:nIndividuals){
+    # Likelihood
+    hit[i] ~ dbin(thetaHit[i], nSignal[i])
+    fa[i] ~ dbin(thetaFA[i], nNoise[i])
+    thetaHit[i] = 1 - phi(k[i] - d[i])
+    thetaFA[i] = 1 - phi(k[i])
+    # Derived parameters
+    k[i] = d[i]/2 + c[i] 
+    beta[i] = exp(logdensity.norm(k[i], d[i], 1) - logdensity.norm(k[i], 0, 1))
+    # Priors
+    d[i] ~ dnorm(0, 1/3^2)
+    c[i] ~ dnorm(0, 1/3^2)
+    # Predictive
+    hitPrd[i] ~ dbin(thetaHit[i], nPrdSig[i])
+    faPrd[i] ~ dbin(thetaFA[i], nPrdNoi[i])
+  }
+}</code></pre>
+<p>The JAGS subcode starts with a data block to determine the number of individuals <code>nIndividuals</code>, and the number of observed signal <code>nSignal[i]</code> and noise <code>nNoise[i]</code> observations for each individual.</p>
+<p>The main <code>model</code> block is organized in terms of the</p>
+<ul>
+<li><p><strong>likelihood</strong> that connects the hit <code>hit[i]</code> and false alarm <code>fa[i]</code> counts to the hit rate <code>thetaH[i]</code> and false alarm rate <code>thetaFA[i]</code> for the number of signal <code>nSignal[i]</code> and noise <code>nNoise[i]</code> observations for each individual</p></li>
+<li><p><strong>prior distribution</strong> for the discriminability&nbsp;<code>d[i]</code> and bias&nbsp;<code>c[i]</code> parameters</p></li>
+<li><p><strong>reparametrization</strong> to calculate the criterion <code>k[i]</code> and relative bias <code>beta[i]</code></p></li>
+<li><p><strong>predictive distribution</strong> for generating <code>hitPrd[i]</code> hits and <code>faPrd[i]</code> false alarms from <code>nPrdSig[i]</code> signal and <code>nPrdNoi[i]</code> observations</p></li>
+</ul>
+</section>
+<section id="formal-details-the-hierarchical-two-choice-signal-detection-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-the-hierarchical-two-choice-signal-detection-model"><span class="book-number">2.9.3</span> The Hierarchical Two-Choice Signal Detection Model</h3>
+<section id="formal-details-the-hierarchical-two-choice-signal-detection-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-hierarchical-two-choice-signal-detection-model-priors">Priors</h4>
+<p>The hierarchical two-choice signal detection model has priors for the mean and standard deviation of the discriminability and bias of the group distributions. <span class="math display">
+\begin{align}
+\mu^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\sigma^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\mu^{c}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\sigma^{c}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr). \tag{2.1}
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-the-hierarchical-two-choice-signal-detection-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-hierarchical-two-choice-signal-detection-model-likelihood">Likelihood</h4>
+<p>The individual discriminabilities and biases are generated from their group distribution <span class="math display">
+\begin{align}
+d^\prime_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g_i}, \frac{1}{\left(\sigma^{d^\prime}_{g_i}\right)^2}\bigr) \nonumber \\
+[5ex]
+c_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^{c}_{g_i}, \frac{1}{\left(\sigma^{c}_{g_i}\right)^2}\bigr). \tag{2.2}
+\end{align}
+</span> The discriminability and bias for the representative individual from each group is generated in the same way: <span class="math display">
+\begin{align}
+\tilde{d}^\prime_{g} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g}, \frac{1}{\left(\sigma^{d^\prime}_{g}\right)^2}\bigr) \nonumber \\
+[5ex]
+\tilde{c}_{g} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{c}_{g}, \frac{1}{\left(\sigma^{c}_{g}\right)^2}\bigr). \tag{2.3} \\
+\nonumber
+\end{align}
+</span> The process that generates the posterior predicted hit and false alarm counts for each group is based on the discriminability and bias for the representative individual in that group, and is generated with respect to the specified number of signal and noise trials <span class="math display">
+\begin{align}
+\hat{k}^{\mathrm{h}}_{g} &amp;\sim \mathrm{binomial}\bigl(\tilde{\theta}^\mathrm{h}, \hat{n}^{s}\bigr) \nonumber \\
+\hat{k}^{\mathrm{f}}_{g} &amp;\sim \mathrm{binomial}\bigl(\tilde{\theta}^\mathrm{f}, \hat{n}^{n}\bigr). \tag{2.4}
+\end{align}
+</span></p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation-2" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation-2"><span class="book-number">2.9.4</span> JASP Implementation</h3>
+<p>The JAGS code for the hierarchical two-choice signal detection model is shown below.</p>
+<pre class="jags"><code># Hierarchical Two-Choice Signal Detection Theory
+data{
+  nIndividuals = length(hit)
+  nSignal = hit + miss
+  nNoise = fa + cr
+  nGroups = max(group)
+}
+model{
+  for (i in 1:nIndividuals){
+    # Likelihood
+    hit[i] ~ dbin(thetaHit[i], nSignal[i])
+    fa[i] ~ dbin(thetaFA[i], nNoise[i])
+    thetaHit[i] = 1 - phi(k[i] - d[i])
+    thetaFA[i] = 1 - phi(k[i])
+    # Derived parameters
+    k[i] = c[i] + d[i]/2
+    beta[i] = exp(logdensity.norm(k[i], d[i], 1) - logdensity.norm(k[i], 0, 1))
+    # Individual priors
+    d[i] ~ dnorm(muD[group[i]], 1/sigmaD[group[i]]^2)
+    c[i] ~ dnorm(muC[group[i]], 1/sigmaC[group[i]]^2)
+  }
+  # Representative
+  for (g in 1:nGroups){
+    dRep[g] ~ dnorm(muD[g], 1/sigmaD[g]^2)
+    cRep[g] ~ dnorm(muC[g], 1/sigmaC[g]^2)
+    kRep[g] = cRep[g] + dRep[g]/2
+    thetaHitRep[g] = 1 - phi(kRep[g] - dRep[g])
+    thetaFARep[g] = 1 - phi(kRep[g])
+    hitPrd[g] ~ dbin(thetaHitRep[g], nPrdSig[1])
+    faPrd[g] ~ dbin(thetaFARep[g], nPrdNoi[1])
+  }
+  # Group priors
+  for (g in 1:nGroups){
+    muD[g] ~ dnorm(0, 1/3^2)
+    sigmaD[g] ~ dnorm(0, 1/3^2)T(0,)
+    muC[g] ~ dnorm(0, 1/3^2)
+    sigmaC[g] ~ dnorm(0, 1/3^2)T(0,)
+  }
+}</code></pre>
+
+
+
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/awkwardInterview.png" class="img-fluid" alt=""></p>
+</div></div></section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-abdi2007signal" class="csl-entry" role="listitem">
+Abdi, Hervé. 2007. <span>“Signal Detection Theory (<span>SDT</span>).”</span> <em>Encyclopedia of Measurement and Statistics</em>, 886–89.
+</div>
+<div id="ref-anderson2015teaching" class="csl-entry" role="listitem">
+Anderson, Nicole D. 2015. <span>“Teaching Signal Detection Theory with Pseudoscience.”</span> <em>Frontiers in Psychology</em> 6: 762.
+</div>
+<div id="ref-bean2011rey" class="csl-entry" role="listitem">
+Bean, Jessica. 2011. <span>“Rey Auditory Verbal Learning Test.”</span> <em>Encyclopedia of Clinical Neuropsychology</em>, 2174–75.
+</div>
+<div id="ref-GreenSwets1966" class="csl-entry" role="listitem">
+Green, D M, and J A Swets. 1966. <em>Signal Detection Theory and Psychophysics</em>. Wiley.
+</div>
+<div id="ref-huang2020application" class="csl-entry" role="listitem">
+Huang, Yujing, and Fernanda Ferreira. 2020. <span>“The Application of Signal Detection Theory to Acceptability Judgments.”</span> <em>Frontiers in Psychology</em> 11: 73. <a href="https://doi.org/10.3389/fpsyg.2020.00073">https://doi.org/10.3389/fpsyg.2020.00073</a>.
+</div>
+<div id="ref-macmillan2001signal" class="csl-entry" role="listitem">
+Macmillan, N A. 2001. <span>“Signal Detection Theory.”</span> <em>International Encyclopedia of the Social &amp; Behavioral Sciences</em>, 14075–78.
+</div>
+<div id="ref-salvan2022pilots" class="csl-entry" role="listitem">
+Salvan, Laura, Alexandre Marois, Bénédicte Chatelais, Daniel Lafond, and Amandine Audouy. 2022. <em>Pilots’ Decision-Making During Unstabilized Approaches: Group-Level Policy Capturing for Cognitive Assistance</em>. <a href="https://events.isae-supaero.fr/event/14/contributions/388/attachments/53/91/ICCAS2022_Salvan_et_al_extended_abstract.pdf">https://events.isae-supaero.fr/event/14/contributions/388/attachments/53/91/ICCAS2022_Salvan_et_al_extended_abstract.pdf</a>.
+</div>
+<div id="ref-wagenmakers2020principle" class="csl-entry" role="listitem">
+Wagenmakers, Eric-Jan, Michael D. Lee, Jeffrey N. Rouder, and Richard D. Morey. 2020. <span>“The Principle of Predictive Irrelevance or Why Intervals Should Not Be Used for Model Comparison Featuring a Point Null Hypothesis.”</span> In <em>The Theory of Statistics in Psychology: Applications, Use, and Misunderstandings</em>, edited by Craig W. Gruber. Springer International Publishing. <a href="https://doi.org/10.1007/978-3-030-48043-1_8">https://doi.org/10.1007/978-3-030-48043-1_8</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

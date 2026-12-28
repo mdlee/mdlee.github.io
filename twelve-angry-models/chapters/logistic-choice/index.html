@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4 Logistic Choice – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#the-logistic-choice-model" id="toc-the-logistic-choice-model" class="nav-link active" data-scroll-target="#the-logistic-choice-model"><span class="book-number">4.1</span> The Logistic Choice Model</a>
+  <ul class="collapse">
+  <li><a href="#the-logistic-choice-model-motivation" id="toc-the-logistic-choice-model-motivation" class="nav-link" data-scroll-target="#the-logistic-choice-model-motivation"><span class="book-number">4.1.1</span> Motivation</a></li>
+  <li><a href="#the-logistic-choice-model-model" id="toc-the-logistic-choice-model-model" class="nav-link" data-scroll-target="#the-logistic-choice-model-model"><span class="book-number">4.1.2</span> Model</a></li>
+  <li><a href="#the-logistic-choice-model-mechanics" id="toc-the-logistic-choice-model-mechanics" class="nav-link" data-scroll-target="#the-logistic-choice-model-mechanics"><span class="book-number">4.1.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#mixed-gambles" id="toc-mixed-gambles" class="nav-link" data-scroll-target="#mixed-gambles"><span class="book-number">4.2</span> <em>Mixed Gambles</em></a>
+  <ul class="collapse">
+  <li><a href="#mixed-gambles-data" id="toc-mixed-gambles-data" class="nav-link" data-scroll-target="#mixed-gambles-data">Data</a></li>
+  <li><a href="#mixed-gambles-results" id="toc-mixed-gambles-results" class="nav-link" data-scroll-target="#mixed-gambles-results">Results</a></li>
+  </ul></li>
+  <li><a href="#duration-perception" id="toc-duration-perception" class="nav-link" data-scroll-target="#duration-perception"><span class="book-number">4.3</span> <em>Duration Perception</em></a>
+  <ul class="collapse">
+  <li><a href="#duration-perception-data" id="toc-duration-perception-data" class="nav-link" data-scroll-target="#duration-perception-data">Data</a></li>
+  <li><a href="#duration-perception-results" id="toc-duration-perception-results" class="nav-link" data-scroll-target="#duration-perception-results">Results</a></li>
+  </ul></li>
+  <li><a href="#the-hierarchical-logistic-choice-model" id="toc-the-hierarchical-logistic-choice-model" class="nav-link" data-scroll-target="#the-hierarchical-logistic-choice-model"><span class="book-number">4.4</span> The Hierarchical Logistic Choice Model</a>
+  <ul class="collapse">
+  <li><a href="#the-hierarchical-logistic-choice-model-motivation" id="toc-the-hierarchical-logistic-choice-model-motivation" class="nav-link" data-scroll-target="#the-hierarchical-logistic-choice-model-motivation"><span class="book-number">4.4.1</span> Motivation</a></li>
+  <li><a href="#the-hierarchical-logistic-choice-model-model" id="toc-the-hierarchical-logistic-choice-model-model" class="nav-link" data-scroll-target="#the-hierarchical-logistic-choice-model-model"><span class="book-number">4.4.2</span> Model</a></li>
+  <li><a href="#the-hierarchical-logistic-choice-model-mechanics" id="toc-the-hierarchical-logistic-choice-model-mechanics" class="nav-link" data-scroll-target="#the-hierarchical-logistic-choice-model-mechanics"><span class="book-number">4.4.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#modality-duration-discrimination" id="toc-modality-duration-discrimination" class="nav-link" data-scroll-target="#modality-duration-discrimination"><span class="book-number">4.5</span> <em>Modality Duration Discrimination</em></a>
+  <ul class="collapse">
+  <li><a href="#modality-duration-discrimination-data" id="toc-modality-duration-discrimination-data" class="nav-link" data-scroll-target="#modality-duration-discrimination-data">Data</a></li>
+  <li><a href="#modality-duration-discrimination-results" id="toc-modality-duration-discrimination-results" class="nav-link" data-scroll-target="#modality-duration-discrimination-results">Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">4.6</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-logistic-choice-model" id="toc-formal-details-logistic-choice-model" class="nav-link" data-scroll-target="#formal-details-logistic-choice-model"><span class="book-number">4.6.1</span> Logistic choice model</a></li>
+  <li><a href="#formal-details-jasp-implementation" id="toc-formal-details-jasp-implementation" class="nav-link" data-scroll-target="#formal-details-jasp-implementation"><span class="book-number">4.6.2</span> JASP implementation</a></li>
+  <li><a href="#formal-details-hierarchical-logistic-choice-model" id="toc-formal-details-hierarchical-logistic-choice-model" class="nav-link" data-scroll-target="#formal-details-hierarchical-logistic-choice-model"><span class="book-number">4.6.3</span> Hierarchical logistic choice model</a></li>
+  <li><a href="#formal-details-jasp-implementation-2" id="toc-formal-details-jasp-implementation-2" class="nav-link" data-scroll-target="#formal-details-jasp-implementation-2"><span class="book-number">4.6.4</span> JASP implementation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">4 Logistic Choice</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-logistic-choice-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-logistic-choice-model"><span class="book-number">4.1</span> The Logistic Choice Model</h2>
+<section id="the-logistic-choice-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-logistic-choice-model-motivation"><span class="book-number">4.1.1</span> Motivation</h3>
+<p>Many psychological tasks ask people to complete a series of trials in which they choose between two alternatives. These are often called two-alternative forced-choice tasks (“2AFC” tasks). As caricatured in <a href="#figure-threeDecisions">Figure&nbsp;4.1</a>, examples include</p>
+<ul>
+<li><p>psychophysical tasks, such as “was the line on the left or the right longer?” <span class="citation" data-cites="pelli1995psychophysical">(e.g., <a href="#ref-pelli1995psychophysical" role="doc-biblioref">Pelli and Farell 1995</a>)</span></p></li>
+<li><p>classification tasks, such as “is this face showing the emotion of fear or anger?” <span class="citation" data-cites="wang2017human">(e.g., <a href="#ref-wang2017human" role="doc-biblioref"><span class="nocase">Wang et al.</span> 2017</a>)</span></p></li>
+<li><p>gambling tasks, such as “would you rather have a 50% chance of winning $10 along with a 50% chance of losing $8, or would you rather not take that bet?” <span class="citation" data-cites="kahneman1984choices">(e.g., <a href="#ref-kahneman1984choices" role="doc-biblioref">Kahneman and Tversky 1984</a>)</span></p></li>
+</ul>
+<div id="figure-threeDecisions" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/threeDecisions.png" class="img-fluid" style="width: 100%;" alt="Figure 4.1: Three two-alternative forced-choice tasks."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.1:</span> Three two-alternative forced-choice tasks.</p></div>
+<p>Many of these tasks use a series of independent trials, so that previous decisions are not relevant to the current decision. Many tasks also do not provide feedback or otherwise involve learning. When these conditions are both met, the logistic choice model provides a simple account of how people make decisions.</p>
+<p>The logistic choice model assumes that the relevant information in favor of an alternative can be represented by a single number. If the two alternatives are called “Alternative A” and “Alternative B” then the idea is that, on a specific trial, there are numbers <span class="math inline">A</span> and <span class="math inline">B</span> that measure how “good” each alternative is.</p>
+<p>For example, in a line length task, <span class="math inline">A</span> could represent the length of the line on the left and <span class="math inline">B</span> the length of the line on the right. The longer a line is, the larger the evidence for it. In an emotion classification task, <span class="math inline">A</span> could represent, in a more abstract way, the number of “fear” features in a face, and <span class="math inline">B</span> could represent the number of “anger” features. The more that fear features outnumber anger features, the more reason there is to classify the face as fearful. In a gains-and-losses gambling task, <span class="math inline">A</span> could represent the gains and <span class="math inline">B</span> the losses associated with the gamble. The more <span class="math inline">A</span> exceeds <span class="math inline">B</span>, the more evidence there is to accept the gamble.</p>
+<p>The logistic choice model assumes that two psychological processes affect how the evidence leads to a decision. One process relates to the relative weight a person gives to each source of evidence. For example, a key finding of prospect theory is that people tend to give more weights to losses than gains in risky decision making <span class="citation" data-cites="tversky1992advances">(<a href="#ref-tversky1992advances" role="doc-biblioref">Tversky and Kahneman 1992</a>)</span>. This suggests that they give more weight to <span class="math inline">B</span> than <span class="math inline">A</span> in the gambling task. In the psychophysical and classification tasks, applying different weights to <span class="math inline">A</span> and <span class="math inline">B</span> corresponds to having a bias towards one sort of decision over the other. For example, giving more weight to <span class="math inline">B</span> would leads to a bias towards saying that the right-hand line is longer, or that the face is angry.</p>
+<p>The other psychological process used by the logistic choice model relates to behavioral consistency. If a person is completely consistent, they will choose alternative A every time that <span class="math inline">A</span> is larger than the (weighted form of) <span class="math inline">B</span>. This will be true regardless of whether the difference is very small or very large. Often people do not display this strict form of consistency. They may be more likely to choose alternative A, but will not always do so. Often the probability that they choose alternative A depends on the magnitude by which <span class="math inline">A</span> is larger than the (weighted form of) <span class="math inline">B</span>.</p>
+<p>By incorporating these two processes, the logistic choice model can make inferences about the weights people give to different sources of evidence, and the consistency with which they make decisions.</p>
+</section>
+<section id="the-logistic-choice-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-logistic-choice-model-model"><span class="book-number">4.1.2</span> Model</h3>
+<p>The logistic choice model gets its name from the logistic function, which is an S-shaped function commonly used in mathematical statistics. A number of logistic functions are shown in <a href="#figure-logisticChoice">Figure&nbsp;4.2</a>. In general, the logistic function takes as input a real number—a number that can be anywhere from minus infinity to plus infinity—and produces as output a number between 0 and 1. In the logistic choice model, the input is the relative evidence for alternative <span class="math inline">A</span> and <span class="math inline">B</span>, and the output is the probability of choosing alternative <span class="math inline">A</span>.</p>
+<div id="figure-logisticChoice" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice.png" class="img-fluid" style="width: 100%;" alt="Figure 4.2: Five examples of the logistic choice model using the logistic function to map relative evidence into a choice probability."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.2:</span> Five examples of the logistic choice model using the logistic function to map relative evidence into a choice probability.</p></div>
+<p>The <span class="math inline">x</span>-axis corresponds to the relative evidence <span class="math inline">A-\omega B</span>, where <span class="math inline">\omega</span> is a parameter that controls how much relative emphasis is given to <span class="math inline">B</span>. Larger values of <span class="math inline">\omega</span> give more weight to the evidence for alternative B—or, equivalently, less weight to evidence for alternative A. The five different logistic functions shown in <a href="#figure-logisticChoice">Figure&nbsp;4.2</a> correspond to different values of a second <span class="math inline">\lambda</span> parameter that corresponds to behavioral consistency. As the value of <span class="math inline">\lambda</span> increases, choices become more consistent.</p>
+<p>If <span class="math inline">A-\omega B=0</span> there is equal relative evidence for both alternatives, there is no basis to choose one over the other, and all of the logistic functions produce a choice probability of one half. If the relative evidence is positive, so that there is more evidence for alternative A, the probability of choosing A increases above one half for all five curves. Similarity, if the relative evidence is negative, so that there is more evidence for alternative B, the probability of choosing A decreases below one half. This also makes sense: if there is more evidence for one alternative than the other, it should be more likely to be chosen.</p>
+<p>The specific value of the choice probabilities, however, depends on the magnitude of the relative evidence and which logistic curve is used. For example, if the relative evidence <span class="math inline">A-\omega B</span> is a large positive value such as <span class="math inline">+8</span>, then the probabilty of choosing alternative A is very close to one for all of the blue logistic functions. These correspond to consistency values of <span class="math inline">\lambda=1,\ 3,\ \mathrm{and}\ 10</span>. For the two yellow logistic functions, with smaller consistency values of <span class="math inline">\lambda=\frac{1}{3}\ \mathrm{and}\ \frac{1}{10}</span>, the probability of choosing alternative A is between one half and one. This means that if there is strong evidence in favor of alternative A, it will almost always be chosen as long if a person has reasonable consistency. If they are inconsistent, it will still be chosen the majority of the time, but not always.</p>
+<p>In this way, the logistic choice model captures the interaction between how much evidence is available and how consistently decisions are made. The shapes of the logistic curves show this interaction. The logistic curve with the least consistency of <span class="math inline">\lambda=\frac{1}{10}</span> produces a probability of choosing alternative A close to one half regardless of the evidence in the <span class="math inline">-10</span> to <span class="math inline">+10</span> range shown. The logistic curve with the most consistency of <span class="math inline">\lambda=10</span> produces a high probability of choosing alternative B when the evidence is negative and favors B, which quickly switches to a high probability of choosing alternative A when the evidence becomes positive and favors A. At intermediate levels of consistency the logistic curves change in an S-shaped way, with more rapid changes for larger values of <span class="math inline">\lambda</span>.</p>
+<div id="figure-logisticChoiceModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoiceModel.png" class="img-fluid" style="width: 100%;" alt="Figure 4.3: The structure of the logistic choice model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.3:</span> The structure of the logistic choice model.</p></div>
+<p><a href="#figure-logisticChoiceModel">Figure&nbsp;4.3</a> summarizes the structure of the logistic choice model. An individual has a weight parameter <span class="math inline">\omega</span> and a consistency parameter <span class="math inline">\lambda</span>. These parameters control the decisions <span class="math inline">y_t</span> made on each trial, based on the evidence for alternatives A and B quantified by <span class="math inline">A_t</span> and <span class="math inline">B_t</span>.</p>
+</section>
+<section id="the-logistic-choice-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-logistic-choice-model-mechanics"><span class="book-number">4.1.3</span> Mechanics</h3>
+<p><a href="#table-logisticChoiceMeaning">Table&nbsp;4.1</a> lists the variables and parameters used by the logistic model, including their meaning, statistical notation, and JASP code name. The first section corresponds to the observed data and stimulus information, as shown in the observed box in <a href="#figure-logisticChoiceModel">Figure&nbsp;4.3</a>. The second section corresponds to the latent parameters, as shown in the head in <a href="#figure-logisticChoiceModel">Figure&nbsp;4.3</a>. The third section corresponds to the posterior predictive analysis, which are not shown in <a href="#figure-logisticChoiceModel">Figure&nbsp;4.3</a>, but mirror the observed information.</p>
+<div id="table-logisticChoiceMeaning">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;4.1:</span> The meaning of the observed variables and latent parameters in the logistic choice model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">observed decisions</td>
+<td style="text-align: center;"><span class="math inline">y_t</span></td>
+<td style="text-align: left;"><code>decision[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">evidence for alternative A</td>
+<td style="text-align: center;"><span class="math inline">A_t</span></td>
+<td style="text-align: left;"><code>A[t]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">evidence for alternative B</td>
+<td style="text-align: center;"><span class="math inline">B_t</span></td>
+<td style="text-align: left;"><code>B[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>individual weight</td>
+<td style="text-align: center;"><span class="math inline">\omega_i</span></td>
+<td style="text-align: left;"><code>omega[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">individual consistency</td>
+<td style="text-align: center;"><span class="math inline">\lambda_i</span></td>
+<td style="text-align: left;"><code>lambda[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>evidence for alternative A on predicted trial</td>
+<td style="text-align: center;"><span class="math inline">\hat{A}_t</span></td>
+<td style="text-align: left;"><code>Aprd[t]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">evidence for alternative B on predicted trial</td>
+<td style="text-align: center;"><span class="math inline">\hat{B}_t</span></td>
+<td style="text-align: left;"><code>Bprd[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of predicted observations</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}_t</span></td>
+<td style="text-align: left;"><code>nPrd[t]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-logistic-choice-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-logistic-choice-model-mechanics-input-data">Input data</h4>
+<p>Data are provided to the logistic choice model in JASP using the long format demonstrated in <a href="#table-logisticChoiceJASP">Table&nbsp;4.2</a>. These data come from the <em>Mixed Gambles</em> example.</p>
+<div id="table-logisticChoiceJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;4.2:</span> Data format for the logistic choice model.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> individual</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> A</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> B</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> decision</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> Aprd</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> Bprd</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">3.75</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">13.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10.5</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">6.75</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first four <code>individual</code>, <code>A</code>, <code>B</code>, and <code>decision</code> columns provide information about the trials. They list which individual made each decision, the evidence values <span class="math inline">A_t</span> and <span class="math inline">B_t</span>, and the decision <span class="math inline">y_t=1</span> if alternative A was chosen and <span class="math inline">y_t=0</span> if alternative B was chosen.</p>
+<p>The final three columns relate to the posterior predictive analysis. They provide information about the trials for which posterior predictions are inferred for each individual. The <code>Aprd</code> and <code>Bprd</code> columns provide the evidence values for these trials. The <code>nPrd</code> column specifies how often each of the prediction trials is presented to each individual.</p>
+</section>
+<section id="the-logistic-choice-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-logistic-choice-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides three analyses:</p>
+<ul>
+<li><p><strong>weight and consistency posteriors</strong>: the marginal posterior distribution of the weight <code>omega</code> and consistency <code>lambda</code> parameters for each decision source</p></li>
+<li><p><strong>posterior predictions</strong>: the posterior predictive distribution of decisions <code>decisionPrd</code> for each individual for the prediction trials specified by <code>Aprd</code>, <code>Bprd</code>, and <code>nPrd</code></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="mixed-gambles" class="level2 page-columns page-full">
+<h2 data-anchor-id="mixed-gambles"><span class="book-number">4.2</span> <em>Mixed Gambles</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/04-logisticChoice/mixedGambles/mixedGambles.jasp"><code>mixedGambles.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/04-logisticChoice/mixedGambles/mixedGamblesPrediction.jasp"><code>mixedGamblesPrediction.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="stillman2021estimating">Stillman (<a href="#ref-stillman2021estimating" role="doc-biblioref">2021</a>)</span> considers a gambling task in which people have to choose between two options. One alternative is to accept a 50-50 gamble between a possible gain and a possible loss, and the other alternative is to reject the gamble. The logistic choice model is useful for understanding how people’s risk preferences in weighing gains against losses, and how consistently they apply these risk preferences as they make multiple decisions.</p>
+<section id="mixed-gambles-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="mixed-gambles-data">Data</h3>
+<p><span class="citation" data-cites="stillman2021estimating">Stillman (<a href="#ref-stillman2021estimating" role="doc-biblioref">2021</a>)</span> provides data for 148 participants who each completed 165 trials. Each trial considered a specific gain <span class="math inline">G</span>, ranging from $2 to $16, and a specific loss <span class="math inline">L</span>, ranging from $0.50 to $32. We consider the behavior of just 12 of the 148 participants, chosen because they represent the range of behavior across all of the participants.</p>
+<div id="figure-dataPlotMixedGambles" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_mixedGambles_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 4.4: Summary of the behavioral data for twelve participants in the mixed gambles task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.4:</span> Summary of the behavioral data for twelve participants in the mixed gambles task.</p></div>
+<p><a href="#figure-dataPlotMixedGambles">Figure&nbsp;4.4</a> provides a visual representation of all the choices made by these participants A–L. Each panel corresponds to a participant. Within each panel, the <span class="math inline">x</span>-axis corresponds to the loss <span class="math inline">L</span> and the <span class="math inline">y</span>-axis corresponds to the gain <span class="math inline">G</span>. Each colored marker corresponds to a trial involving a gamble with the corresponding gain and loss. Green markers indicate that the participant accepted the gamble and red markers indicate that they rejected the gamble.</p>
+<p>The visualization in <a href="#figure-dataPlotMixedGambles">Figure&nbsp;4.4</a> provides some insights into the behavior of the participants. For example, Participant B always accepts gambles for which the potential gain is as large or greater than the potential loss, but rejects all gambles with greater loss. Participant C seems to have similar risk tolerance, but behaves less consistently. They sometimes non-systematically reject gambles with more potential gain than loss, and accept gambles with greater potential loss than gain. By contrast, Participant L is highly and consistently risk averse. They only accept a few gambles for which the potential gain is many times larger than the potential loss. In general, moving from Participant A to Participant L, there is an increase in the prospect theory finding that “losses loom large” <span class="citation" data-cites="tversky1992advances">(<a href="#ref-tversky1992advances" role="doc-biblioref">Tversky and Kahneman 1992</a>)</span>.</p>
+</section>
+<section id="mixed-gambles-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="mixed-gambles-results">Results</h3>
+<section id="mixed-gambles-results-descriptive-adequacy" class="level4 page-columns page-full">
+<h4 data-anchor-id="mixed-gambles-results-descriptive-adequacy">Descriptive adequacy</h4>
+<p><a href="#figure-posteriorPredictiveMixedGambles">Figure&nbsp;4.5</a> shows the posterior predictive distribution for the 12 participants, in terms of the 165 trials used in the experiment. At each combination of gain and loss that defines a trial, the color of the square represents the posterior predictive probability of accepting the gamble. The colors range from red to green, representing progressively greater probabilities of accepting. Small black markers are overlaid on the color squares for those gambles that were accepted by the participant in the experiment.</p>
+<div id="figure-posteriorPredictiveMixedGambles" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_mixedGambles_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 4.5: Posterior predictive check of descriptive adequacy for twelve participants in the mixed gambles task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.5:</span> Posterior predictive check of descriptive adequacy for twelve participants in the mixed gambles task.</p></div>
+<p>Because the posterior predictive distribution is yoked to the experimental design, the analysis is easily interpreted as testing the descriptive adequacy of the logistic choice model. The model fares well in this regard. For most participants, there is a high posterior predictive probability of accepting the gambles that the participant did accept, and rejecting those that they did reject. For participant E, who behaved the most inconsistently, the posterior predictive probabilities are often more uncertain. This means that while they do not give high probability to the observed decision, they do not predict the opposite decision.</p>
+</section>
+<section id="mixed-gambles-results-loss-aversion-and-consistency" class="level4 page-columns page-full">
+<h4 data-anchor-id="mixed-gambles-results-loss-aversion-and-consistency">Loss aversion and consistency</h4>
+<p><a href="#figure-posteriorPredictiveMixedGambles">Figure&nbsp;4.5</a> shows the joint posterior distribution over the weight <span class="math inline">\omega</span> and consistency <span class="math inline">\lambda</span> parameters for all 12 participants. Each panel corresponds to a participant, with their joint posterior distribution highlighted in blue. In each panel the joint posterior distributions for the other participants are show for reference in yellow. The joint posterior distribution for the highlighted participant is also summarized by error bars showing the 95% credible distribution for both parameters.</p>
+<div id="figure-jointPosteriorMixedGambles" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_mixedGambles_jointPosteriorPanels.png" class="img-fluid" style="width: 100%;" alt="Figure 4.6: Summary of the behavioral data for twelve participants in the mixed gambles task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.6:</span> Summary of the behavioral data for twelve participants in the mixed gambles task.</p></div>
+<p>The inferences for the weight <span class="math inline">\omega</span> are interpretable in terms of the risk sensitivity of the participants. Participants A–D are inferred to give approximately equal weight to gains as losses, with <span class="math inline">\omega</span> values near one. Greater <span class="math inline">\omega</span> values give more weight to losses. For example, the inference for Participant I, with posterior mean <span class="math inline">\lambda=1.83</span> and 95% credible interval <span class="math inline">\left(1.69, 1.98\right)</span>, means that they weight potential losses about a little under twice as heavily as potential gains.</p>
+<p>The inferences for consistency <span class="math inline">\lambda</span> are similarly interpretable. Participants such as B and D who are highly consistent are inferred to have large values, while inconsistent participants such as A and E are inferred to have low values. It is worth noting that for these inconsistent participants, the inferences about their weights <span class="math inline">\omega</span> are relatively uncertain. For example, the 95% credible interval for <span class="math inline">\omega</span> for Participant E is <span class="math inline">\left(1.05, 1.93\right)</span>. This makes conceptual sense: if a person is not behaving consistently, it is difficult to be certain what their underlying attitude is to risk.</p>
+</section>
+<section id="mixed-gambles-results-generalization" class="level4 page-columns page-full">
+<h4 data-anchor-id="mixed-gambles-results-generalization">Generalization</h4>
+<div id="figure-posteriorPredictiveFullMixedGambles" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_mixedGamblesFull_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 4.7: Posterior predictive distribution over the stimulus space for four participants in the mixed gambles task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.7:</span> Posterior predictive distribution over the stimulus space for four participants in the mixed gambles task.</p></div>
+<p><a href="#figure-posteriorPredictiveFullMixedGambles">Figure&nbsp;4.7</a> focuses on participants B, E, H, and L to demonstrate a different posterior predictive analysis. The posterior predictive distribution is now inferred for all gains from $1 to $16 combined with all losses from $1 to $32. Once again, the colors represent the probability of accepting the gamble, and black markers indicate the gambles that were accepted by the participant in the experiment.</p>
+<p>This posterior predictive analysis is not restricted to the 165 gambles that were used in the experiment. It considers all of the possible gambles that can be constructed from the range of possible gains and losses. In this sense, the posterior predictive analysis goes beyond described what was observed, and makes predictions about other possible future experiments. This is a form of <em>generalization</em> test <span class="citation" data-cites="busemeyer2000model">(<a href="#ref-busemeyer2000model" role="doc-biblioref">Busemeyer and Wang 2000</a>)</span>, made possible by the use of the logistic choice model. For each participant, the inferences made about their bias <span class="math inline">\omega</span> and consistency <span class="math inline">\lambda</span> from their observed experimental behavior allow predictions to be made about whether they would accept gambles that were not part of the experiment.</p>
+<p>The generalizations shown in <a href="#figure-posteriorPredictiveFullMixedGambles">Figure&nbsp;4.7</a> seem intuitively reasonable. For participants B, H, and L, there is a clear dividing line between predicted acceptance and rejection of gambles, showing progressively greater risk aversion across the three participants. For participant E, there is much more uncertainty for a large set of gambles about whether they will be accepted or rejected. This uncertainty is caused by the inferred lack of behavioral consistency for participant F.</p>
+</section>
+</section>
+</section>
+<section id="duration-perception" class="level2 page-columns page-full">
+<h2 data-anchor-id="duration-perception"><span class="book-number">4.3</span> <em>Duration Perception</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/04-logisticChoice/durationPerception/durationPerception.jasp"><code>durationPerception.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/04-logisticChoice/durationPerception/durationPerceptionPrediction.jasp"><code>durationPerceptionPrediction.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="vandriel2014interregional">Driel et al. (<a href="#ref-vandriel2014interregional" role="doc-biblioref">2014</a>)</span> studied how the brain integrates temporal information across modalities using a psychophysical duration perception task. On each trial, participants were presented with a briefly illuminated light or briefly sounded tone. They had to decide if the stimulus duration was longer or shorter than a 500ms standard. The logistic choice model provides a psychophysical function <span class="citation" data-cites="kuss2005bayesian">(<a href="#ref-kuss2005bayesian" role="doc-biblioref">Kuss et al. 2005</a>)</span> for understanding how precisely participants can make this decision, and what biases they may have in perceiving durations as being longer or shorter than they really are.</p>
+<section id="duration-perception-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="duration-perception-data">Data</h3>
+<p>The <span class="citation" data-cites="vandriel2014interregional">Driel et al. (<a href="#ref-vandriel2014interregional" role="doc-biblioref">2014</a>)</span> experiment involved 19 participants each completing 240 trials in both the visual and auditory modalities. There were 20 stimuli, each presented 12 times that varied in duration from 335ms to 830ms and were always compared to the 500ms standard.</p>
+<div id="figure-dataPlotDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_durationPerception_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 4.8: Summary of the behavioral data for six participants in the duration perception task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.8:</span> Summary of the behavioral data for six participants in the duration perception task.</p></div>
+<p>We focus on the same six participants considered in the analysis of these data presented by <span class="citation" data-cites="lee2018bayesian">Lee (<a href="#ref-lee2018bayesian" role="doc-biblioref">2018</a>)</span>. The behavior of these participants A–F on the visual stimuli is summarized in <a href="#figure-dataPlotDurationPerception">Figure&nbsp;4.8</a>. Circular markers correspond to the proportion of times each stimulus duration was perceived as longer than 500ms.</p>
+<p>It is clear there are individual differences in the participants’ abilities to make accurate duration discriminations. For example, Participant A answered 84% of the trials correctly, while Participant&nbsp;F answered only 59% correctly. <a href="#figure-dataPlotDurationPerception">Figure&nbsp;4.8</a> provides the insight that there are two, not mutually exclusive, ways in which participants can be inaccurate.</p>
+<p>One way to make errors is by being inconsistent in their responses. Any proportion of responses that is not 0 or 1 means that the participant responded differently to the same stimulus on different trials. For example, Participant F has many response proportions between 0.2 and 0.8.</p>
+<p>The other way to make errors is to be biased towards one response over the other. For example, Participant&nbsp;D does not consistently have a probability above 50% of responding long until stimuli have much greater duration than 500 ms. This means they are mistakenly responding “shorter” to many stimuli that are longer than 500 ms.</p>
+</section>
+<section id="duration-perception-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="duration-perception-results">Results</h3>
+<p>In the <em>Mixed Gambles</em> example, the weight parameter <span class="math inline">\omega</span> was naturally interpreted as risk sensitivity, corresponding to the emphasis given to losses relative to gains. One way to understand the situation is that the gains provide evidence for accepting the gamble, but this evidence is lessened by losses. The parameter <span class="math inline">\omega</span> quantifies how much losses matter in combining those two competing sources of evidence.</p>
+<p>The current <em>Duration Perception</em> example requires a different interpretation of the <span class="math inline">\omega</span> parameter. Now, the evidence for a “longer” response comes from the duration of the presented stimulus. This means that the stimulus durations on each trial are the <span class="math inline">A</span> values. The countering evidence in favor of a shorter response is the 500ms standard that the stimulus duration must exceed. This means that the <span class="math inline">B</span> value is now 500 on every trial. If <span class="math inline">\omega=1</span> the standard is given the objectively correct emphasis relative to the stimulus duration, and the resulting decisions are not biased. If <span class="math inline">\omega&gt;1</span>, the standard is given too much emphasis, and the overall evidence <span class="math inline">A-\omega B</span> will be smaller than it should be. This will lead to a bias towards “shorter” responses. Conversely if <span class="math inline">\omega&lt;1</span> there will be a bias towards “longer” responses. Following this logic, the <span class="math inline">\omega</span> parameter is naturally interpreted as a measure of response bias.</p>
+<section id="duration-perception-results-descriptive-adequacy" class="level4 page-columns page-full">
+<h4 data-anchor-id="duration-perception-results-descriptive-adequacy">Descriptive adequacy</h4>
+<p><a href="#figure-posteriorPredictiveDurationPerception">Figure&nbsp;4.9</a> shows a posterior predictive check of descriptive adequacy for participant&nbsp;B. The posterior predictive distribution matches the experimental design, with 12 presentations of each of the 20 stimulus duration. The area of the blue squares represents the probability that each stimulus duration is predicted to lead to a long response on <span class="math inline">0,\ 1, \ldots, 12</span> of the presentations. The observed number of times participant&nbsp;B did respond longer in the experiment is highlighted with a dark border, and connected by lines across the stimulus durations.</p>
+<div id="figure-posteriorPredictiveDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_durationPerception_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 4.9: Posterior predictive check of descriptive adequacy for participant B in the duration perception task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.9:</span> Posterior predictive check of descriptive adequacy for participant B in the duration perception task.</p></div>
+<p>This analysis suggests the model describes participant&nbsp;B’s behavior well. The observed number of times they made long responses for each stimulus is given relatively high probability. The distribution over possible sets of observations also seems consistent with the specific observed pattern. For example, participant&nbsp;B responded that the 506ms stimulus was longer than the 500ms standard 8 out of the 12 times it was presented in the experiment. The posterior predictive distribution gives approximately equal probability to 8, 9, or 10 long responses, and smaller but non-negligible probability to 6, 7, 11, or 12 long responses. These seem like reasonable expectations, in the sense that if the participant did the experiment again, these are plausible outcomes given their slight bias towards long responses and their relatively good consistency.</p>
+<p>Similar analyses of descriptive adequacy could be undertaken for the other five participants.</p>
+</section>
+<section id="duration-perception-results-response-bias-and-consistency" class="level4 page-columns page-full">
+<h4 data-anchor-id="duration-perception-results-response-bias-and-consistency">Response bias and consistency</h4>
+<p><a href="#figure-jointPosteriorDurationPerception">Figure&nbsp;4.10</a> shows the joint posterior distribution over the bias <span class="math inline">\omega</span> and consistency <span class="math inline">\lambda</span> parameters for all 12 participants. Each panel corresponds to a participant, with their joint posterior distribution highlighted in blue. In each panel the joint posterior distributions for the other participants are show for reference in yellow. The joint posterior distribution for the highlighted participant is also summarized by error bars showing the 95% credible distribution for both parameters.</p>
+<div id="figure-jointPosteriorDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_durationPerception_jointPosteriorPanels.png" class="img-fluid" style="width: 100%;" alt="Figure 4.10: Joint posterior distributions of the response bias and determinism parameters for six participants in the duration perception data.."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.10:</span> Joint posterior distributions of the response bias and determinism parameters for six participants in the duration perception data..</p></div>
+<p>The inferences about bias show that the participants do not have large response biases, with <span class="math inline">\omega</span> values near one. The three most likely exceptions are participants&nbsp;D, F, and B. Participant&nbsp;D has posterior mean <span class="math inline">\omega=1.13</span> and 95% credible interval <span class="math inline">\left(0.99, 1.05\right)</span>. Participant&nbsp;F has posterior mean <span class="math inline">\omega=1.09</span> and 95% credible interval <span class="math inline">\left(0.99, 1.21\right)</span>. These inferences suggest that both participants have some bias towards short responses, consistent with their behavioral summaries shown in <a href="#figure-dataPlotDurationPerception">Figure&nbsp;4.8</a>. Participant B, in contrast, has posterior mean <span class="math inline">\omega=0.94</span> and 95% credible interval <span class="math inline">\left(0.90, 0.97\right)</span>. This suggests they have a bias towards long responses.</p>
+<p>The inferences about consistency show that, for example, participants A, B, C are likely more consistent than participants D and E who, in turn, are likely more consistent than participant F. These inferences also agree with the behavioral summaries in <a href="#figure-dataPlotDurationPerception">Figure&nbsp;4.8</a>.</p>
+</section>
+<section id="duration-perception-results-generalization" class="level4 page-columns page-full">
+<h4 data-anchor-id="duration-perception-results-generalization">Generalization</h4>
+<div id="figure-posteriorPredictiveDurationPerceptionPrediction" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/logisticChoice_1_durationPerceptionPrediction_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 4.11: Posterior predictive distribution over the stimulus space for participant B in the duration perception task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.11:</span> Posterior predictive distribution over the stimulus space for participant B in the duration perception task.</p></div>
+<p><a href="#figure-posteriorPredictiveDurationPerceptionPrediction">Figure&nbsp;4.11</a> shows a more general posterior predictive analysis for participant&nbsp;B that considers stimulus durations not presented in the experiment. All durations from 100ms to 900ms in increments of 10ms are considered. It is still assumed that each stimulus is presented 12 times. The observed behavior, relating to the 20 stimuli actually presented, is superimposed. This analysis provides a more general characterization of the expectations for participant B’s ability to discriminate visual durations accurately. It uses what is known about their bias and consistency to make predictions for a wide range of possible stimulus durations.</p>
+</section>
+</section>
+</section>
+<section id="the-hierarchical-logistic-choice-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-hierarchical-logistic-choice-model"><span class="book-number">4.4</span> The Hierarchical Logistic Choice Model</h2>
+<section id="the-hierarchical-logistic-choice-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-logistic-choice-model-motivation"><span class="book-number">4.4.1</span> Motivation</h3>
+<p>The hierarchical extension of the logistic choice model assumes that each individual belongs to a specified group. There can be one group or multiple groups across the individuals. This allows inferences to be made about both individual weights and consistencies and group weights and consistencies.</p>
+</section>
+<section id="the-hierarchical-logistic-choice-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-logistic-choice-model-model"><span class="book-number">4.4.2</span> Model</h3>
+<div id="figure-hierarchicalLogisticChoiceModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalLogisticChoiceModel.png" class="img-fluid" style="width: 100%;" alt="Figure 4.12: The structure of the hierarchical logistic choice model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.12:</span> The structure of the hierarchical logistic choice model.</p></div>
+<p><a href="#figure-hierarchicalLogisticChoiceModel">Figure&nbsp;4.12</a> summarizes the structure of the hierarchical logistic choice model. The multiple individuals are shown as multiple people, with individual weight <span class="math inline">\omega_i</span> and consistency <span class="math inline">\lambda_i</span> parameters generated from the group distributions. The group membership of the decision source <span class="math inline">g_i</span> is provided as observed data.</p>
+<p>The individual weight <span class="math inline">\omega_i</span> and consistency <span class="math inline">\lambda_i</span> for individual <span class="math inline">i</span> is assumed to comes from a specified group <span class="math inline">g_i</span>. The group distributions are assumed to be Gaussian, with means <span class="math inline">\mu_g^\omega</span> and <span class="math inline">\mu_g^\lambda</span> and standard deviations <span class="math inline">\sigma_g^\omega</span> and <span class="math inline">\sigma_g^\lambda</span> for group <span class="math inline">g</span>.</p>
+<p>From the group distribution, it is also possible to sample the representative weight <span class="math inline">\tilde{\omega}_g</span> and consistency <span class="math inline">\tilde{\lambda}_g</span>. These inferences are at the individual level, but not tied to a specific individual from that group. Instead, they correspond to the properties of a representative (or random) individual from the group.</p>
+</section>
+<section id="the-hierarchical-logistic-choice-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-logistic-choice-model-mechanics"><span class="book-number">4.4.3</span> Mechanics</h3>
+<p><a href="#table-hierarchicaLogisticChoiceMeaning">Table&nbsp;4.3</a> lists the variables and parameters used by the hierarchical logistic model, including their meaning, statistical notation, and JASP code name. The first section corresponds to the observed data and stimulus information, as shown in the observed box in <a href="#figure-hierarchicalLogisticChoiceModel">Figure&nbsp;4.12</a>. The second section corresponds to the latent parameters, as shown in the head in <a href="#figure-hierarchicalLogisticChoiceModel">Figure&nbsp;4.12</a>. The third section corresponds to the posterior predictive analysis, which are not shown in <a href="#figure-hierarchicalLogisticChoiceModel">Figure&nbsp;4.12</a>, but mirror the observed information.</p>
+<div id="table-hierarchicaLogisticChoiceMeaning">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;4.3:</span> The meaning of the observed variables and latent parameters in the hierarchical logistic choice model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">observed decisions</td>
+<td style="text-align: center;"><span class="math inline">y_t</span></td>
+<td style="text-align: left;"><code>decision[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">evidence for alternative A</td>
+<td style="text-align: center;"><span class="math inline">A_t</span></td>
+<td style="text-align: left;"><code>A[t]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">evidence for alternative B</td>
+<td style="text-align: center;"><span class="math inline">B_t</span></td>
+<td style="text-align: left;"><code>B[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group membership</td>
+<td style="text-align: center;"><span class="math inline">g_i</span></td>
+<td style="text-align: left;"><code>group[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="rule-above"></span>individual weight</td>
+<td style="text-align: center;"><span class="math inline">\omega_i</span></td>
+<td style="text-align: left;"><code>omega[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">individual consistency</td>
+<td style="text-align: center;"><span class="math inline">\lambda_i</span></td>
+<td style="text-align: left;"><code>lambda[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">mean weight for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g^\omega</span></td>
+<td style="text-align: left;"><code>muOmega[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean consistency for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g^\lambda</span></td>
+<td style="text-align: left;"><code>muLambda[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">standard deviation of weight for group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g^\omega</span></td>
+<td style="text-align: left;"><code>sigmaOmega[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">standard deviation of consistencyt for group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g^\lambda</span></td>
+<td style="text-align: left;"><code>sigmaLambda[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">representative weight for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{\omega}_g</span></td>
+<td style="text-align: left;"><code>omegaRep[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">representative consistency for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{\lambda}_g</span></td>
+<td style="text-align: left;"><code>lambdaRep[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="rule-above"></span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">evidence for alternative A on predicted trial</td>
+<td style="text-align: center;"><span class="math inline">\hat{A}_t</span></td>
+<td style="text-align: left;"><code>Aprd[t]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">evidence for alternative B on predicted trial</td>
+<td style="text-align: center;"><span class="math inline">\hat{B}_t</span></td>
+<td style="text-align: left;"><code>Bprd[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of predicted observations</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}_t</span></td>
+<td style="text-align: left;"><code>nPrd[t]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">predicted decision for group representative</td>
+<td style="text-align: center;"><span class="math inline">\hat{y}_{gt}</span></td>
+<td style="text-align: left;"><code>decisionPrd[g,t]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-hierarchicaLogisticChoiceMeaning">Table&nbsp;4.3</a> lists the observed variables and latent parameters and variables for the hierarchical logistic choice model, giving both their statistical symbol and their JASP code name.</p>
+<section id="the-hierarchical-logistic-choice-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-logistic-choice-model-mechanics-input-data">Input data</h4>
+<p>Data are provided to the hierarchical logistic choice model in JASP using the long format demonstrated in <a href="#table-hierarchicalLogisticChoiceJASP">Table&nbsp;4.4</a>. These data come from the <em>Modality Duration Perception</em> example. All but one of the columns are the same as for the non-hierarchical logistic choice model, as demonstrated in <a href="#table-hierarchicalLogisticChoiceJASP">Table&nbsp;4.4</a>. The one additional <code>group</code> column has as many rows as there are individual, and specifies to which group each individual belongs.</p>
+<div id="table-hierarchicalLogisticChoiceJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;4.4:</span> Data format for the hierarchical logistic choice model.</caption>
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> individual</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> A</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> B</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> decision</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> group</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> Aprd</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> Bprd</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.16</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6.26</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7.16</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.90</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.65</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3.10</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.82</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4.80</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6.26</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4.90</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5.60</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">5.18</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">3.92</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hierarchical-logistic-choice-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-logistic-choice-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides four analyses:</p>
+<ul>
+<li><p><strong>individual weight and consistency posterior</strong>: the marginal posterior distribution of the weight <code>omega</code> and consistency <code>lambda</code> parameters for each decision source</p></li>
+<li><p><strong>group weight and consistency posterior</strong>: the marginal and joint posterior distribution of the mean and standard deviation of the weight <code>omega</code> and consistency <code>lambda</code> parameters for each group</p></li>
+<li><p><strong>representative weight and consistency posterior</strong>: the marginal and joint posterior distribution of the weight <code>omega</code> and consistency <code>lambda</code> parameters for the representative individual from each group</p></li>
+<li><p><strong>posterior predictions</strong>: the posterior predictive distribution of decisions <code>decisionPrd</code> for the representative individual from each group for the prediction trials specified by <code>Aprd</code>, <code>Bprd</code>, and <code>nPrd</code></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="modality-duration-discrimination" class="level2 page-columns page-full">
+<h2 data-anchor-id="modality-duration-discrimination"><span class="book-number">4.5</span> <em>Modality Duration Discrimination</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/04-logisticChoice/modalityDurationPerception/modalityDurationPerception.jasp"><code>modalityDurationPerception.jasp</code></a></p>
+</div></div><p>This example uses data from the same <span class="citation" data-cites="vandriel2014interregional">Driel et al. (<a href="#ref-vandriel2014interregional" role="doc-biblioref">2014</a>)</span> experiment as the <em>Duration Perception</em> example in <a href="#duration-perception">Section&nbsp;4.3</a>. The experiment studied how the brain integrates temporal information across modalities using a psychophysical duration perception task. The hierarchical logistic choice model allows both individual and overall behavior between the two modality conditions to be analyzed.</p>
+<section id="modality-duration-discrimination-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="modality-duration-discrimination-data">Data</h3>
+<p><a href="#figure-dataPlotModalityDurationPerception">Figure&nbsp;4.13</a> summarizes the data for all 19 participants in both the visual and auditory modality conditions. Each panel corresponds to a participant, with participants A–F being the same as for the <em>Duration Perception</em> example. Circular markers correspond to the proportion of times each stimulus duration was perceived as longer than 500ms, with blue markers corresponding to the visual condition and red markers corresponding to the auditory condition.</p>
+<div id="figure-dataPlotModalityDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalLogisticChoice_1_modalityDurationPerception_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 4.13: Summary of the behavioral data for the participants in the modality duration perception experiment."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.13:</span> Summary of the behavioral data for the participants in the modality duration perception experiment.</p></div>
+<p>There is clearly variability in consistency and response bias, across participants for the same modality, and within participants across modalities. In terms of the overall comparison of the modalities, many of the participants, such as participants&nbsp;H and O, seem to show greater consistency for the auditory condition. Few, if any, participants, show behavioral patterns with clearly greater consistency for the visual condition.</p>
+</section>
+<section id="modality-duration-discrimination-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="modality-duration-discrimination-results">Results</h3>
+<section id="modality-duration-discrimination-results-individual-consistency-and-response-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="modality-duration-discrimination-results-individual-consistency-and-response-bias">Individual consistency and response bias</h4>
+<p><a href="#figure-individualModalityDurationPerception">Figure&nbsp;4.14</a> shows the joint posterior distribution for response bias and consistency for all of the participants. Each participant corresponds to a panel, and the colored distributions show the joint posterior distributions without marginal distributions.</p>
+<div id="figure-individualModalityDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalLogisticChoice_1_modalityDurationPerception_jointPosteriorPanels.png" class="img-fluid" style="width: 100%;" alt="Figure 4.14: Joint posterior distributions of the response bias and consistency parameters for individual participants in the modality duration perception data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.14:</span> Joint posterior distributions of the response bias and consistency parameters for individual participants in the modality duration perception data.</p></div>
+<p>These results make clearer the insight that the participants are often, but not always, more consistent in making auditory duration discriminations. Evidence for this is provided by auditory distributions that are above visual distributions. As anticipated, participants&nbsp;H and O show this pattern. It also seems possible there is a slightly greater bias towards “shorter” responses in the auditory condition, Evidence for this is provided by auditory distributions that are to the right of visual distributions. Good examples are participant&nbsp;H and S, but there are clear exceptions like participant&nbsp;D.</p>
+</section>
+<section id="modality-duration-discrimination-results-group-consistency-and-response-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="modality-duration-discrimination-results-group-consistency-and-response-bias">Group consistency and response bias</h4>
+<p><a href="#figure-representativeModalityDurationPerception">Figure&nbsp;4.15</a> shows the joint posterior distribution for the group means for response bias and consistency for each modality condition, and the joint posterior distribution for the representative individual corresponding to each modality. The group distributions are shown in darker red and blue, while the representative distributions are shown in lighter red and blue.</p>
+<div id="figure-representativeModalityDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalLogisticChoice_1_modalityDurationPerception.png" class="img-fluid" style="width: 100%;" alt="Figure 4.15: Joint posterior distributions of the response bias and consistency parameters for representative individuals in the visual and auditory modalities."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.15:</span> Joint posterior distributions of the response bias and consistency parameters for representative individuals in the visual and auditory modalities.</p></div>
+<p>The group mean posterior distributions show that auditory discrimination is very likely more consistent, on average, than visual discrimination. The visual group mean has expectation <span class="math inline">\mu^\lambda_{\mathrm{vis}}=1.50</span> with 95% credible interval <span class="math inline">\left(0.91,1.87\right)</span>, while the auditory group mean has expectation <span class="math inline">\mu^\lambda_{\mathrm{aud}}=2.75</span> with 95% credible interval <span class="math inline">\left(2.10,3.34\right)</span>. Both modalities show close to unbiased responding, with only a suggestion that auditory discrimination has a little more bias in favor of long responses.</p>
+</section>
+<section id="modality-duration-discrimination-results-representative-consistency-and-response-bias" class="level4 page-columns page-full">
+<h4 data-anchor-id="modality-duration-discrimination-results-representative-consistency-and-response-bias">Representative consistency and response bias</h4>
+<p>The representative posterior distributions shown in <a href="#figure-representativeModalityDurationPerception">Figure&nbsp;4.15</a> quantify how consistency and response bias differ between the modalities at the level of individual participants, including the impact of individual differences. The representative visual participant’s consistency has expectation <span class="math inline">\tilde{\lambda}_{\mathrm{vis}}=1.57</span> with 95% credible interval <span class="math inline">\left(0.26,3.09\right)</span>, while the auditory participant’s consistency has expectation <span class="math inline">\mu^\lambda_{\mathrm{aud}}=2.85</span> with 95% credible interval <span class="math inline">\left(0.69,5.08\right)</span>. A reasonable conclusion is that it is still likely that individual participants are more consistent in auditory duration discrimination, but it is far from certain.</p>
+<p>The representative posterior distributions for response bias are very similar. Both expectations are about <span class="math inline">1</span>, with 95% credible intervals about <span class="math inline">\left(0.90, 1.15\right)</span>. A reasonable conclusion is that there is no evidence of systematic bias for responses in either modality, nor any evidence of differences in response bias between the modalities.</p>
+</section>
+<section id="modality-duration-discrimination-results-representative-individual-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="modality-duration-discrimination-results-representative-individual-posterior-predictions">Representative individual posterior predictions</h4>
+<p><a href="#figure-posteriorPredictiveModalityDurationPerception">Figure&nbsp;4.16</a> shows the posterior predictions for all stimulus durations from 100ms to 900ms in increments of 10ms, in situation in which each stimulus is presented 12 times.</p>
+<div id="figure-posteriorPredictiveModalityDurationPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalLogisticChoice_1_modalityDurationPerception_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 4.16: Posterior predictive distributions for representative visual and auditory modality participants."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.16:</span> Posterior predictive distributions for representative visual and auditory modality participants.</p></div>
+<p>The lower consistency of the representative individual in the visual modality are evident in the greater uncertainty about response outcomes. For example, consider the posterior predictive probabilities for six long responses. Predicting six long responses means also predicting six short responses, and corresponds to maximally inconsistent behavior. The visual posterior predictive for six long responses has non-negligible probability for stimulus durations as small as about 150ms and as large as almost 900ms. In the auditory modality, in contrast, the posterior predictive distribution has non-negligible probability only for stimuli much closer to the 500ms: from about 400ms to 650ms. This difference applies throughout the posterior predictive distribution, for other possible counts of long responses.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">4.6</span> Formal Details</h2>
+<section id="formal-details-logistic-choice-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-logistic-choice-model"><span class="book-number">4.6.1</span> Logistic choice model</h3>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/twoThinking.png" class="icon img-fluid" style="width:15mm"></p>
+</div></div><section id="formal-details-logistic-choice-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-logistic-choice-model-likelihood">Likelihood</h4>
+<p>The logistic choice function that maps the evidence <span class="math inline">A-\omega B</span> to the probability <span class="math inline">\theta</span> of choosing alternative A is given by <span class="math display">
+\theta  = \dfrac{1}{1+\exp\left\{-\lambda\left(A-\omega B\right)\right\}}, \tag{4.1}
+</span> where <span class="math inline">\omega</span> is the weighting parameter that gives the relative emphasis to evidence for the two alternatives, and <span class="math inline">\lambda</span> controls the behavioral consistency of decision making.</p>
+<p>The observed behavior is <span class="math inline">y=1</span> if alternative A is chosen and <span class="math inline">y=0</span> if alternative B is chosen. This is modeled directly in terms of the choice probability, so that <span class="math display">
+y\sim\operatorname{binomial}\bigl(\theta\bigr). \tag{4.2}
+</span></p>
+</section>
+<section id="formal-details-logistic-choice-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-logistic-choice-model-priors">Priors</h4>
+<p>We use a prior for the relative weights of <span class="math display">
+\omega\sim\operatorname{Gaussian}\bigl(0,\dfrac{1}{10^2}\bigr). \tag{4.3}
+</span> This standard deviation of this Gaussian prior commits to a scale for the evidence, and so has implications for the scale on which <span class="math inline">A</span> and <span class="math inline">B</span> are measured when applying the model. Roughly, the scale is consistent with the <span class="math inline">x</span>-axis shown in <a href="#figure-logisticChoice">Figure&nbsp;4.2</a>. Evidence values within an order of magnitude of the <span class="math inline">-10</span> to <span class="math inline">+10</span> shown are consistent with the prior assumptions, and should produce the expected behavior of the model.</p>
+<div id="figure-gammaPrior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/gammaPrior.png" class="img-fluid" style="width: 80%;" alt="Figure 4.17: The prior probability for consistency lambda assumed by the logistic choice model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4.17:</span> The prior probability for consistency <span class="math inline">\lambda</span> assumed by the logistic choice model.</p></div>
+<p>We use the prior for behavior consistency shown in <a href="#figure-gammaPrior">Figure&nbsp;4.17</a>, which takes the form <span class="math display">
+\lambda\sim\operatorname{gamma}\bigl(2,1\bigr). \tag{4.4}
+</span> This prior gives support to positive values of <span class="math inline">\lambda</span>, consistent with increasing evidence corresponding to increasing choice probabilities. It has a mode at <span class="math inline">\lambda=1</span>, which is theoretically sensible, because there is a natural symmetry between reciprocal values <span class="math inline">\lambda=a</span> and <span class="math inline">\lambda=\frac{1}{a}</span>.</p>
+<p>Most importantly, the <span class="math inline">\operatorname{gamma}\bigl(2,1\bigr)</span> prior is quantitatively consistent with the scale set by the weight prior. The near step-increase logistic function when <span class="math inline">\lambda=10</span> shown in <a href="#figure-logisticChoice">Figure&nbsp;4.2</a>, which corresponds to close-to-deterministic choice behavior, seems about as extreme as is needed to describe people’s decision making. This is the <span class="math inline">\lambda</span> value at which the prior starts giving near zero prior probability. Note that there is relatively little difference in the behavior of the logistic choice model as consistency increases from <span class="math inline">\lambda=3</span> to <span class="math inline">\lambda=10</span>. Thus, it makes sense that only a fraction of the prior probability for <span class="math inline">\lambda</span> lies in this range. Most of the prior probability is in a range from (roughly) <span class="math inline">\lambda=\frac{1}{3}</span> to <span class="math inline">\lambda=3</span>, which corresponds to the large changes in what the logistic choice model predicts. A less carefully designed prior, such as <span class="math inline">\lambda\sim\operatorname{uniform}\bigl(0,10\bigr)</span>, would give most of the prior probability to <span class="math inline">\lambda</span> values that corresponded to step functions. This would amount to the prior assumption that decision making was very likely deterministic, which is theoretically implausible, and would the practical effect of making the model difficult to apply in useful ways.</p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation"><span class="book-number">4.6.2</span> JASP implementation</h3>
+<p>The JASP implementation of the logistic choice model is shown below. The constant <code>epsilon</code> in line 6 ensures that the response probabilities <code>theta</code> and <code>thetaPrd</code> are not so close to 0 and 1 as to prevent numerical problems. The definition of <code>nTotalPrd</code> in line 2 is designed to avoid counting blank entries in the <code>nPrd</code> column resulting from the long format of the data.</p>
+<pre class="jags"><code># Logistic choice
+data{
+  nTotal = length(individual)
+  nTotalPrd = sum(nPrd &lt;= max(nPrd))
+  nIndividuals = max(individual)
+  epsilon = 0.001
+}
+model{  
+  # priors
+  for (i in 1:nIndividuals){
+    omega[i] ~ dnorm(0, 1/10^2)
+    lambda[i] ~ dgamma(2, 1)
+  }
+  # observed decisions
+  for (t in 1:nTotal){
+    utility[t] = A[t] - omega[individual[t]]*B[t]
+    theta[t] = min(1-epsilon, max(epsilon, 1/(1 + exp(-lambda[individual[t]]*utility[t]))))
+    decision[t] ~ dbern(theta[t])
+  }
+  # posterior predictive
+  for (i in 1:nIndividuals){
+    for (t in 1:nTotalPrd){
+      utilityPrd[i, t] = Aprd[t] - omega[i]*Bprd[t]
+      thetaPrd[i, t] = min(1-epsilon, max(epsilon, 1/(1 + exp(-lambda[i]*utilityPrd[i, t]))))
+      decisionPrd[i, t] ~ dbin(thetaPrd[i, t], nPrd[t])
+    }
+  }
+}</code></pre>
+</section>
+<section id="formal-details-hierarchical-logistic-choice-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-hierarchical-logistic-choice-model"><span class="book-number">4.6.3</span> Hierarchical logistic choice model</h3>
+<section id="formal-details-hierarchical-logistic-choice-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-hierarchical-logistic-choice-model-priors">Priors</h4>
+<p>The hierarchical logistic choice model has priors for the mean and standard deviation of the weight and consistent of the group distributions, set as follows: <span class="math display">
+\begin{align}
+\mu^\omega_g &amp;\sim \mathrm{uniform}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\sigma^\omega_g &amp;\sim \mathrm{uniform}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\mu^\lambda_g &amp;\sim \mathrm{uniform}\bigl(0,  \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\sigma^\lambda_g &amp;\sim \mathrm{uniform}\bigl(0,  \frac{1}{3^2}\bigr). \tag{4.5}
+\end{align}
+</span> These priors are consistent with those placed directly on the <span class="math inline">\omega</span> and <span class="math inline">\lambda</span> parameters in the non-hierarchical model. Those priors, in turn, were set based on the evidence scale assumed by the model, as discussed in <a href="#formal-details-logistic-choice-model-priors">Section&nbsp;4.6.1</a>.</p>
+</section>
+<section id="formal-details-hierarchical-logistic-choice-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-hierarchical-logistic-choice-model-likelihood">Likelihood</h4>
+<p>The weights and consistencies for each individual decision source are generated from Gaussian group distributions, which are truncated to be positive for the consistency parameters: <span class="math display">
+\begin{align}
+\omega_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^\omega_{g_i}, \frac{1}{\left(\sigma^\omega_{g_i}\right)^2}\bigr) \nonumber \\
+[5ex]
+\lambda_i &amp;\sim \mathrm{Gaussian}_{\left(0,\infty\right)}\bigl(\mu^\lambda_{g_i}, \frac{1}{\left(\sigma^\lambda_{g_i}\right)^2}\bigr). \tag{4.6}
+\end{align}
+</span><br>
+The representative weight and consistency for each group is generated in exactly the same way: <span class="math display">
+\begin{align}
+\tilde{\omega}_g &amp;\sim \mathrm{Gaussian}\bigl(\mu^\omega_g, \frac{1}{\left(\sigma^\alpha_g\right)^2}\bigr) \nonumber \\
+[5ex]
+\tilde{\lambda}_g &amp;\sim \mathrm{Gaussian}_{\left(0,\infty\right)}\bigl(\mu^\lambda_g, \frac{1}{\left(\sigma^\lambda_g\right)^2}\bigr). \tag{4.7} \\
+\nonumber
+\end{align}
+</span> The probability of choosing alternative A on predictive trial <span class="math inline">t</span> with evidence <span class="math inline">A_t</span> and <span class="math inline">B_t</span> for and against alternative A, for the representative individual in group <span class="math inline">g</span> is <span class="math display">
+\tilde{\theta}_g  = \dfrac{1}{1+\exp\left\{-\tilde{\lambda}_g\left(\hat{A}_t-\tilde{\omega }_g \hat{B}_t\right)\right\}}.\\[2ex] \tag{4.8}
+</span> The predicted count of the number of times alternative A is chosen from <span class="math inline">\hat{n}_t</span> trials with these evidence values is <span class="math display">
+\hat{y}_g \sim  \mathrm{binomial}\bigl(\tilde{\theta}_g, \hat{n}_t\bigr). \tag{4.9}
+</span></p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation-2" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation-2"><span class="book-number">4.6.4</span> JASP implementation</h3>
+<pre class="jags"><code># Hierarchical logistic choice
+data{
+  nTotal = length(person)
+  nPeople = max(person)
+  nGroups = max(group)
+  epsilon = 0.001
+}
+model{
+  for (g in 1:nGroups){
+    muOmega[g] ~ dnorm(0, 1/3^2)
+    sigmaOmega[g] ~ dnorm(0, 1/3^2)T(0, )
+    muLambda[g] ~ dnorm(0, 1/3^2)T(0, )
+    sigmaLambda[g] ~ dnorm(0, 1/3^2)T(0, )
+  }
+  for (i in 1:nPeople){
+    omega[i] ~ dnorm(muOmega[group[i]], 1/sigmaOmega[group[i]]^2)
+    lambda[i] ~ dnorm(muLambda[group[i]], 1/sigmaLambda[group[i]]^2)T(0, )
+  }
+  for (t in 1:nTotal){
+    decision[t] ~ dbern(theta[t])
+    theta[t] = min(1-epsilon, max(epsilon, 1/(1 + exp(-lambda[person[t]]*utility[t]))))
+    utility[t] = A[t] - omega[person[t]]*B[t]
+  }
+  for (g in 1:nGroups){
+    omegaRep[g] ~ dnorm(muOmega[g], 1/sigmaOmega[g]^2)
+    lambdaRep[g] ~ dnorm(muLambda[g], 1/sigmaLambda[g]^2)T(0, )
+  }
+}</code></pre>
+
+
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-busemeyer2000model" class="csl-entry" role="listitem">
+Busemeyer, J. R., and Y.-M. Wang. 2000. <span>“Model Comparisons and Model Selections Based on Generalization Criterion Methodology.”</span> <em>Journal of Mathematical Psychology</em> 44: 171–89.
+</div>
+<div id="ref-vandriel2014interregional" class="csl-entry" role="listitem">
+Driel, Joram van, Tomas Knapen, Daniel M van Es, and Michael X Cohen. 2014. <span>“Interregional Alpha-Band Synchrony Supports Temporal Cross-Modal Integration.”</span> <em>NeuroImage</em> 101: 404–15.
+</div>
+<div id="ref-kahneman1984choices" class="csl-entry" role="listitem">
+Kahneman, Daniel, and Amos Tversky. 1984. <span>“Choices, Values, and Frames.”</span> <em>American Psychologist</em> 39 (4): 341. <a href="https://doi.org/10.1017/cbo9780511803475.002">https://doi.org/10.1017/cbo9780511803475.002</a>.
+</div>
+<div id="ref-kuss2005bayesian" class="csl-entry" role="listitem">
+Kuss, M, F Jäkel, and F A Wichmann. 2005. <span>“Bayesian Inference for Psychometric Functions.”</span> <em>Journal of Vision</em> 5 (5): 478–92. <a href="https://doi.org/10.1167/5.5.8">https://doi.org/10.1167/5.5.8</a>.
+</div>
+<div id="ref-lee2018bayesian" class="csl-entry" role="listitem">
+Lee, M D. 2018. <span>“Bayesian Methods in Cognitive Modeling.”</span> Chap. 2 in <em><span class="nocase">The Stevens’ Handbook of Experimental Psychology and Cognitive Neuroscience. Volume 5: Methodology</span></em>, Fourth, edited by J. T. Wixted and E.–J. Wagenmakers. John Wiley &amp; Sons. <a href="https://doi.org/10.1002/9781119170174.epcn502">https://doi.org/10.1002/9781119170174.epcn502</a>.
+</div>
+<div id="ref-pelli1995psychophysical" class="csl-entry" role="listitem">
+Pelli, Denis G, and Bart Farell. 1995. <span>“Psychophysical Methods.”</span> <em>Handbook of Optics</em> 1: 29–21.
+</div>
+<div id="ref-stillman2021estimating" class="csl-entry" role="listitem">
+Stillman, P E. 2021. <em>Estimating Prospect Theory Parameters with Maximum Likelihood in <span>R</span></em>. <a href="https://www.thegreatstatsby.com/posts/2021-03-08-ml-prospect/" class="uri">Https://www.thegreatstatsby.com/posts/2021-03-08-ml-prospect/</a>.
+</div>
+<div id="ref-tversky1992advances" class="csl-entry" role="listitem">
+Tversky, A, and D Kahneman. 1992. <span>“Advances in Prospect Theory: Cumulative Representation of Uncertainty.”</span> <em>Journal of Risk and Uncertainty</em> 5: 297–323.
+</div>
+<div id="ref-wang2017human" class="csl-entry" role="listitem">
+<span class="nocase">Wang, Shuo, Rongjun Yu, J Michael Tyszka, et al.</span> 2017. <span>“The Human Amygdala Parametrically Encodes the Intensity of Specific Facial Emotions and Their Categorical Ambiguity.”</span> <em>Nature Communications</em> 8 (1): 14821. <a href="https://doi.org/10.1038/ncomms14821">https://doi.org/10.1038/ncomms14821</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

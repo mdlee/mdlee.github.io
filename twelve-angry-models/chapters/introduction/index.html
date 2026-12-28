@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>0 Introduction – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#goals-of-this-book" id="toc-goals-of-this-book" class="nav-link active" data-scroll-target="#goals-of-this-book">Goals of this Book</a></li>
+  <li><a href="#structure-and-use-of-this-book" id="toc-structure-and-use-of-this-book" class="nav-link" data-scroll-target="#structure-and-use-of-this-book">Structure and Use of this Book</a></li>
+  <li><a href="#about-the-doodles" id="toc-about-the-doodles" class="nav-link" data-scroll-target="#about-the-doodles">About the Doodles</a></li>
+  <li><a href="#scientific-models" id="toc-scientific-models" class="nav-link" data-scroll-target="#scientific-models"><span class="book-number">0.1</span> Scientific Models</a>
+  <ul class="collapse">
+  <li><a href="#scientific-models-goals-of-scientific-models" id="toc-scientific-models-goals-of-scientific-models" class="nav-link" data-scroll-target="#scientific-models-goals-of-scientific-models"><span class="book-number">0.1.1</span> Goals of Scientific Models</a></li>
+  <li><a href="#scientific-models-elements-of-scientific-models" id="toc-scientific-models-elements-of-scientific-models" class="nav-link" data-scroll-target="#scientific-models-elements-of-scientific-models"><span class="book-number">0.1.2</span> Elements of Scientific Models</a></li>
+  <li><a href="#scientific-models-scientific-inferences" id="toc-scientific-models-scientific-inferences" class="nav-link" data-scroll-target="#scientific-models-scientific-inferences"><span class="book-number">0.1.3</span> Scientific Inferences</a></li>
+  </ul></li>
+  <li><a href="#bayesian-methods" id="toc-bayesian-methods" class="nav-link" data-scroll-target="#bayesian-methods"><span class="book-number">0.2</span> Bayesian Methods</a>
+  <ul class="collapse">
+  <li><a href="#bayesian-methods-probability-distributions" id="toc-bayesian-methods-probability-distributions" class="nav-link" data-scroll-target="#bayesian-methods-probability-distributions"><span class="book-number">0.2.1</span> Probability Distributions</a></li>
+  <li><a href="#bayesian-methods-bayesian-inference" id="toc-bayesian-methods-bayesian-inference" class="nav-link" data-scroll-target="#bayesian-methods-bayesian-inference"><span class="book-number">0.2.2</span> Bayesian Inference</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">0 Introduction</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="goals-of-this-book" class="level2 page-columns page-full">
+<h2 data-anchor-id="goals-of-this-book">Goals of this Book</h2>
+<p>This book is designed as an introduction to cognitive modeling using JASP. From conception, the book has been motivated by three complementary goals.</p>
+<p>The first goal is to <em>promote data analysis using cognitive models</em>. Current practice in experimental psychology relies heavily on the statistical analysis of data through on regression and analysis of variance methods based on the generalized linear model. There are at least two potential advantages to using cognitive as well as statistical models for analysis. The first advantage is that cognitive model parameters have inherent psychological meaning: they represent interpretable quantities—such as learning rates, memory capacities, or risk propensities—rather than the slopes and intercepts of lines, or the means and variances of Gaussians. The second advantage is that cognitive models make stronger theoretical assumptions about the behavioral data being analyzed. To the extent these assumptions are good ones, this inductive bias allows more information to be extracted from the behavioral data. This can be especially useful if behavioral data are expensive or difficult to gather in large numbers, which often happens in clinical, developmental, and other settings.</p>
+<p>The second goal is to <em>emphasize naturally occurring data</em>. One major change in the behavioral sciences over the last few decades has been the increasing availability of naturally occurring data. Companies maintain digital records of everyday consumer behavior, smartphones track the details of decision making in navigation, and social media crowdsources preferences and opinions related to almost every human endevour. Psychology needs to make progressively greater use of these data sources in its quest to understand people. There will always be a role for controlled experimentation, which allows precise measurement, systematic manipulation of key factors, and the possibility of critical tests of theories. Naturally occurring data have the complementary strengths of measuring people as they really behave outside the laboratory, in the complicated real world, and doing so at scale.</p>
+<p>The third goal is to <em>encourage the use of Bayesian inference</em>. Although the tide is turning, psychology continues to rely too heavily on frequentist statistical methods. This has proved to be very limiting. Frequentist methods have all sorts of gaps, weaknesses, and pathologies in their application to the core statistical challenges of the empirical sciences. Bayesian statistical methods are far better suited, because of the founding commitments of represent uncertainty and adhering to the logic of probability theory. There are many practical advantages of the theoretical completeness, coherence, and consistency of Bayesian inference. I have always been less interested in upgrading existing statistical approaches to use Bayesian rather than frequentist methods, and more interested in the new modeling possibilities, such as the use of cognitive models, that Bayesian inference affords.</p>
+<p>Combining these three points of emphasis, this book is about using cognitive models and Bayesian methods to analyze both experimental and naturally occurring data that measure human behavior.</p>
+</section>
+<section id="structure-and-use-of-this-book" class="level2 page-columns page-full">
+<h2 data-anchor-id="structure-and-use-of-this-book">Structure and Use of this Book</h2>
+<p>After an introduction to scientific modeling and Bayesian inference in Chapter&nbsp;0, each of the model chapters has the same format. The first section covers the background psychological theory of the model in a non-technical way. A number of worked examples then follow, applying the model to various data sets and research problems. For most modeling chapters, a hierarchical extension of the basic model is also presented. Once again, a section covers the background psychological theory before a number of worked examples are presented. At the end of each chapter is a section covering the formal details of the models, including their statistical definitions and their implementation in JAGS.</p>
+<p>Whether you read the formal details of the models depends on whether it is important to you. It is possible to use the models in your own research based on a conceptual understanding of the model and seeing a few worked examples. Deeper understanding is gained by delving into the statistical details of the models, but it is not strictly necessary. The formal details <em>are</em> important for those who want to develop new models or tweak the existing ones, but can be skipped if the goal is simply to apply the existing models and interpret the results in your own research.</p>
+<p>Which modeling chapters you cover is also up to you. They are roughly ordered from the simplest to the most complicated ones, but this is very approximate, because there really is not a one-dimensional ordering. The explanation of key concepts, like how to interpret joint, posterior, and representative posterior distributions, or what a hierarchical model involves, is more detailed for earlier chapters and is gradually assumed knowledge for later ones. So, it is probably a good idea to cover at least the first few chapters before focusing on later ones of special interest.</p>
+<p>All of the applications have been implemented in JASP files that are referenced and available on the OSF. This gives you access to the data and models. The natural way to analyze your own data is to find the application that matches yours, and sync your own data to the relevant JASP file.</p>
+</section>
+<section id="about-the-doodles" class="level2 page-columns page-full">
+<h2 data-anchor-id="about-the-doodles">About the Doodles</h2>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/wisdomCrowd.jpg" class="img-fluid" alt=""></p>
+</div></div><p>In the formal details sections at the end of each chapter, and just occasionally elsewhere, you will notice doodles in the margins. I have long delighted in these sorts of drawings, in contexts as diverse as the Spy vs Spy battles in MAD magazines of the 1970s and 80s to displays of medieval marginalia at the Getty Museum in Los Angeles. As it happens, my father, Emeritus Professor David Lee, was an avid doodler during an academic career that involved senior administrative positions and the associated hours of meetings. The doodles in the margins of this book come from his collection, extracted from the edges of meetings agenda, draft policy documents, and whatever else was at hand when it was no longer possible just to sit and listen. You should feel free to add your own in the remaining margin space, motivated by your own frustrations and need for distraction.</p>
+</section>
+<section id="scientific-models" class="level2 page-columns page-full">
+<h2 data-anchor-id="scientific-models"><span class="book-number">0.1</span> Scientific Models</h2>
+<section id="scientific-models-goals-of-scientific-models" class="level3 page-columns page-full">
+<h3 data-anchor-id="scientific-models-goals-of-scientific-models"><span class="book-number">0.1.1</span> Goals of Scientific Models</h3>
+<p><a href="#figure-twoPlanes">Figure&nbsp;1</a> shows two models of a plane. Neither are real planes. Models are not meant to be copies or emulations of the real thing. A model is, by definition, an abstraction of the real thing. It is something that simplifies or characterizes the real thing by creating an abstraction of it.</p>
+<p>The reason for having models is that this simplification or abstraction can be useful. The flight simulator on the left in <a href="#figure-twoPlanes">Figure&nbsp;1</a> is useful for training pilots and designing cockpits. The wing in a wind tunnel on the right is useful for engineering the aerodynamics of the plane. Neither model plane is “right,” but both are useful.</p>
+<div id="figure-twoPlanes" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/twoPlanes.png" class="img-fluid" style="width: 100%;" alt="Figure 1: Two models of a plane. The model on the left is useful for training pilots. The model on the right is useful for engineering aerodynamics."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1:</span> Two models of a plane. The model on the left is useful for training pilots. The model on the right is useful for engineering aerodynamics.</p></div>
+<p>There are three goals a model should aim for to be useful: description, explanation, and prediction. For a model plane these goals try to answer the questions:</p>
+<ul>
+<li><p><strong>description</strong>: What is the plane like, in terms of it shape, parts, and so on?</p></li>
+<li><p><strong>explanation</strong>: How does the plane work, in terms of how it moves, flies, and so on?</p></li>
+<li><p><strong>prediction</strong>: How would the plane operate under new or different circumstances?</p></li>
+</ul>
+<p>Models in cognitive science have the same description, explanation, and prediction goals as models in other sciences. Other sciences focus on the phenomena that are important for them: physics cares about things like the aerodynamics of flight, astronomy cares about things like the movement of the planets, biology cares about things like the growth of plants, and so on. In cognitive science, the focus is on cognitive phenomena like people’s ability to perceive and recognize stimuli, remember and recall information, learn associations and rules, and so on.</p>
+</section>
+<section id="scientific-models-elements-of-scientific-models" class="level3 page-columns page-full">
+<h3 data-anchor-id="scientific-models-elements-of-scientific-models"><span class="book-number">0.1.2</span> Elements of Scientific Models</h3>
+<p>One way to think about models is that they are processes with settings that produce observable behavior. As a starting analogy, consider a faucet with taps that produces water. This system has <em>settings</em>, in the form of the tap(s) that control the temperature and amount of flow of water, <em>processes</em>, in the forms of the inner workings of the faucet that produces the water temperature and flow according to the settings of the tap(s), and <em>behavior</em>, the resultant water temperature and flow that is observed and can be measured.</p>
+<p><a href="#figure-faucets">Figure&nbsp;2</a> shows different possible “one tap” and “two tap” systems for producing water behavior.</p>
+<div id="figure-faucets" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/twoFaucets.png" class="img-fluid" style="width: 100%;" alt="Figure 2: Two faucet systems for producing water with controllable pressure and temperature."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;2:</span> Two faucet systems for producing water with controllable pressure and temperature.</p></div>
+<p>The settings, processes, and behaviors for faucets systems provide an analogy to the elements of scientific models of cognition. Models in cognitive science have</p>
+<ul>
+<li><p><strong>parameters</strong>: Latent (unobservable, hidden) psychological variables, which have settings that control psychological processes (e.g., working memory capacity, learning rate, IQ, … )</p></li>
+<li><p><strong>processes</strong>: The latent psychological mechanisms that detect and comprehend stimuli, encode, process, and retrieve information, and make decisions and produce actions</p></li>
+<li><p><strong>data</strong>: The observable and measurable behavior resulting from the processes (e.g., button presses, response time, verbal answers, … )</p></li>
+</ul>
+<p>Just as there are many ways to build a faucet, there are many ways to build a cognitive model. Different models make different assumptions about psychological processes, and have potentially different numbers and different types of parameters.</p>
+</section>
+<section id="scientific-models-scientific-inferences" class="level3 page-columns page-full">
+<h3 data-anchor-id="scientific-models-scientific-inferences"><span class="book-number">0.1.3</span> Scientific Inferences</h3>
+<p>A key difference between working with faucets and working with scientific models is that the parameters and processes in a scientific model are latent. Imagine you could not see the settings on the tap(s), and could not open up the faucet to see its internal construction.</p>
+<p>In this situation, you could collect data measuring different behaviors of the water, including its temperature and level of flow. From these data, it would be possible to make inferences about the setting of the tap(s) and the operation of the faucet system. For example, suppose the temperature could range from very hot to very cold, and either extreme could either be a light flow or a heavy flow of water. Then you could infer that it is likely that there are two taps independently controlling hot and cold water levels, rather than a single tap. This is an example of the modeling goal of <em>description</em>. You could also infer that when the water is flowing lightly at an extremely hot temperature, it is likely because just the hot tap is fully turned on. This is an example of the modeling goal of <em>explanation</em>. And you could infer that if both taps are turned on as far as they will go—even though this was never observed in data collection—a very high level of water at a moderate temperature will be produced. This is an example of the modeling goal of <em>prediction</em>.</p>
+<div id="figure-generationInference" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/generationInference.png" class="img-fluid" style="width: 100%;" alt="Figure 3: Making scientific inferences based on models that generate behavior."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3:</span> Making scientific inferences based on models that generate behavior.</p></div>
+<p><a href="#figure-generationInference">Figure&nbsp;3</a> shows schematically latent psychological variables and cognitive processes, inside the head, generating observed data, out in the world. These modeling assumptions can be based on theory, previous observation, and whatever insights scientists have. Constructing the model is an inherently creative process. The key outcome of the model-building process, however, is that it must generate data, and hence make predictions about what will be observed.</p>
+<p>What statistical methods do is use the modeling assumptions and the observed data to make inferences about cognition. These inferences come in at least four forms:</p>
+<ul>
+<li><p><strong>inference about model adequacy</strong>: statistical methods can examine whether the model is capable of generating the data that were observed</p></li>
+<li><p><strong>model comparisons</strong>: given two or more competing models, statistical methods can provide a relative measure of which models are more likely to have generated the data</p></li>
+<li><p><strong>inferences about parameters</strong>: for an adequate model, statistical methods can make inferences about what values of the parameters are likely to have generated the observed data</p></li>
+<li><p><strong>predictions about data</strong>: given an adequate model, statistical methods can generate data that make predictions about observed behavior</p></li>
+</ul>
+</section>
+</section>
+<section id="bayesian-methods" class="level2 page-columns page-full">
+<h2 data-anchor-id="bayesian-methods"><span class="book-number">0.2</span> Bayesian Methods</h2>
+<p>Throughout this book we use <em>Bayesian</em> statistical methods. This is what the JAGS language that implements the cognitive models inside JASP uses. Nothing in science (or life) is without the potential for controversy and debate, but there are good arguments that Bayesian statistics are an excellent way to analyze theories, models, and data in the empirical sciences. The special issue introduced by <span class="citation" data-cites="vandekerckhove2018bayesian">Vandekerckhove et al. (<a href="#ref-vandekerckhove2018bayesian" role="doc-biblioref">2018</a>)</span> presents many arguments in favor of using Bayesian methods in psychology, and <span class="citation" data-cites="mcElreath2020statistical">McElreath (<a href="#ref-mcElreath2020statistical" role="doc-biblioref">2020</a>)</span> is an accessible introduction to Bayesian statistical ideas and practices.</p>
+<section id="bayesian-methods-probability-distributions" class="level3 page-columns page-full">
+<h3 data-anchor-id="bayesian-methods-probability-distributions"><span class="book-number">0.2.1</span> Probability Distributions</h3>
+<p>At the heart of Bayesian statistics is the idea that uncertainty should be fully represented in scientific inferences and predictions. Rarely in the empirical sciences is it possible to be certain what the value of a parameter is, or what future data will be. But it also the case that through theory and observation we do know something. Probability distributions provide a formal way to represent our uncertainty: that is, what we do and do not know. The results provided by Bayesian analysis are based on probability distributions. It is important to understand exactly what they are and how they can be used.</p>
+<section id="bayesian-methods-probability-distributions-discrete-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="bayesian-methods-probability-distributions-discrete-distributions">Discrete Distributions</h4>
+<div id="figure-discreteDistributions" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/discreteDistributions.png" class="img-fluid" style="width: 100%;" alt="Figure 4: Three examples of discrete probability distributions, representing information about (top left) working memory capacity, (top right) the total baking time of a cake, and (bottom) the probability of various football teams winning the World Cup."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;4:</span> Three examples of discrete probability distributions, representing information about (top left) working memory capacity, (top right) the total baking time of a cake, and (bottom) the probability of various football teams winning the World Cup.</p></div>
+<p><a href="#figure-discreteDistributions">Figure&nbsp;4</a> shows three examples of <em>discrete</em> probability distributions. The top-left panel shows a distribution that represents uncertainty about working memory capacity. The bar graph shows the probability for possible values from 1 to 15. Following classic memory theory <span class="citation" data-cites="miller1956magical">(<a href="#ref-miller1956magical" role="doc-biblioref">Miller 1956</a>)</span>, the most likely values are 5, 6, 7, 8, and 9, all of which have probability 0.15 (or 15%). The values 3, 4, 10, and 11 have probability 0.015. The values 2 and 12 have probability 0.025. The sum of all of these probabilities is 1, meaning that these are all the possible values.</p>
+<p>Formally, the working memory distribution is called a <em>probability mass function</em>. There is a finite number of possible discrete values, every possible value has a probability between 0 and 1 (with the extremes of 0 and 1 being allowed), and the sum of the probabilities is 1. Probability mass functions simply represent the probability of each possible value. These probabilities can be combined to express the total probability of a range of outcomes. For example, the probability the working memory capacity is somewhere from 5 to 9 is 0.90 (or 90%). Probabilities can also be compared in a relative way, in terms of their ratios. For example, it is twice as likely that working memory capacity is 7 rather than 6.</p>
+<p>The top-right panel of <a href="#figure-discreteDistributions">Figure&nbsp;4</a> represents uncertainty about the total baking time of a cake. This distribution is based on the baking times listed for 1346 cakes on <a href="https://www.recipes.com/">recipes.com</a>. Even though time is inherently continuous, the baking times can be represented as a probability mass function because each time is measured as a whole number of minutes. The most likely baking time is 30 minutes, but slightly different baking times like 29 minutes or 31 minutes have little or no probability. Instead, the baking times are mostly in multiples of 5 minutes, and multiples of 15 or 30 minutes are especially likely. For example, the probability that the baking time is either 15, 30, 60, or 90 minutes is 0.45.</p>
+<p>These patterns are highly interpretable and reasonable in the context of baking. But, they are not standard in the sense they do not follow anything that looks like a Normal (Gaussian) curve or other familiar statistical distribution. The cake baking time distribution demonstrates that probability distributions have the flexibility to represent any pattern of uncertainty. It also highlights the limitations of using summary measures to communicate uncertainty. The working memory capacity distribution is reasonably well summarized by its mean and standard deviation, or by giving a range like “seven plus or minus two.” But these sorts of summaries would be very misleading for the cake baking times. Probably the only way to convey the uncertainty about baking time is to present the entire probability distribution visually or in a table.</p>
+<p>The bottom panel of <a href="#figure-discreteDistributions">Figure&nbsp;4</a> represents uncertainty about the winner of the 2022 World Cup based on <a href="https://tinyurl.com/5n72yefh">betting markets</a>before the tournament started. Every team is given some probability of winning, but many of these probabilities are small. Brazil were the favorites, with about a 0.15 probability of winning. Once again, probabilities can be combined. For example, summing the winning probabilities of Argentina and Brazil with the European teams listed from the Netherlands to Switzerland gives a combined probability of 0.91 of one of these teams winning.</p>
+<p>It is important to understand that the distributions in <a href="#figure-discreteDistributions">Figure&nbsp;4</a> represent <em>uncertainty</em> rather than <em>variability</em>. The winner of the World Cup is not changing over time according to the distribution. There will be only one winner. The distribution shows the uncertainty we have about which team will be the winner. In the same way, there is assumed to be only one working memory capacity and one total baking time, and the distributions show how probable each possibility is.</p>
+</section>
+<section id="bayesian-methods-probability-distributions-continuous-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="bayesian-methods-probability-distributions-continuous-distributions">Continuous Distributions</h4>
+<div id="figure-continuousDistributions" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/continuousDistributions.png" class="img-fluid" style="width: 100%;" alt="Figure 5: Three examples of continuous probability distributions, representing information about (top left) a learning rate, (top right) the IQ of a person, and (bottom) the life expectancy of a person."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5:</span> Three examples of continuous probability distributions, representing information about (top left) a learning rate, (top right) the IQ of a person, and (bottom) the life expectancy of a person.</p></div>
+<p><a href="#figure-continuousDistributions">Figure&nbsp;5</a> shows three examples of <em>continuous</em> probability distributions. The top-left panel shows a distribution that represents uncertainty about a latent learning rate that can take values from 0 to 1. The <span class="math inline">y</span>-axis values no longer represents probabilities: this is clear, since the values go well above 1. Instead, the <span class="math inline">y</span>-axis values represent what are called probability densities, and the distribution is now called a <em>probability density function</em>. Probability densities are <em>not</em> the same as probabilities and are not interpretable in isolation. But the other properties of discrete distributions still apply. Just as the sum of the bar graphs for a discrete probability distribution is 1, the area under the curve of a continuous probability distribution is 1. This means that ranges of values have interpretable probabilities. For example, the probability that the learning rate is greater than 0.8 is about 0.34. This is the shaded yellow area under the curve. Similarly, ratios of densities continue to quantify relative probabilities. For example, it is about <span class="math inline">5\frac{1}{2}</span> times more likely the learning rate is 0.8 rather than 0.4, since the probability density is about <span class="math inline">5\frac{1}{2}</span> times higher at 0.8.</p>
+<p>The top-right panel shows a probability density function representing uncertainty about a person’s IQ. The shaded regions show where a person either has a very high IQ above 129 or a very low IQ below 71. The total area under these shaded regions is 0.05, which means there is a 5% probability the person’s IQ falls in one of these extremes. This information can also be expressed in terms of a <em>credible interval</em> which identifies the bounds between which values are likely to lie. The 95% credible interval for IQ from 71 to 129 indicates that it is 95% likely that IQ lies between these two bounds.</p>
+<p>The bottom panel shows a probability density function representing uncertainty about how long a person will live, based on the statistical theory developed by <span class="citation" data-cites="zanotto2021mixture">Zanotto et al. (<a href="#ref-zanotto2021mixture" role="doc-biblioref">2021</a>)</span>. The bulk of the distribution is approximately Normal, but skews towards younger ages. For example there is more probability between 30 and 50 years than there is above 100 years. There is also some probability for very young ages, corresponding to infant mortality.</p>
+<p>The life expectancy distribution again emphasizes the ability of probability distribution to represent complicated patterns and the limitations of summary measures such as credible intervals. The 99% credible interval for life expectancy ranges from 19 to 99 years, which fails to include the important infant mortality case. Once again, probably the only effective way to communicate the information in the life expectancy distribution is to present it in full. Any attempt at summarizing it seems likely to lose important information.</p>
+</section>
+<section id="bayesian-methods-probability-distributions-joint-and-marginal-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="bayesian-methods-probability-distributions-joint-and-marginal-distributions">Joint and Marginal Distributions</h4>
+<p>All of the probability distributions shown in <a href="#figure-discreteDistributions">Figures&nbsp;4</a> and <a href="#figure-continuousDistributions">5</a> relate to a single quantity. The memory capacity, baking time, learning rate, IQ, and life span are just a single number, and the World Cup winner is just a single team. This means that the probability distributions representing uncertainty about which number or team is the true one are all one dimensional.</p>
+<p>Often, however, scientific models involve multiple latent parameters. Consider a model for a learning task that assumes people’s overall intelligence and their ability to learn both contribute to their performance. This model would include both an IQ parameter and a learning rate parameter. The goal of scientific inference is to identify the <em>combination</em> of IQ and learning rate that underlies a person’s performance. Uncertainty about this combination takes the form of a <em>joint</em> distribution over both of the parameters simultaneously, and is inherently two dimensional.</p>
+<div id="figure-jointMarginalDistributions" class="quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="figures/jointDistribution.png" class="img-fluid" style="width: 49%;" alt="Figure 6: Two examples of joint and marginal distributions for IQ and learning rate, showing cases in which the joint distribution (left) does not show a correlation between IQ and learning rate, and (right) shows a positive correlation between IQ and learning rate."></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="figures/jointDistributionCorrelated.png" class="img-fluid" style="width: 49%;" alt="Figure 6: Two examples of joint and marginal distributions for IQ and learning rate, showing cases in which the joint distribution (left) does not show a correlation between IQ and learning rate, and (right) shows a positive correlation between IQ and learning rate."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6:</span> Two examples of joint and marginal distributions for IQ and learning rate, showing cases in which the joint distribution (left) does not show a correlation between IQ and learning rate, and (right) shows a positive correlation between IQ and learning rate.</p></div>
+<p><a href="#figure-jointMarginalDistributions">Figure&nbsp;6</a> shows two examples of joint distributions for this learning task model. The <span class="math inline">x</span>-axis corresponds to the IQ parameter and the <span class="math inline">y</span>-axis corresponds to the learning rate parameter. In the example on the left the uncertainties about IQ and learning rate are independent. The shading in the central panel shows the probability density of each combination of IQ and learning rate. The heavier the shading, the more likely that combination of IQ and learning rate is the one belonging to the person. The histograms above and to the right of the central panel show the two one-dimensional <em>marginal</em> distributions. Metaphorically, think of the joint distribution as being on the page, and the marginal distribution as being in the upper and right margins of the page. The marginal distribution for the <span class="math inline">x</span>-axis shows the uncertainty about IQ and the maginal distribution <span class="math inline">y</span>-axis shows the uncertainty about learning rate.</p>
+<p>The independence of uncertainty in the joint distribution on the left of <a href="#figure-jointMarginalDistributions">Figure&nbsp;6</a> is clear because the probability density of a combination of IQ and learning rate parameter values is determined by multiplying the marginal densities. For example, the probability density that a person’s IQ is 100 and their learning rate is 0.8—as showing by the size of the square at that combination of values in the central panel—can be found by multiplying the marginal density for an IQ of 100 and the marginal density of a learning rate of 0.8. This “the joint is the product of the marginals” property means that the joint distribution does not contain any more information than the two marginal distributions.</p>
+<p>This independence between parameters does not, however, always hold. The example on the right of <a href="#figure-jointMarginalDistributions">Figure&nbsp;6</a> shows a correlation that signifies dependency. The correlation is that higher values of IQ have more probability density in combination with higher values of learning rate, and lower values of IQ have more probability density in combination with lower values of learning rate. A situation like this seems very plausible. The representation of uncertainty provided by the joint posterior distribution can be interpreted as showing that the person’s learning rate and IQ track each either: if one is high, the other is likely to be high; if one is low, the other is likely to be low, and so on. The joint distribution now has more information than the two marginal distributions. As a concrete example, an IQ of 115 is plausible under the marginal distribution at the top, as is a learning rate of 0.6 under the marginal distribution to the right. But their combination is very unlikely. The joint is no longer the product of the marginals.</p>
+<p>The two examples in <a href="#figure-jointMarginalDistributions">Figure&nbsp;6</a> are constructed to have exactly the same marginal distributions. There is no way of knowing about the correlation in the uncertainty between IQ and learning rate from the marginal distributions alone. This again highlights the limitations of relying on summaries of the complete representation of uncertainty provided by the Bayesian approach. Just as means, medians, standard deviations, credible intervals may or may not be adequate summaries of a complete probability distribution, marginal distributions may or may not be adequate summaries of complete joint distributions. Preparing a summary, by definition, always involves losing information. The key question is whether it loses important information. Good scientific practice is always to examine the complete representation of uncertainty, and only to use summaries of these representations when they preserve the relevant information for the goals of the inference. For models with two or more parameters, this requires examining the joint distributions to assess whether marginal distributions are reasonable summaries.</p>
+</section>
+</section>
+<section id="bayesian-methods-bayesian-inference" class="level3 page-columns page-full">
+<h3 data-anchor-id="bayesian-methods-bayesian-inference"><span class="book-number">0.2.2</span> Bayesian Inference</h3>
+<p>Bayesian statistics uses discrete and continuous distributions to represent latent psychological parameters and potentially observable data. Working memory capacity, learning rates, and IQ are latent parameters in psychological models that cannot directly be observed. The baking time of a cake, the winner of a World Cup, or the lifespan of a person are all observable, and models can make predictions about their outcomes.</p>
+<p>What most often changes our uncertainty about parameters and future data is observing new data. This is the basis of the scientific method used by the empirical sciences <span class="citation" data-cites="feynman1994character">(<a href="#ref-feynman1994character" role="doc-biblioref">Feynman 1994</a>)</span>. It is the basic motivation for running experiments or collecting naturally occurring data. Observed outcomes provide information about the plausible values of latent parameters and future observations. For example, if someone performs well on a digit span test, that provides evidence that their working memory capacity is high. Or, if a cake is observed to have been baking for 30 minutes, that eliminates shorter baking times as possibilities.</p>
+<section id="bayesian-methods-bayesian-inference-bayes-rule" class="level4 page-columns page-full">
+<h4 data-anchor-id="bayesian-methods-bayesian-inference-bayes-rule">Bayes Rule</h4>
+<p>Bayes Rule is a statistical theorem that formalizes how the evidence provided by data should be used to update probability distributions to incorporate the new information. The distribution before the data are observed, <span class="math inline">p\left(\mathrm{parameters}\right)</span>, is known as the <em>prior distribution</em> and the distribution that includes the information provided by the data, <span class="math inline">p\left(\mathrm{parameters}\mid \mathrm{data}\right)</span>, is called the <em>posterior distribution</em>. They are linked by a predictive updating factor, shown in <a href="#equation-bayesRule">Equation&nbsp;0.1</a>.</p>
+<p><span id="equation-bayesRule"></span><span class="math display">
+\underbrace{p\left(\mathrm{parameters}\mid \mathrm{data}\right)}_{\text{posterior distribution}} = \underbrace{p\left(\mathrm{parameters}\right)}_{\text{prior distribution}} \times \underbrace{\dfrac{p\left(\mathrm{data}\mid\mathrm{parameters}\right)}{p\left(\mathrm{data}\right)}}_{\substack{\text{predictive}\\ \text{updating factor}}} \tag{0.1}
+</span></p>
+<p>The predictive updating factor is made up of two parts. The numerator, <span class="math inline">p\left(\mathrm{data}\mid\mathrm{parameters}\right)</span>, is known as the <em>likelihood</em>, and is the important part. The denominator, <span class="math inline">p\left(\mathrm{data}\right)</span> acts as a normalizing constant to ensure that the total mass or density of the posterior is 1.</p>
+<p>The likelihood measures the predictive accuracy of each possible parameter value, or combination of parameter values for joint distributions. It quantifies the relative probability of the data arising for any given values of the parameters. Intuitively, parameter values that predicted the data are made more likely as the prior is updated to the posterior, while parameter values that did not predict the data are made less likely. Bayes Rule formalizes and quantifies that intuition.</p>
+</section>
+<section id="bayesian-methods-bayesian-inference-prior-posterior-parameter-and-predictive-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="bayesian-methods-bayesian-inference-prior-posterior-parameter-and-predictive-distributions">Prior, Posterior, Parameter, and Predictive Distributions</h4>
+<p>Prior and posterior distributions are always relative to specific data. If multiple data arrive in a sequence, the posterior for the first set of data becomes the prior for the second set, and so on. At any point in this iterative process it is possible to make predictions about data, such as the outcome of the next experiment. Each parameter value makes its own predictions. Weighting those predictions according to the prior, so that the predictions of more likely parameters are given more emphasis, forms an overall prediction.</p>
+<p>Just as uncertainty about parameters is prior or posterior to specific data, uncertainty about outcomes are prior or posterior to specific data. If the prior is used for weighting to form a predictive distribution, the result is called the <em>prior predictive distribution</em>. Rather than existing in latent parameter space, it exists in observable data space. If the posterior is used for weighting, the result is called the <em>posterior predictive distribution</em></p>
+<p>The prior predictive distributions make genuine predictions about the outcomes of experiments. Posterior predictive distributions are unfortunately named. It has already incorporated the data, so it does not make genuine predictions. Instead, it provides re-description of the previously observed data. Prior predictive distributions are especially useful for model comparison, since they can test how well competing models fare in predicting data. Posterior predictive distributions are useful for checking the descriptive adequacy (often called ‘’fit’’) of a model. Because this book focuses on mature cognitive models that have already been tested and are widely accepted, we will generally focus on posterior predictive distributions, which provide a way of checking that the model is well suited to specific data sets.</p>
+</section>
+<section id="bayesian-methods-bayesian-inference-a-working-memory-capacity-example" class="level4 page-columns page-full">
+<h4 data-anchor-id="bayesian-methods-bayesian-inference-a-working-memory-capacity-example">A Working Memory Capacity Example</h4>
+<p>A concrete example probably helps make the general ideas of priors and posteriors for parameters and predictions clear. Consider an experiment designed to measure a person’s working memory capacity. The experiment involves the person taking both a forward and a reverse digit span test. In both of these tests they have to recall 10 sequences of digits and their score is the number they get correct. In the forward test they must recall the digits in the presented order, and in the reverse test they must recall them in reverse order. A classic finding is that there is lower test-retest reliability for the reverse order test <span class="citation" data-cites="blackburn1957revised">(<a href="#ref-blackburn1957revised" role="doc-biblioref">Blackburn and Benton 1957</a>)</span>, but it does provide another way to assess working memory capacity.</p>
+<div id="figure-wmPredictions" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/workingMemory_1_demo_panels.png" class="img-fluid" style="width: 100%;" alt="Figure 7: Predictions about the outcome of a forward and reverse digit span test. Each panel corresponds to a different possible working memory capacity (WMC), and the joint probability distribution shows how likely different numbers of correct recalls from 0 to 10 are for the two tests."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7:</span> Predictions about the outcome of a forward and reverse digit span test. Each panel corresponds to a different possible working memory capacity (WMC), and the joint probability distribution shows how likely different numbers of correct recalls from 0 to 10 are for the two tests.</p></div>
+<p>A model of the person’s behavior involves specifying a prior and a likelihood. We assume the prior probabilities of different possible capacities follows the distribution in <a href="#figure-discreteDistributions">Figure&nbsp;4</a>. The possibilities are that their working memory capacity is <span class="math inline">4, 5, \ldots, 11</span>. The likelihood specifies how many correct responses are expected on both tests for a given working memory capacity. <a href="#figure-wmPredictions">Figure&nbsp;7</a> presents these predictions for a simple account of how different capacities lead to different probabilities of recall.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;We do not specify the model formally here. But, roughly, it is a logistic choice model of the type covered in Chapter&nbsp;??.</p></div></div><p>Each panel in <a href="#figure-wmPredictions">Figure&nbsp;7</a> corresponds to the predictions made by a specific working memory capacity from 4 to 11. The joint distribution in each panel shows the probability of the person answering some combination of questions correctly on the forward and reverse tests, given that working memory capacity. For example, if their working memory capacity is 4, it is most likely they will recall 0, 1, or 2 of the digit sequences in the forward test, and somewhere up to about 5 in the reverse test. There is more uncertainty about the reverse test outcome, consistent with its lower reliability. At the other extreme, if their working memory capacity is 11, it is most likely they will recall all the digit sequences for the forward test, and most of the digit sequences for the reverse test. Intermediate working memory capacities lead to predictions of intermediate test performance.</p>
+<p>The red crosses in all of the panels of <a href="#figure-wmPredictions">Figure&nbsp;7</a> shows the observed performance of the person once the tests are conducted. The person recalled 8 digit sequences in the forward test and 5 in the reverse test. Working memory capacities of 7, 8, and 9 predicted this outcome the best, and the observed data are most likely for a working memory capacity of 8.</p>
+<div id="figure-wmInferences" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/workingMemory_1_demo.png" class="img-fluid" style="width: 100%;" alt="Figure 8: The (top left) prior and (top right) posterior distributions of the working memory capacity parameters, and the corresponding (bottom left) prior predictive and (bottom right) posterior predictive distributions over the possible observable outcomes of the digit span tests."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8:</span> The (top left) prior and (top right) posterior distributions of the working memory capacity parameters, and the corresponding (bottom left) prior predictive and (bottom right) posterior predictive distributions over the possible observable outcomes of the digit span tests.</p></div>
+<p>The top-left panel of <a href="#figure-wmInferences">Figure&nbsp;8</a> shows the prior for the person’s working memory capacity and the top-right panel shows its update to the posterior. This transition can be understood in terms of the predictions in <a href="#figure-wmPredictions">Figure&nbsp;7</a>. The working memory capacities of 7, 8, and 9 are the only ones with significant probability in the posterior, because they are the only ones that predicted the observed data. The working memory capacity of 8 has become especially probable, because it made the best prediction. The prior probabilities continue to have a residual impact on the posterior. Both working memory capacities 7 and 9 predicted the data about equally well, but 7 is more probable in the posterior because it was more probable in the prior.</p>
+<p>The bottom-left and bottom-right panels of <a href="#figure-wmInferences">Figure&nbsp;8</a> show, respectively, the corresponding prior and posterior predictive distributions. The prior predictive distribution is the combination of all of the value-specific predictions in <a href="#figure-wmPredictions">Figure&nbsp;7</a>, weighted by the prior. This means that the prediction for a working memory capacity of 7 is given the most weight, but all of the values between 2 and 11 make a contribution. The posterior predictive distribution weights the individual predictions by the posterior, so only the predictions for working memory capacities of 7, 8, and 9 make any meaningful contribution. The difference is clear: the prior predictive distribution is much more uncertain, giving probability to most possible testing outcomes, whereas the posterior predictive distribution generally expects higher scores in both tests.</p>
+<p>One way to think of the posterior predictive distribution is that it makes a prediction for the outcome of a replication of the experiment. If the same experiment was conducted again and more data became available, Bayesian inference would follow exactly the same process. The posterior distribution in <a href="#figure-wmInferences">Figure&nbsp;8</a> would become the prior, and Bayes Rule would update it again to incorporate the new data. This, in turn, would lead to updated posterior predictions representing what is expected from future experiments.</p>
+<p>Conceptually, that is all there is to Bayesian inference. As data are collected, probability distributions are updated, making more informed inferences about latent psychological parameters, and more informed predictions about future observable data.</p>
+
+
+
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/academicsBored.jpg" class="img-fluid" alt=""></p>
+</div></div></section>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-blackburn1957revised" class="csl-entry" role="listitem">
+Blackburn, Harold L, and Arthur L Benton. 1957. <span>“Revised Administration and Scoring of the Digit Span Test.”</span> <em>Journal of Consulting Psychology</em> 21 (2): 139.
+</div>
+<div id="ref-feynman1994character" class="csl-entry" role="listitem">
+Feynman, R. 1994. <em>The Character of Physical Law</em>. Modern Press.
+</div>
+<div id="ref-mcElreath2020statistical" class="csl-entry" role="listitem">
+McElreath, Richard. 2020. <em>Statistical Rethinking: A Bayesian Course with Examples in r and Stan</em>. 2nd ed. Chapman; Hall/CRC. <a href="https://doi.org/10.1201/9780429029608">https://doi.org/10.1201/9780429029608</a>.
+</div>
+<div id="ref-miller1956magical" class="csl-entry" role="listitem">
+Miller, G A. 1956. <span>“The Magical Number Seven, Plus or Minus Two.”</span> <em>Psychological Review</em> 63: 81–97.
+</div>
+<div id="ref-vandekerckhove2018bayesian" class="csl-entry" role="listitem">
+Vandekerckhove, Joachim, Jeffrey N Rouder, and John K Kruschke. 2018. <span>“Editorial: <span>B</span>ayesian Methods for Advancing Psychological Science.”</span> <em>Psychonomic Bulletin &amp; Review</em> 25: 1531–5320.
+</div>
+<div id="ref-zanotto2021mixture" class="csl-entry" role="listitem">
+Zanotto, Lucia, Vladimir Canudas-Romo, and Stefano Mazzuco. 2021. <span>“A Mixture-Function Mortality Model: <span>I</span>llustration of the Evolution of Premature Mortality.”</span> <em>European Journal of Population</em> 37 (1): 1–27. <a href="https://doi.org/10.1007/s10680-019-09552-x">https://doi.org/10.1007/s10680-019-09552-x</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

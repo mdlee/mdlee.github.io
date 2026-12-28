@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1 Success Rate – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#the-success-rate-model" id="toc-the-success-rate-model" class="nav-link active" data-scroll-target="#the-success-rate-model"><span class="book-number">1.1</span> The Success Rate model</a>
+  <ul class="collapse">
+  <li><a href="#the-success-rate-model-motivation" id="toc-the-success-rate-model-motivation" class="nav-link" data-scroll-target="#the-success-rate-model-motivation"><span class="book-number">1.1.1</span> Motivation</a></li>
+  <li><a href="#the-success-rate-model-model" id="toc-the-success-rate-model-model" class="nav-link" data-scroll-target="#the-success-rate-model-model"><span class="book-number">1.1.2</span> Model</a></li>
+  <li><a href="#the-success-rate-model-mechanics" id="toc-the-success-rate-model-mechanics" class="nav-link" data-scroll-target="#the-success-rate-model-mechanics"><span class="book-number">1.1.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#coin-tossing" id="toc-coin-tossing" class="nav-link" data-scroll-target="#coin-tossing"><span class="book-number">1.2</span> <em>Coin Tossing</em></a>
+  <ul class="collapse">
+  <li><a href="#coin-tossing-data" id="toc-coin-tossing-data" class="nav-link" data-scroll-target="#coin-tossing-data">Data</a></li>
+  <li><a href="#coin-tossing-results" id="toc-coin-tossing-results" class="nav-link" data-scroll-target="#coin-tossing-results">Results</a></li>
+  </ul></li>
+  <li><a href="#online-sellers" id="toc-online-sellers" class="nav-link" data-scroll-target="#online-sellers"><span class="book-number">1.3</span> <em>Online Sellers</em></a>
+  <ul class="collapse">
+  <li><a href="#online-sellers-data" id="toc-online-sellers-data" class="nav-link" data-scroll-target="#online-sellers-data">Data</a></li>
+  <li><a href="#online-sellers-results" id="toc-online-sellers-results" class="nav-link" data-scroll-target="#online-sellers-results">Results</a></li>
+  </ul></li>
+  <li><a href="#free-throws" id="toc-free-throws" class="nav-link" data-scroll-target="#free-throws"><span class="book-number">1.4</span> <em>Free Throws</em></a>
+  <ul class="collapse">
+  <li><a href="#free-throws-data" id="toc-free-throws-data" class="nav-link" data-scroll-target="#free-throws-data">Data</a></li>
+  <li><a href="#free-throws-results" id="toc-free-throws-results" class="nav-link" data-scroll-target="#free-throws-results">Results</a></li>
+  </ul></li>
+  <li><a href="#student-grades" id="toc-student-grades" class="nav-link" data-scroll-target="#student-grades"><span class="book-number">1.5</span> <em>Student Grades</em></a>
+  <ul class="collapse">
+  <li><a href="#student-grades-data" id="toc-student-grades-data" class="nav-link" data-scroll-target="#student-grades-data">Data</a></li>
+  <li><a href="#student-grades-results" id="toc-student-grades-results" class="nav-link" data-scroll-target="#student-grades-results">Results</a></li>
+  </ul></li>
+  <li><a href="#the-hierarchical-success-rate-model" id="toc-the-hierarchical-success-rate-model" class="nav-link" data-scroll-target="#the-hierarchical-success-rate-model"><span class="book-number">1.6</span> The Hierarchical Success Rate model</a>
+  <ul class="collapse">
+  <li><a href="#the-hierarchical-success-rate-model-motivation" id="toc-the-hierarchical-success-rate-model-motivation" class="nav-link" data-scroll-target="#the-hierarchical-success-rate-model-motivation"><span class="book-number">1.6.1</span> Motivation</a></li>
+  <li><a href="#the-hierarchical-success-rate-model-model" id="toc-the-hierarchical-success-rate-model-model" class="nav-link" data-scroll-target="#the-hierarchical-success-rate-model-model"><span class="book-number">1.6.2</span> Model</a></li>
+  <li><a href="#the-hierarchical-success-rate-model-mechanics" id="toc-the-hierarchical-success-rate-model-mechanics" class="nav-link" data-scroll-target="#the-hierarchical-success-rate-model-mechanics"><span class="book-number">1.6.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#hierarchical-grades" id="toc-hierarchical-grades" class="nav-link" data-scroll-target="#hierarchical-grades"><span class="book-number">1.7</span> <em>Hierarchical Grades</em></a>
+  <ul class="collapse">
+  <li><a href="#hierarchical-grades-data" id="toc-hierarchical-grades-data" class="nav-link" data-scroll-target="#hierarchical-grades-data">Data</a></li>
+  <li><a href="#hierarchical-grades-results" id="toc-hierarchical-grades-results" class="nav-link" data-scroll-target="#hierarchical-grades-results">Results</a></li>
+  </ul></li>
+  <li><a href="#movie-ratings" id="toc-movie-ratings" class="nav-link" data-scroll-target="#movie-ratings"><span class="book-number">1.8</span> <em>Movie Ratings</em></a>
+  <ul class="collapse">
+  <li><a href="#movie-ratings-data" id="toc-movie-ratings-data" class="nav-link" data-scroll-target="#movie-ratings-data">Data</a></li>
+  <li><a href="#movie-ratings-results" id="toc-movie-ratings-results" class="nav-link" data-scroll-target="#movie-ratings-results">Results</a></li>
+  </ul></li>
+  <li><a href="#us-election" id="toc-us-election" class="nav-link" data-scroll-target="#us-election"><span class="book-number">1.9</span> <em>US Election</em></a>
+  <ul class="collapse">
+  <li><a href="#us-election-data" id="toc-us-election-data" class="nav-link" data-scroll-target="#us-election-data">Data</a></li>
+  <li><a href="#us-election-results" id="toc-us-election-results" class="nav-link" data-scroll-target="#us-election-results">Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">1.10</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-the-success-rate-model" id="toc-formal-details-the-success-rate-model" class="nav-link" data-scroll-target="#formal-details-the-success-rate-model"><span class="book-number">1.10.1</span> The Success Rate model</a></li>
+  <li><a href="#formal-details-the-hierarchical-success-rate-model" id="toc-formal-details-the-hierarchical-success-rate-model" class="nav-link" data-scroll-target="#formal-details-the-hierarchical-success-rate-model"><span class="book-number">1.10.2</span> The Hierarchical Success Rate model</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">1 Success Rate</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-success-rate-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-success-rate-model"><span class="book-number">1.1</span> The Success Rate model</h2>
+<section id="the-success-rate-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-success-rate-model-motivation"><span class="book-number">1.1.1</span> Motivation</h3>
+<p>A common form of behavioral data in the cognitive sciences is a set or sequence of binary outcomes, with one outcome corresponding to a “success” and the other to a “failure.” Examples include students providing the right or wrong response to each of a set of true-or-false questions, participants completing a set of visual identification trials producing a series or correct and incorrect responses, or participants in a memory task either succeeding or failing to recall each of a sequence of stimuli.</p>
+<p>A standard model for these sorts of data makes the simplifying assumption that the probability of a success is the same throughout. It assumes, for example, that the probability of success does not improve or worsen over the course of producing the behavior. It also assumes there is no dependency between the observations, so that the probability of the next outcome will be a success is not affected by the previous sequence of successes and failures. Given these simplifications, the key inference for the success rate model is “what is the underlying rate of success?”</p>
+</section>
+<section id="the-success-rate-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-success-rate-model-model"><span class="book-number">1.1.2</span> Model</h3>
+<div id="figure-successRateModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRateModel.png" class="img-fluid" style="width: 90%;" alt="Figure 1.1: The structure of the success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.1:</span> The structure of the success rate model.</p></div>
+<p><a href="#figure-successRateModel">Figure&nbsp;1.1</a> summarizes the structure of the success rate model, showing how it relates the success rate parameter to the observed data. The success rate is denoted by the Greek letter <span class="math inline">\theta</span>, and is shown inside the person’s head, to indicate it is a latent unobservable parameter. The observed data are represented by the count <span class="math inline">k</span> of the number of successes out of <span class="math inline">n</span> observations, and are shown in a box representing the external observable environment. The border of the <span class="math inline">k</span> parameter is bold, to indicate that it is a measure of behavior. This is not the case for <span class="math inline">n</span>, which is usually part of the design for data collection, such as the number of trials in an experiment.</p>
+</section>
+<section id="the-success-rate-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-success-rate-model-mechanics"><span class="book-number">1.1.3</span> Mechanics</h3>
+<p>JASP does not use Greek letters like <span class="math inline">\theta</span> that are commonly used in describing cognitive models. <a href="#table-successRateModelJASP">Table&nbsp;1.1</a> details the meaning of the parameters and variables in the success rate model, their name in the model as shown in <a href="#figure-successRateModel">Figure&nbsp;1.1</a>, and their name in JASP.</p>
+<div id="table-successRateModelJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.1:</span> The meaning of the parameters and variables in the success rate model, with their model and JASP names.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">success rate</td>
+<td style="text-align: center;"><span class="math inline">\theta</span></td>
+<td style="text-align: left;"><code>theta</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">observed success count</td>
+<td style="text-align: center;"><span class="math inline">k</span></td>
+<td style="text-align: left;"><code>k</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of observations</td>
+<td style="text-align: center;"><span class="math inline">n</span></td>
+<td style="text-align: left;"><code>n</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>predicted success count</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}</span></td>
+<td style="text-align: left;"><code>kPrd</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}</span></td>
+<td style="text-align: left;"><code>nPrd</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">comparison probability</td>
+<td style="text-align: center;"><span class="math inline">\pi</span></td>
+<td style="text-align: left;"><code>pi</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The first three variables in <a href="#table-successRateModelJASP">Table&nbsp;1.1</a> are the core parameters and data included in <a href="#figure-successRateModel">Figure&nbsp;1.1</a>. These are the success rates <span class="math inline">\theta</span>, success counts <span class="math inline">k</span>, and number of observations <span class="math inline">n</span> for each of an individual. Note that the term “individual” is deliberately vague and general. In many situations, the different individuals are different people. But they could also be different individual experimental conditions, or different individual stimulus types, and so on.</p>
+<p>The final three variables in <a href="#table-successRateModelJASP">Table&nbsp;1.1</a>, below the dividing line, are not included in <a href="#figure-successRateModel">Figure&nbsp;1.1</a>. They are not fundamental to the generative process assumed by the model, but they are useful additional parts of making inferences using the model, and so are provided in the JASP implementation.</p>
+<p>Two of the additional variables relate to prediction. The model can use what is inferred about an individual success rate <span class="math inline">\theta</span> to make predictions about the count <span class="math inline">\hat{k}</span> of the number of successes that would occur out of <span class="math inline">\hat{n}</span> observations. The “hat” notation for <span class="math inline">\hat{k}</span> and <span class="math inline">\hat{n}</span> indicate that the variables are related to prediction.</p>
+<p>The other additional variable in <a href="#table-successRateModelJASP">Table&nbsp;1.1</a> is the comparison probability <span class="math inline">\pi</span>. The JASP implementation of the success rate model can analyze multiple independent individuals simultaneously. When there are multiple individuals, each with their own success rate, <span class="math inline">\bm\pi</span> is a matrix with the inferred probabilities each individual has a higher success rate than another, for all possible pairs of individuals. The boldface typesetting of <span class="math inline">\bm\pi</span> indicates that it contains more than one value.</p>
+<section id="the-success-rate-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-success-rate-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-rateDataJASP">Table&nbsp;1.2</a> demonstrates the general JASP data format using the data from the <em>Online Sellers</em> example.</p>
+<div id="table-rateDataJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.2:</span> JASP data format for success rate model.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> k</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> n</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The three columns correspond to the three required data variables</p>
+<ul>
+<li><p>the observed success count <code>k</code></p></li>
+<li><p>the number of observations <code>n</code></p></li>
+<li><p>the number of observations <code>nPrd</code> for posterior prediction</p></li>
+</ul>
+<p>Each row in the data corresponds to an individual. There is no requirement that different individuals have the same number of observations. <a href="#table-rateDataJASP">Table&nbsp;1.2</a> demonstrates this, showing individuals with 10, 50, and 200 trials. There is also no requirement to make predictions about the same number of hypothetical observations. <a href="#table-rateDataJASP">Table&nbsp;1.2</a> uses 200 trials for all three individuals, because of the logic of the example, but these numbers could be different.</p>
+</section>
+<section id="the-success-rate-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-success-rate-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides three analyses:</p>
+<ul>
+<li><p><strong>success rate posteriors</strong>: the posterior distribution of the success rate <code>theta</code> for each individual</p></li>
+<li><p><strong>success count posterior predictions</strong>: the posterior predictive distribution of the success count <code>kPrd</code> for each <code>nPrd</code> observations for each individual</p></li>
+<li><p><strong>success rate comparisons</strong>: the comparison probability that the success rate of an individual is greater than another, provided in a matrix <code>pi</code> that considers all possible pairs of individuals</p></li>
+</ul>
+<p>The analysis of the success rate posterior is the central one for the success rate model. It provides the inference about the underlying success rate for each individual, based on their observed data. The posterior predictive analysis helps understand the implications of the success rate inference, especially in terms of making predictions. The comparison probabilities are easy to interpret measures that help in evaluating the relationships between the success rates of multiple individuals.</p>
+</section>
+</section>
+</section>
+<section id="coin-tossing" class="level2 page-columns page-full">
+<h2 data-anchor-id="coin-tossing"><span class="book-number">1.2</span> <em>Coin Tossing</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/coinTossing/coinTossing.jasp"><code>coinTossing.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="bartos2023fair"><span class="nocase">Bartoš et al.</span> (<a href="#ref-bartos2023fair" role="doc-biblioref">2023</a>)</span> tested the hypothesis that a coin toss is slightly more likely to land on the side of the coin that was facing upwards when it was tossed. They found evidence for this hypothesis based on 350,757 tosses, and gave themselves <a href="https://youtu.be/54pmrsCGt4o?si=M2ypTmqGlX6E2DdX&amp;t=240">something to talk about</a> at parties. It also provides a source of experimental data in the classic domain of coin tossing for a first example of the success rate model.</p>
+<section id="coin-tossing-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="coin-tossing-data">Data</h3>
+<p>The data repository for the study is <a href="https://osf.io/pxu6r/">here</a>, and suggests that the lead author contributed about 8,000—a little over 2%—of the tosses. Their first 102 tosses were for coins with tails facing upwards, and resulted in 52 tails. The first <span class="math inline">n=10</span> of these tosses resulted in <span class="math inline">k=7</span> tails.</p>
+<p>The success rate model can be used to make an inference about the success rate of tails from the first 10 tosses, and then make a posterior prediction about the outcome after 102 tosses.</p>
+</section>
+<section id="coin-tossing-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="coin-tossing-results">Results</h3>
+<section id="coin-tossing-results-success-rate-posterior" class="level4 page-columns page-full">
+<h4 data-anchor-id="coin-tossing-results-success-rate-posterior">Success rate posterior</h4>
+<div id="figure-coinTossingPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_coinTossing_1.png" class="img-fluid" style="width: 100%;" alt="Figure 1.2: The posterior distributions of the success rate theta for the coin tossing data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.2:</span> The posterior distributions of the success rate <span class="math inline">\theta</span> for the coin tossing data.</p></div>
+<p><a href="#figure-coinTossingPosterior">Figure&nbsp;1.2</a> shows the posterior distribution for the success rate <span class="math inline">\theta</span>. Because it is based on only 10 tosses there is significant uncertainty. The most likely rates are around 0.7, but rates as low as about 0.3 and as high as near 1 remain possible. The 95% credible interval for <span class="math inline">\theta</span> is <span class="math inline">\left(0.39, 0.89\right)</span>.</p>
+</section>
+<section id="coin-tossing-results-success-count-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="coin-tossing-results-success-count-posterior-predictions">Success count posterior predictions</h4>
+<div id="figure-coinTossingPosteriorPredictive" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_coinTossing_1_pred.png" class="img-fluid" style="width: 100%;" alt="Figure 1.3: The posterior distributions of the success rate theta for the coin tossing data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.3:</span> The posterior distributions of the success rate <span class="math inline">\theta</span> for the coin tossing data.</p></div>
+<p><a href="#figure-coinTossingPosteriorPredictive">Figure&nbsp;1.3</a> shows the posterior predictive distribution for the number of successes <span class="math inline">\hat{k}</span> from <span class="math inline">\hat{n}=102</span> tosses. This distribution also shows significant uncertainty. Counts around 70 are most likely, but it is possible the outcome will be fewer than 30 or greater than 100 successes. The 95% credible interval for <span class="math inline">\hat{k}</span> is <span class="math inline">\left(38, 92\right)</span>.</p>
+<p>The posterior in <a href="#figure-coinTossingPosterior">Figure&nbsp;1.2</a> and the posterior in <a href="#figure-coinTossingPosteriorPredictive">Figure&nbsp;1.3</a> are visually similar, and they are closely related. But it is important to understand that they represent two different types of uncertainty. <a href="#figure-successRateModel">Figure&nbsp;1.1</a> emphasizes the conceptual difference, showing the success rate as a latent parameter, and the success counts as observed or observable data.</p>
+<p>The posterior represents uncertainty about a latent property of the coin-tossing data-generating mechanism, measuring the probability a coin will land on the side that was facing upwards when it was tossed. The posterior predictive represents uncertainty about the observable outcome of coin tosses. The posterior predictive distribution, for example, can be compared to the eventual outcome that there were 52 successes in the first 102 tosses. Whether this is genuinely a predictive test or not is subtle, since information about the first 10 tosses is included in the posterior distribution that generates the posterior predictive distribution, but information about the subsequent 92 tosses is not.</p>
+</section>
+</section>
+</section>
+<section id="online-sellers" class="level2 page-columns page-full">
+<h2 data-anchor-id="online-sellers"><span class="book-number">1.3</span> <em>Online Sellers</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/onlineSellers/onlineSellers.jasp"><code>onlineSellers.jasp</code></a></p>
+</div></div><p>An example involving success rate inferences for multiple decision sources comes from the youtube channel <a href="https://www.youtube.com/watch?v=8idr1WZ1A7Q&amp;t=25s">3Blue1Brown</a>. It compares the positive ratings of three online sellers. The sellers have different numbers of positive ratings from different numbers of total customer evaluations. The research question is to infer from these data which seller has the highest rate of successful sales.</p>
+<section id="online-sellers-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="online-sellers-data">Data</h3>
+<div id="table-onlineSellersData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.3:</span> The online seller data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Seller</th>
+<th style="text-align: center;">Positive</th>
+<th style="text-align: center;">Sales</th>
+<th style="text-align: center;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">A</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">100%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">B</td>
+<td style="text-align: center;">48</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">96%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">C</td>
+<td style="text-align: center;">186</td>
+<td style="text-align: center;">200</td>
+<td style="text-align: center;">93%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The online sellers data are shown in <a href="#table-onlineSellersData">Table&nbsp;1.3</a>. Seller&nbsp;A has only been evaluated positively <span class="math inline">k_1=10</span> out of <span class="math inline">n_1=10</span> sales. Seller&nbsp;B has been evaluated positively <span class="math inline">k_2=48</span> out of <span class="math inline">n_2=50</span> sales. Seller&nbsp;C has been the most evaluated, with <span class="math inline">k_3=186</span> positive ratings out of <span class="math inline">n_3=200</span> sales.</p>
+</section>
+<section id="online-sellers-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="online-sellers-results">Results</h3>
+<section id="online-sellers-results-success-rate-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="online-sellers-results-success-rate-posteriors">Success rate posteriors</h4>
+<div id="figure-onlineSellersPosteriors" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_onlineSellers.png" class="img-fluid" style="width: 100%;" alt="Figure 1.4: The success rate posterior distributions for the three online sellers."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.4:</span> The success rate posterior distributions for the three online sellers.</p></div>
+<p><a href="#figure-onlineSellersPosteriors">Figure&nbsp;1.4</a> shows the posterior distributions for the success rates of the three online sellers. The modes of the distributions (the peaks) reflect the percentage of positive evaluations listed in the final column of <a href="#table-onlineSellersData">Table&nbsp;1.3</a>. The width of the distributions represents the degree of uncertainty, which is greatest for Seller&nbsp;A, because they have been evaluated least often, and smallest for Seller&nbsp;C, because they have been evaluated most often.</p>
+<p>The posterior distributions could be summarized by their means and 95% credible intervals. For Seller&nbsp;A, the posterior mean is <span class="math inline">\theta_1=0.91</span> with 95% credible interval <span class="math inline">\left(0.70, 1.00\right)</span>. For Seller&nbsp;B, the posterior mean is <span class="math inline">\theta_2=0.94</span> with 95% credible interval <span class="math inline">\left(0.86, 0.99\right)</span>. For Seller&nbsp;C, the posterior mean is <span class="math inline">\theta_3=0.93</span> with 95% credible interval <span class="math inline">\left(0.89, 0.96\right)</span>. These summaries are arguably effective for Sellers&nbsp;B and C, in the sense that they convey most of the information that is available visually in <a href="#figure-onlineSellersPosteriors">Figure&nbsp;1.4</a>. The mean and credible interval summary seems less effective for Seller&nbsp;A, because it does not communicate the clear asymmetry in the posterior distribution.</p>
+</section>
+<section id="online-sellers-results-success-count-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="online-sellers-results-success-count-posterior-predictions">Success count posterior predictions</h4>
+<p>The posterior distributions in <a href="#figure-onlineSellersPosteriors">Figure&nbsp;1.4</a> represent the relative probabilities of all of the possible underlying success rates of positive evaluations. But, answering “Which seller is better?” requires being clear on what it means to be better, and applying that criterion to the posterior distributions.</p>
+<p>One approach is to use posterior predictive distributions to compare the number of successes Sellers&nbsp;A and B will have once they have the <span class="math inline">\hat{n}=200</span> evaluations already reached by Seller&nbsp;C.</p>
+<div id="figure-onlineSellersPredictives" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_onlineSellers_pred.png" class="img-fluid" style="width: 100%;" alt="Figure 1.5: The posterior predictive distribution after hatn=200 evaluations for (top panel) Seller A and (bottom panel) Seller B."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.5:</span> The posterior predictive distribution after <span class="math inline">\hat{n}=200</span> evaluations for (top panel) Seller&nbsp;A and (bottom panel) Seller&nbsp;B.</p></div>
+<p><a href="#figure-onlineSellersPredictives">Figure&nbsp;1.5</a> shows the results of this posterior predictive analysis. The top and bottom panels show, respectively, the posterior predictive probabilities for the success counts <span class="math inline">\hat{k}_1</span> and <span class="math inline">\hat{k}_2</span> for Sellers&nbsp;A and B after <span class="math inline">\hat{n}=200</span> evaluations. Highlighted in both panels is the observed success count of <span class="math inline">k_3=186</span> for Seller&nbsp;C.</p>
+<p>These analyses provide a way of thinking about which seller to prefer in terms of possible outcomes. While Seller&nbsp;A could easily have more than 190 positive ratings after 200 evaluations, they could also have fewer than 150. Seller&nbsp;B does not have the same downside risk, but their upside reward is more limited, with very high positive rating counts near 200 being less likely than for Seller&nbsp;A.</p>
+</section>
+<section id="online-sellers-results-success-rate-comparisons" class="level4 page-columns page-full">
+<h4 data-anchor-id="online-sellers-results-success-rate-comparisons">Success rate comparisons</h4>
+<div id="table-onlineSellersComparison">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.4:</span> Comparison probabilities of the success rates for the online sellers data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">Seller A</th>
+<th style="text-align: center;">Seller B</th>
+<th style="text-align: center;">Seller C</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Seller A</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.45</td>
+<td style="text-align: center;">0.56</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Seller B</td>
+<td style="text-align: center;">0.55</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.71</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Seller C</td>
+<td style="text-align: center;">0.44</td>
+<td style="text-align: center;">0.29</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Another approach to comparing the online sellers is provided by the pairwise comparisons. <a href="#table-onlineSellersComparison">Table&nbsp;1.4</a> shows the comparison probabilities for all pairs of sellers. For example, because the entry in the second row and first column is 0.54, there is a 54% probability that Seller&nbsp;B has a higher success rate than Seller&nbsp;A. In the same way, there is a 70% probability that Seller&nbsp;B has a higher success rate than Seller&nbsp;C, and a 57% probability that Seller&nbsp;A has a higher success rate than Seller&nbsp;C. This analysis leads to the ordering Seller&nbsp;B, followed by Seller&nbsp;A, with Seller&nbsp;C last.</p>
+<p>The conceptual differences between posterior predictive analyses and comparison probabilities for evaluation are unpacked in more detail in the following <em>Free Throws</em> example in <a href="#free-throws">Section&nbsp;1.4</a>.</p>
+</section>
+</section>
+</section>
+<section id="free-throws" class="level2 page-columns page-full">
+<h2 data-anchor-id="free-throws"><span class="book-number">1.4</span> <em>Free Throws</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/freeThrows/freeThrows.jasp"><code>freeThrows.jasp</code></a></p>
+</div></div><p>In basketball, players often have to attempt free throws, which are (relatively) controlled attempts to shoot the ball through the basket. Basketball journalism usually measures free throw shooters in terms of the percentage of attempts a player scores. The success rate model provides an alternative approach based on inferring the underlying success rate they have for each free throw they attempt.</p>
+<section id="free-throws-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="free-throws-data">Data</h3>
+<div id="table-freeThrowsData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.5:</span> The free throw data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Player</th>
+<th style="text-align: center;">Scored</th>
+<th style="text-align: center;">Attempted</th>
+<th style="text-align: center;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Scott Skiles</td>
+<td style="text-align: center;">1548</td>
+<td style="text-align: center;">1741</td>
+<td style="text-align: center;">88.91%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Peja Stojakovic:</td>
+<td style="text-align: center;">2237</td>
+<td style="text-align: center;">2500</td>
+<td style="text-align: center;">89.48%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Rick Barry</td>
+<td style="text-align: center;">5713</td>
+<td style="text-align: center;">6397</td>
+<td style="text-align: center;">89.31%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Stephen Curry</td>
+<td style="text-align: center;">3422</td>
+<td style="text-align: center;">3766</td>
+<td style="text-align: center;">90.87%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-freeThrowsData">Table&nbsp;1.5</a> shows the number of free throws scored from the number attempted by four players, and the percentage of attempts scored for each, based on data found <a href="(https://fadeawayworld.net/20-nba-players-with-the-best-free-throw-percentage-of-all-time)">here</a>.</p>
+<p>Over the course of their (now completed) careers, Scott Skiles, Peja Stojakovic, and Rick Barry were regarded as excellent free throw shooters. At the time the data were collected, the fourth basket player listed, Stephen Curry, was a current player, and was also regarded as an excellent free throw shooter.</p>
+</section>
+<section id="free-throws-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="free-throws-results">Results</h3>
+<section id="free-throws-results-success-rate-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="free-throws-results-success-rate-posteriors">Success rate posteriors</h4>
+<div id="figure-freeThrowsPosteriors" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_freeThrows_1.png" class="img-fluid" style="width: 100%;" alt="Figure 1.6: The success rate posterior distributions for the four basketball players."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.6:</span> The success rate posterior distributions for the four basketball players.</p></div>
+<p><a href="#figure-freeThrowsPosteriors">Figure&nbsp;1.6</a> shows the posterior distributions for the success rates of the four basketball players. The peaks of the posterior distributions are determined by the percentage of free throws each player has made, while the widths of the distributions correspond to the number they have attempted. For example, there is more uncertainty about the underlying success rate for Skiles than for Barry.</p>
+</section>
+<section id="free-throws-results-success-count-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="free-throws-results-success-count-posterior-predictions">Success count posterior predictions</h4>
+<div id="figure-freeThrowsPredictives" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_freeThrows_1_pred.png" class="img-fluid" style="width: 100%;" alt="Figure 1.7: The posterior predictive distribution for each player after hatn=10,000 free throws have been attempted."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.7:</span> The posterior predictive distribution for each player after <span class="math inline">\hat{n}=10,000</span> free throws have been attempted.</p></div>
+<p><a href="#figure-freeThrowsPredictives">Figure&nbsp;1.7</a> shows the results of the posterior predictive analysis. Each panel corresponds to a player, showing the distribution of how many free throws they are predicted to have scored from once they have attempted <span class="math inline">\hat{n}=10,000</span> free throws. Using this analysis to compare the players suggests that Curry is likely to have scored the most free throws, but it is not certain. For example, it is possible Curry will have scored fewer than 9,000 free throws, and there is some probability that any or all of the other players will have scored more than 9,000.</p>
+</section>
+<section id="free-throws-results-success-rate-comparisons" class="level4 page-columns page-full">
+<h4 data-anchor-id="free-throws-results-success-rate-comparisons">Success rate comparisons</h4>
+<div id="table-freeThrowsComparison">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.6:</span> Comparison probabilities of the success rates for the free throw data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">Skiles</th>
+<th style="text-align: center;">Stojakovic</th>
+<th style="text-align: center;">Barry</th>
+<th style="text-align: center;">Curry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Skiles</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.28</td>
+<td style="text-align: center;">0.31</td>
+<td style="text-align: center;">0.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Stojakovic</td>
+<td style="text-align: center;">0.72</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.59</td>
+<td style="text-align: center;">0.04</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Barry</td>
+<td style="text-align: center;">0.69</td>
+<td style="text-align: center;">0.41</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Curry</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-freeThrowsComparison">Table&nbsp;1.6</a> shows the comparison probabilities. These results provide compelling evidence Curry is the best free throw shooter. His probability of having a better success rate is 99%, 97% and 99% in comparison to Skiles, Stojakovic, and Barry, respectively.</p>
+<p>It is conceptually useful to understand why the posterior predictive analysis shows that it is unclear Curry will score the most free throws, but the comparison probabilities for the success rates show that Curry very likely has the best rate. The comparison probabilities are based on the underlying success rates shown in <a href="#figure-freeThrowsPosteriors">Figure&nbsp;1.6</a>. For example, the probability that Stojakovic’s success rate is better than Curry’s is the probability that Stojakovic’s true success rate, with uncertainty described by the red distribution, falls above Curry’s, with uncertainty described by the green distribution. This would only be the case if Stojakovic’s success rate turned out to be at the upper end of what is possible and Curry’s turned out to be at the low end of what is possible. Very roughly, Stojakovic’s rate would need to be in the upper 10% and Curry’s in the lower 10%. The probability of both of these independent outcomes happening is <span class="math inline">0.10\times0.10=0.01=1\%</span>, which is consistent with the 99% result in favor of Curry in <a href="#table-freeThrowsComparison">Table&nbsp;1.6</a>.</p>
+<p>The posterior predictive analysis, in contrast, is based on observable outcomes. This introduces additional uncertainty, in the form of what the outcomes will be. Even if it is known that a player’s success rate is exactly 0.9, a wide range of outcomes could be observed after they have attempted 10,000 free throws. The posterior predictive distribution incorporates both the uncertainty about the underlying success rate in <a href="#figure-freeThrowsPosteriors">Figure&nbsp;1.6</a> and the uncertainty about outcomes. The comparison of probabilities deals only with uncertainty about the underlying success rates, which is why it leads to a more confident conclusion.</p>
+<p>There are technical terms for both of these sorts of uncertainty. The uncertainty about the underlying success rate is known as <em>epistemic</em> uncertainty. It is uncertainty that could be resolved with more information. If the players kept attempting free throws, the posterior distributions for their success rates would continue to narrow. Conceptually, after infinitely many free throw attempts, the posterior distribution would be a spike at the true success rate.</p>
+<p>The uncertainty about outcomes is known as <em>aleatory</em> uncertainty. It is uncertainty that is inherent to the sampling process involved and cannot be eliminated. Even if the exact underlying success rate of a player is known, it is impossible to predict exactly how many free throws they will make from their sequence of attempts.</p>
+<p>Given the fundamental conceptual distinction in the uncertainties involved, it is no surprise that there is no right or wrong analysis for comparing the free throw shooting abilities of the players. It depends what question is being asked. The question “who is inherently a better free throw shooter?” is about an underlying ability represented by the success rate, and the answer is very likely Curry. The question “who is likely to score more free throws?” incorporates additional uncertainty represented by the posterior predictive distribution. The answer is still probably Curry, but with less certainty.</p>
+</section>
+</section>
+</section>
+<section id="student-grades" class="level2 page-columns page-full">
+<h2 data-anchor-id="student-grades"><span class="book-number">1.5</span> <em>Student Grades</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/studentGrades/studentGrades.jasp"><code>studentGrades.jasp</code></a></p>
+</div></div><p>Imagine a class of students taking a fifty-item exam. Three students have completed the exam, two are part way through the exam, and the rest have not started. This situation raises the new modeling issue of how to deal with students who have not started the exam and so have produced no observed data.</p>
+<section id="student-grades-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="student-grades-data">Data</h3>
+<div id="table-studentGradesData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.7:</span> The student grades data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Student</th>
+<th style="text-align: center;">Correct</th>
+<th style="text-align: center;">Completed</th>
+<th style="text-align: center;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">39</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">78%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">47</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">94%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">80%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">E</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">50%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-studentGradesData">Table&nbsp;1.7</a> shows the observed performance of the students. The three students A, B, and C who have completed the exam got 39, 47, and 40 correct. The two students D and E who are part way through have both finished 10 questions, getting 8 and 5 correct. Student F is representative of all of the students who have not started the exam. They are listed as having 0 correct answers from 0 completed questions, and their percentage accuracy is undefined.</p>
+</section>
+<section id="student-grades-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="student-grades-results">Results</h3>
+<section id="student-grades-results-success-rate-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="student-grades-results-success-rate-posteriors">Success rate posteriors</h4>
+<div id="figure-studentGradesPosteriors" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_studentGrades.png" class="img-fluid" style="width: 100%;" alt="Figure 1.8: The success rate posterior distributions for the six students."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.8:</span> The success rate posterior distributions for the six students.</p></div>
+<p><a href="#figure-studentGradesPosteriors">Figure&nbsp;1.8</a> shows the posterior distributions for the success rates for the six students. The peaks of the posterior distributions are determined by the percentage of questions each student has answered correctly, while the widths of the distributions correspond to the number of questions they have answered. There is more uncertainty about the underlying success rate of students D and E who are part way through the exam than for students A, B, and C, who have completed it.</p>
+<p>Posterior uncertainty is the greatest for student F. Because they have not answered any questions, there is no information that can be used to update their prior distribution to a posterior distribution. This means that the posterior distribution shown is the same as their prior distribution. It gives equal probability density to all possible success rates from 0 to 1.</p>
+</section>
+<section id="student-grades-results-success-count-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="student-grades-results-success-count-posterior-predictions">Success count posterior predictions</h4>
+<div id="figure-studentGradesPredictives" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRate_1_studentGrades_pred.png" class="img-fluid" style="width: 100%;" alt="Figure 1.9: The posterior predictive distribution for each student after all 50 exam questions have been answered."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.9:</span> The posterior predictive distribution for each student after all 50 exam questions have been answered.</p></div>
+<p><a href="#figure-studentGradesPredictives">Figure&nbsp;1.9</a> shows the results of the posterior predictive analysis with <span class="math inline">\hat{n}=50</span>, corresponding to all of the students having completed the exam. Each panel corresponds to a student, showing the distribution of how many questions they are predicted to have answered correctly. For student F the prediction is that all possible totals from 0 to 50 correct answers are equally probable. For students D and E, who have answered only 10 questions, the most probable predicted totals reflect their current percentage accuracy. For example, because student E has answered 5 from 10 questions correctly, the peak of the posterior predictive distribution is 25 correct out of 50 questions.</p>
+</section>
+<section id="student-grades-results-motivations-for-hierarchical-models" class="level4 page-columns page-full">
+<h4 data-anchor-id="student-grades-results-motivations-for-hierarchical-models">Motivations for hierarchical models</h4>
+<p>The posterior and posterior predictive analyses for the student grades are useful for providing good concrete examples of the motivations for extending a model hierarchically. To understand these motivations, focus on the results for students&nbsp;E and F. Take a moment to think about the reasonableness of the inferences about their underlying rate of answering questions correctly and the predictions about their final scores. Stepping back from the details of modeling, just think about what you would intuitively expect students E and F to score once they have completed the exam.</p>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p>Some thinking music to help</p>
+</div></div><blockquote class="blockquote">
+<p>♪ &nbsp;&nbsp;&nbsp; 𝅗𝅥 &nbsp;&nbsp;&nbsp; ♩ &nbsp;&nbsp;&nbsp; ♫ &nbsp;&nbsp;&nbsp; ♪ &nbsp;&nbsp;&nbsp; 𝅗𝅥 &nbsp;&nbsp;&nbsp; ♩ &nbsp;&nbsp;&nbsp; ♫</p>
+</blockquote>
+<p>A common intuition is that the inferences are not reasonable. It seems conceivable, even likely, that student&nbsp;E just got off to a bad start, and has an ability to answer questions correctly at a rate better than 0.5. It also seems likely that, even though student&nbsp;F has not answered any questions, that their success rate is more likely above 0.5 than below 0.5. If we were asked to predict student&nbsp;F’s final score, it seems unlikely we would predict any total from 0 to 50 to be equally likely.</p>
+<p>The disconnect between these intuitions and the results of the success rate model lie in the assumed independence of the students. If we learned that a lone student has 5 correct answers from 10 questions without any other context, the inferences for student E would seem reasonable. But the scores of the other students, especially those who have completed the exam and scored 39, 47, and 40 out of 50, provides a relevant context. Their performance suggests that the exam is easy enough that students generally manage to perform well. As a consequence, a reasonable expectation is that student E got off to a bad start getting 5 questions wrong in the first 10, and that they are still likely to get more than 25 correct answers by the time they have completed the exam. The same ideas apply to student F, but even more strongly, since they have provided no observed data. All of our intuitions about their likely performance come from the observations that have been made of other students. The exam seems like one that students can do well in, so it is reasonable to expect student F to do well once they start answering questions.</p>
+<p>By treating each student as independent of the others, the success rate model misses the context provided by other students. A hierarchical extension to the model introduces this context. The key idea is to connect the success rates of the students by introducing a group distribution that is effectively the class curve. This means that the inferred success rates take into consideration both the performance of the student and the plausible values allowed by the class curve. For example, the relatively poor initial performance of student E has to be reconciled with a class curve that, based on the performance of students A–D, expects relatively high success rates. The result is that the success rate for student E will be inferred to be higher than it would be using the standard success rate model. Similarly, the availability of the class curve allows a meaningful prediction to be made about the success rate of student F, and hence meaningful inferences about their future performance.</p>
+</section>
+</section>
+</section>
+<section id="the-hierarchical-success-rate-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-hierarchical-success-rate-model"><span class="book-number">1.6</span> The Hierarchical Success Rate model</h2>
+<section id="the-hierarchical-success-rate-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-success-rate-model-motivation"><span class="book-number">1.6.1</span> Motivation</h3>
+<p>The hierarchical extension of the success rate model provides an account of how multiple individuals are related to each other. The key idea is that the individuals are not independent of one another, but all belong to the same group distribution. The results from the <em>Student Grades</em> example provide a concrete example of the motivations for extending the success rate model hierarchically. These motivations are discussed in the previous <a href="#student-grades-results-motivations-for-hierarchical-models">Section&nbsp;1.5</a>. If you have not done so, the example is worth reading to understand the goals of hierarchical modeling.</p>
+<p>The independence assumption of the original non-hierarchical success rate model is shown schematically in <a href="#figure-conceptualIndependent">Figure&nbsp;1.10</a>. The total of <span class="math inline">N</span> individuals have success rates <span class="math inline">\theta_1, \theta_2, \ldots, \theta_N</span> that generate their observed success counts <span class="math inline">k_1 ,k_2, \ldots, k_N</span>. There is no interaction between the individuals. Applying the success rate model to multiple individuals—as in the online sellers, free throws, and student grades applications—effectively amounts to applying the model one at a time to each individual.</p>
+<div id="figure-conceptualIndependent" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/conceptualIndependent.png" class="img-fluid" style="width: 40%;" alt="Figure 1.10: Conceptual representation of the independence assumption for modeling student grades."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.10:</span> Conceptual representation of the independence assumption for modeling student grades.</p></div>
+<p>A hierarchical extension of the success rate model is shown schematically in <a href="#figure-conceptualHierarchical">Figure&nbsp;1.11</a>. It adds the context that the individuals are related to one another by introducing a group distribution that links their success rates. The group distribution is represented by a Gaussian distribution with mean <span class="math inline">\mu</span> and standard deviation <span class="math inline">\sigma</span>. There is still a success rate and success count for each of the individuals, but the introduction of the group distribution means that the success rates are no longer independent of one another. They are now connected by their common membership of the group.</p>
+<div id="figure-conceptualHierarchical" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/conceptualHierarchical.png" class="img-fluid" style="width: 50%;" alt="Figure 1.11: Conceptual representation of the hierarchical assumption for modeling student grades."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.11:</span> Conceptual representation of the hierarchical assumption for modeling student grades.</p></div>
+<p><a href="#figure-conceptualHierarchical">Figure&nbsp;1.11</a> makes visually clear why the extension is called “hierarchical.” The group distribution generates individual success rates that, in turn, generate observed success counts. There is no such psychological hierarchy in the independent structure shown in <a href="#figure-conceptualIndependent">Figure&nbsp;1.10</a> .</p>
+<p>Because the hierarchical model makes different assumptions, it can provide new analyses, and produce different results.</p>
+<ul>
+<li><p><strong>Different inferences about success rates</strong>: Hierarchical models make different inferences about success rates and different predictions about success counts. As <a href="#figure-conceptualHierarchical">Figure&nbsp;1.11</a> shows, success rates are “sandwiched” between the group distribution from which they are generated, and the observed data they must explain. Inferences about success rates must simultaneously satisfy (or compromise) between these two requirements. A consequence of this property is that the behavior of each individual affects not only inferences about its own success rate, but also affects the inferences about the success rates of the other individuals.</p></li>
+<li><p><strong>New inferences about the group distribution</strong>: The hierarchical model includes parameters that represent information above the level of individuals. The group mean provides information about the average success rate across all individuals, and the group standard deviation provides information about how much variability there is across individuals.</p></li>
+<li><p><strong>New inferences about a representative decision source</strong>: The hierarchical model provides an account of how the success rates of individuals are generated. They are assumed to come from the group distribution. This allows inferences to be made about a <em>representative</em> individual for which no observed data are available. The success rate of this representative individual is shown in <a href="#figure-conceptualHierarchical">Figure&nbsp;1.11</a> as <span class="math inline">\theta_{\mathrm{rep}}</span>, and the prediction about its behavior is shown as <span class="math inline">k_{\mathrm{rep}}</span> successes from <span class="math inline">n_{\mathrm{rep}}</span> observations.</p></li>
+</ul>
+</section>
+<section id="the-hierarchical-success-rate-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-success-rate-model-model"><span class="book-number">1.6.2</span> Model</h3>
+<div id="figure-hierarchicalSuccessRateModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRateModel.png" class="img-fluid" style="width: 100%;" alt="Figure 1.12: The structure of the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.12:</span> The structure of the hierarchical success rate model.</p></div>
+<p><a href="#figure-hierarchicalSuccessRateModel">Figure&nbsp;1.12</a> summarizes the structure of the hierarchical success rate model. Multiple individuals are now shown. Once again, the word “individuals” is being used flexibly. Although the individuals are drawn as people in <a href="#figure-hierarchicalSuccessRateModel">Figure&nbsp;1.12</a>, the individuals in applications could be individual experimental conditions, individual stimulus types, and so on.</p>
+<p>Individual <span class="math inline">i</span> has success rate <span class="math inline">\theta_i</span>. The success rates of multiple individuals are linked by an overarching group distribution with mean <span class="math inline">\mu</span> and standard deviation <span class="math inline">\sigma</span>. Inference about the rates comes from the counts <span class="math inline">k_i</span> of the number of successes out of <span class="math inline">n_i</span> observations. Inferences about the success rates, in turn, allow inferences about the mean and standard deviation of the group distribution.</p>
+<p>The hierarchical model allows for one additional level of structure. The individuals can be assigned to different groups by an observed variable <span class="math inline">g_i</span>. All the individuals in the first group have <span class="math inline">g_i=1</span>, all the individuals in the second group have <span class="math inline">g_i=2</span>, and so on. If there is only one group, then every individual has <span class="math inline">g_i=1</span>. Each group has its own mean <span class="math inline">\mu_g</span> and standard deviation <span class="math inline">\sigma_g</span>.</p>
+</section>
+<section id="the-hierarchical-success-rate-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-success-rate-model-mechanics"><span class="book-number">1.6.3</span> Mechanics</h3>
+<p><a href="#table-hierarchicalSuccessRateModelMeaning">Table&nbsp;1.8</a> lists the observed variables and latent parameters and variables for the hierarchical success model, giving both their statistical symbol and their JASP code name. The first five variables are the core parameters and data included in <a href="#figure-hierarchicalSuccessRateModel">Figure&nbsp;1.12</a>. The core parameters are the success rates and the group means <span class="math inline">\mu_g</span> and standard deviations <span class="math inline">\sigma_g</span>. The core observations are the success counts <span class="math inline">k_i</span> and total <span class="math inline">n_i</span> for each individual, and the group <span class="math inline">g_i</span> to which they belong.</p>
+<div id="table-hierarchicalSuccessRateModelMeaning">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.8:</span> The meaning of the parameters and variables in the hierarchical success rate model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">observed success count</td>
+<td style="text-align: center;"><span class="math inline">k_i</span></td>
+<td style="text-align: left;"><code>k[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of observations</td>
+<td style="text-align: center;"><span class="math inline">n_i</span></td>
+<td style="text-align: left;"><code>n[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group</td>
+<td style="text-align: center;"><span class="math inline">g_i</span></td>
+<td style="text-align: left;"><code>group[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">success rate</td>
+<td style="text-align: center;"><span class="math inline">\theta_i</span></td>
+<td style="text-align: left;"><code>theta[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">mean success rate for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g</span></td>
+<td style="text-align: left;"><code>mu[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">standard deviation of success rate for group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g</span></td>
+<td style="text-align: left;"><code>sigma[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="rule-above"></span>predicted success count for individual</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}_i</span></td>
+<td style="text-align: left;"><code>kPrd[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">representative success rate for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{\theta}_g</span></td>
+<td style="text-align: left;"><code>thetaRep[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">predicted success count for group</td>
+<td style="text-align: center;"><span class="math inline">\hat{\tilde{k}}_g</span></td>
+<td style="text-align: left;"><code>kRepPrd[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of predicted observations</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}</span></td>
+<td style="text-align: left;"><code>nPrd</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-hierarchicalSuccessRateModelMeaning">Table&nbsp;1.8</a> also lists additional parameters and variables. The inclusion of group distributions allow the success rate of a representative individual <span class="math inline">\tilde{\theta}_g</span> for each group to be inferred. This representative success rate is used, in turn, to make predictions about the number of successes <span class="math inline">\hat{k}_g</span> that occur out of <span class="math inline">\hat{n}</span> observations.</p>
+<section id="the-hierarchical-success-rate-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-success-rate-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-hierarchicalSuccessRateModelJASP">Table&nbsp;1.9</a> demonstrates the general JASP data format, using the first rows of the data from the <em>US Elections</em> example. It includes the success count <code>k[i]</code>, the total number of observations <code>n[i]</code>, and the group member <code>group[i]</code> for each individual. The final column <code>nPrd</code> specifies the predicted success counts. This is a single number that only occupies the first row of the column.</p>
+<div id="table-hierarchicalSuccessRateModelJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.9:</span> JASP data format for the hierarchical success rate model.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> k</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> n</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> group</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">804,283</td>
+<td style="text-align: center;">1,688,060</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">690,080</td>
+<td style="text-align: center;">1,688,060</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">183,109</td>
+<td style="text-align: center;">1,688,060</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">102,000</td>
+<td style="text-align: center;">258,506</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">78,294</td>
+<td style="text-align: center;">258,506</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">73,481</td>
+<td style="text-align: center;">258,506</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hierarchical-success-rate-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-success-rate-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation of the hierarchical success rate model provides four analyses.</p>
+<ul>
+<li><p><strong>success rate posteriors</strong>: The posterior distribution of the success rate <code>theta[i]</code> for each individual</p></li>
+<li><p><strong>success count posterior predictions</strong>: The posterior predictive distribution of the success count <code>kPrd[i]</code> from <code>nPrd</code> observations for each individual</p></li>
+<li><p><strong>group posteriors</strong>: The posterior distributions of the group means <code>mu[g]</code> and standard deviations <code>sigma[g]</code> for each group</p></li>
+<li><p><strong>representative success rates</strong>: The posterior distribution of the success rate <code>thetaRep[g]</code> for the representative individual of each group</p></li>
+<li><p><strong>representative success counts</strong>: The posterior predictive distribution of the success count <code>kRepPrd[g]</code> from <code>nPrd</code> observations for the representative individual of each group</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="hierarchical-grades" class="level2 page-columns page-full">
+<h2 data-anchor-id="hierarchical-grades"><span class="book-number">1.7</span> <em>Hierarchical Grades</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/hierarchicalGrades/hierarchicalGrades.jasp"><code>hierarchicalGrades.jasp</code></a></p>
+</div></div><p>The hierarchical grades application uses the same situation and data as the <em>Student Grades</em> example in <a href="#student-grades">Section&nbsp;1.5</a>. A class of students are taking a fifty-item exam. Students A–C have completed the exam, scoring 39, 47, and 40 correct. Students D and E are part way through the exam, with 8 and 5 correct from 10 questions. Student F has not started the exam.</p>
+<section id="hierarchical-grades-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-grades-data">Data</h3>
+<p>The data are provided in the <em>Student Grades</em> example in <a href="#table-studentGradesData">Table&nbsp;1.7</a>. Because all of the students belong to the same group, <span class="math inline">g_i=1</span> for all of the students. The number of predictive observations remains set to <span class="math inline">\hat{n}=50</span>, corresponding to the completed exam.</p>
+</section>
+<section id="hierarchical-grades-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-grades-results">Results</h3>
+<section id="hierarchical-grades-results-success-rate-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-grades-results-success-rate-posteriors">Success rate posteriors</h4>
+<div id="figure-hierarchicalGradesPosteriors" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/successRateHierarchical_1_studentGrades.png" class="img-fluid" style="width: 100%;" alt="Figure 1.13: The success rate marginal posterior distributions for the six students, based on the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.13:</span> The success rate marginal posterior distributions for the six students, based on the hierarchical success rate model.</p></div>
+<p><a href="#figure-hierarchicalGradesPosteriors">Figure&nbsp;1.13</a> shows the marginal posterior distributions for the success rates <span class="math inline">\theta_i</span> for all of the students. For students A–D, the inferences are very similar to those obtained using the original non-hierarchical model in <a href="#figure-studentGradesPosteriors">Figure&nbsp;1.8</a>.</p>
+<p>The inference for student&nbsp;E, however, gives more probability density to higher rates than the non-hierarchical model. This is a good demonstration of the impact of hierarchical models on inference at the individual level. The relatively poor initial performance of student&nbsp;E has to be reconciled with a class curve that, based on the performance of other students (especially students&nbsp;A–C, but also student&nbsp;D), expects relatively high success rates.</p>
+<p>The success rate inference for student&nbsp;F is also very different from the uniform distribution inferred by the non-hierarchical model. Despite student&nbsp;F not having completed any questions, the hierarchical model has expectations about which success rates are more or less likely through their belonging to the group distribution. The posterior distribution for student&nbsp;F still shows large uncertainty, with all values between 0 and 1 being plausible, but there is more probability density for values above 0.6. As per the discussion motivating hierarchical models in <a href="#student-grades-results-motivations-for-hierarchical-models">Section&nbsp;1.5</a>, the inferences for students&nbsp;E and F seem more intuitively reasonable than those made by the non-hierarchical model.</p>
+<p>One way to interpret the agreement between the non-hierarchical and hierarchical models for the other students is that, for students&nbsp;A–C, their completion of the exam provides a lot of information about their success rate. Since the observed data are the same for both the non-hierarchical and hierarchical models, the inferences about their rates are very similar. Student&nbsp;D does not provide as much information, but the information they do provide is consistent with the group distribution, and so there is no need for reconciliation. This means the hierarchical model makes a similar inference to the non-hierarchical model for these students, although the posterior distributions are a little narrower using the hierarchical model, because the additional consistency with the group distribution makes the inference a little more certain.</p>
+</section>
+<section id="hierarchical-grades-results-success-count-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-grades-results-success-count-posterior-predictions">Success count posterior predictions</h4>
+<div id="figure-hierarchicalStudentGradesPredictives" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_hierarchicalGrades_pred.png" class="img-fluid" style="width: 100%;" alt="Figure 1.14: The posterior predicted success counts for the six students, based on the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.14:</span> The posterior predicted success counts for the six students, based on the hierarchical success rate model.</p></div>
+<p><a href="#figure-hierarchicalStudentGradesPredictives">Figure&nbsp;1.14</a> shows the results of the posterior predictive analysis for 50 questions, corresponding to all of the students having completed the exam. Each panel corresponds to a student, showing the distribution of how many questions they are predicted to have answered correctly. The distributions for students&nbsp;A, B, and C are very similar to those found using the non-hierarchical model. For students&nbsp;D and E, who have answered only 10 questions, the most probable predicted totals are now higher than those found using the non-hierarchical model. The predictions do not simply follow the current percentage accuracy of the students. For example, the peak of the distribution for student&nbsp;E, who has answered 5 from 10 questions correctly, is now above 30 rather than 25. This increase comes from the incorporation of the information that they are part of a class curve.</p>
+</section>
+<section id="hierarchical-grades-results-group-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-grades-results-group-posteriors">Group posteriors</h4>
+<div id="figure-studentGradesGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_hierarchicalGrades_group.png" class="img-fluid" style="width: 100%;" alt="Figure 1.15: The joint and marginal posterior distributions of the group mean mu and group standard deviation sigma for the student grades data using the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.15:</span> The joint and marginal posterior distributions of the group mean <span class="math inline">\mu</span> and group standard deviation <span class="math inline">\sigma</span> for the student grades data using the hierarchical success rate model.</p></div>
+<p><a href="#figure-studentGradesGroup">Figure&nbsp;1.15</a> shows the joint and marginal posterior distribution for the group mean <span class="math inline">\mu</span> and standard deviation <span class="math inline">\sigma</span>. The <span class="math inline">x</span>-axis corresponds to the mean and the <span class="math inline">y</span>-axis corresponds to the standard deviation. The shading in the central panel shows the probability density of each possible combination of a mean and standard deviation. In other words, it shows how likely it is that every possible (truncated) Gaussian distribution is to be the class curve. The heavier the shading, the more likely that combination is. Above and to the right of the joint distribution are the marginal distributions. The one above the <span class="math inline">x</span>-axis shows the uncertainty about mean and the one to the right of the <span class="math inline">y</span>-axis shows the uncertainty about standard deviation.</p>
+<p>It is clear from the joint posterior distribution that the most likely class curve has a mean around 0.8 and a standard deviation around 0.1. It is also possible the mean could be a little higher, closer to 0.9, combined with a larger standard deviation around 0.2. The marginal distributions provide simple summaries of the uncertainty about the mean and standard deviation, but miss some of the nuance provided by the joint distribution. In particular, the marginal distributions do not capture the information that if the mean is around 0.8 the standard deviation is likely to be smaller, but if the mean is higher the standard deviation is also likely to be higher. This is a concrete demonstration of the general point about the relationship between joint and marginal distributions discussed in <a href="../../chapters/introduction/index.html#bayesian-methods-probability-distributions-joint-and-marginal-distributions">Section&nbsp;0.2.1</a>.</p>
+</section>
+<section id="hierarchical-grades-results-representative-success-rates-and-counts" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-grades-results-representative-success-rates-and-counts">Representative success rates and counts</h4>
+<div id="figure-studentGradesRepresentative" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_hierarchicalGrades_rep.png" class="img-fluid" style="width: 100%;" alt="Figure 1.16: The (left panel) representative success rate and (right panel) predicted success count for the student grades."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.16:</span> The (left panel) representative success rate and (right panel) predicted success count for the student grades.</p></div>
+<p>The presence of a group distribution allows a representative individual to be modeled. <a href="#figure-studentGradesRepresentative">Figure&nbsp;1.16</a> focuses on the results for student&nbsp;F. Because student&nbsp;F has not started the exam, their posterior rate of success in <a href="#figure-hierarchicalGradesPosteriors">Figure&nbsp;1.13</a> and posterior predictive analysis of future success counts in <a href="#figure-hierarchicalStudentGradesPredictives">Figure&nbsp;1.14</a> corresponds to a representative analysis. The left panel shows the representative rate <span class="math inline">\tilde{\theta}</span> and the right panel shows the corresponding predicted success count <span class="math inline">\hat{k}</span> after 50 questions. This highlights the meaning of the representative analysis. It provides inferences and predictions about a representative student, for whom there are no data. It is natural to think of this representative student as a “random” student in the class, or perhaps as the next student to sit down and take the exam.</p>
+</section>
+</section>
+</section>
+<section id="movie-ratings" class="level2 page-columns page-full">
+<h2 data-anchor-id="movie-ratings"><span class="book-number">1.8</span> <em>Movie Ratings</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/movieRatings/movieRatings.jasp"><code>movieRatings.jasp</code></a></p>
+</div></div><p><a href="https://www.rottentomatoes.com/">Rotten tomatoes</a> is a review aggregation website for movies. Both general users and expert movie critics can rate movies as “fresh” or “rotten.” This application involves a <a href="https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset?select=rotten_tomatoes_critic_reviews.csv">data set</a> collected from the rotten tomatoes site, and focuses on one movie critic, <a href="https://fipresci.org/people/richard-mowe/">Richard Mowe</a> who provided 145 ratings from 2004 to 2012.</p>
+<p>The research question is to understand the success rate with which Mowe provides positive ratings in each year. A hierarchical model is appropriate, treating success rates for each individual year as linked by a group distribution that corresponds to Mowe’s overall disposition towards providing fresh ratings. Note that this is an application of the hierarchical success rate model that does not focus on individual differences between people. There is only person generating the data. The hierarchical model captures the relationship across different years, modeling the shared context that the same person is generating the observed ratings for each year.</p>
+<section id="movie-ratings-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="movie-ratings-data">Data</h3>
+<div id="table-movieRatingsData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.10:</span> The Richard Mowe movie ratings data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Year</th>
+<th style="text-align: center;">Fresh</th>
+<th style="text-align: center;">Total</th>
+<th style="text-align: center;">Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">2004</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">100%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2005</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2006</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">83%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2007</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">89%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2008</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">27</td>
+<td style="text-align: center;">96%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2009</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">81%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2010</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2011</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">67%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2012</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-movieRatingsData">Table&nbsp;1.10</a> lists the number of fresh ratings and the total number of movies by Mowe, for each year from 2004 to 2012. Mowe generally provides a high percentage of fresh ratings. His 86% fresh rate over the period contrasts with a 64% fresh percentage (720,210 fresh from 1,130,017 total ratings) for all of the critics in the data set.</p>
+</section>
+<section id="movie-ratings-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="movie-ratings-results">Results</h3>
+<section id="movie-ratings-results-success-rate-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="movie-ratings-results-success-rate-posteriors">Success rate posteriors</h4>
+<div id="figure-movieRatingsPosteriors" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_movieRatings_panels.png" class="img-fluid" style="width: 100%;" alt="Figure 1.17: The success rate marginal posterior distributions for all years, based on the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.17:</span> The success rate marginal posterior distributions for all years, based on the hierarchical success rate model.</p></div>
+<p><a href="#figure-movieRatingsPosteriors">Figure&nbsp;1.17</a> shows the marginal posterior distributions for the success rates <span class="math inline">\theta_i</span> for every year. The striking result is that high success rates are very likely for all of the years, including ones like 2005 in which only one movie was rated (and was evaluated as rotten). For years in which fewer movies were rated there is more uncertainty, but the overall inference is that high rates of fresh ratings are consistently expected.</p>
+</section>
+<section id="movie-ratings-results-group-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="movie-ratings-results-group-posteriors">Group posteriors</h4>
+<div id="figure-movieRatingsGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_movieRatings_group.png" class="img-fluid" style="width: 100%;" alt="Figure 1.18: The joint and marginal posterior distributions of the group mean mu and group standard deviation sigma for the movie ratings data using the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.18:</span> The joint and marginal posterior distributions of the group mean <span class="math inline">\mu</span> and group standard deviation <span class="math inline">\sigma</span> for the movie ratings data using the hierarchical success rate model.</p></div>
+<p><a href="#figure-movieRatingsGroup">Figure&nbsp;1.18</a> shows the joint and marginal posterior distribution for the group mean <span class="math inline">\mu</span> and standard deviation <span class="math inline">\sigma</span>. The joint posterior gives high density to group distribution with high means and low standard deviations. The most likely possibilities are that Mowe has a mean rate of about 0.85 in providing fresh ratings, with almost no variability from year to year. It is also possible that the mean rating is even higher, but with a little variability.</p>
+<p>These group inferences explain the pattern of inferences about individual years in <a href="#figure-movieRatingsPosteriors">Figure&nbsp;1.17</a>. The way to understand this pattern of result is that Mowe consistently provides fresh ratings. The hierarchical model captures the information Mowe consistently provides fresh ratings. The group distribution then “fills in the gaps” in years with few movie ratings, leading to the inference that, even in those years, the underlying success rate likely remains high.</p>
+</section>
+<section id="movie-ratings-results-representative-success-rates-and-counts" class="level4 page-columns page-full">
+<h4 data-anchor-id="movie-ratings-results-representative-success-rates-and-counts">Representative success rates and counts</h4>
+<p><a href="#figure-movieRatingsRepresentative">Figure&nbsp;1.19</a> shows the results of the representative analysis. The left panel shows the representative rate <span class="math inline">\tilde{\theta}</span>. It is very likely Mowe’s underlying rate of giving fresh ratings is at least 0.6 in a representative year, and it is likely the rate will be 0.8 or higher. The right panel shows the corresponding predicted success count <span class="math inline">\hat{k}</span> after <span class="math inline">\hat{n}=20</span> movies are rated. One way to summarize these predictions is that there is about a 77% probability of 15 or more fresh ratings from a year in which 20 movies are rated. This is the sum of the probabilities from 15 to 20 fresh ratings.</p>
+<div id="figure-movieRatingsRepresentative" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_movieRatings_rep.png" class="img-fluid" style="width: 100%;" alt="Figure 1.19: The (left panel) representative success rate and (right panel) predicted success count for the movie ratings using the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.19:</span> The (left panel) representative success rate and (right panel) predicted success count for the movie ratings using the hierarchical success rate model.</p></div>
+</section>
+</section>
+</section>
+<section id="us-election" class="level2 page-columns page-full">
+<h2 data-anchor-id="us-election"><span class="book-number">1.9</span> <em>US Election</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/01-successRate/usElection/usElection.jasp"><code>usElection.jasp</code></a></p>
+</div><div id="fn1"><p><sup>1</sup>&nbsp;This conflicts with other <a href="https://www.newspapers.com/article/the-napa-valley-register/47848060/">sources</a>, in terms of both the number of states and which states were involved. But it is clear Dodge was on few ballots and received few votes.</p></div></div><p>This example involves voting for four candidates in the 1992 US presidential election <span class="citation" data-cites="DVN/42MVDX_2017">(<a href="#ref-DVN/42MVDX_2017" role="doc-biblioref">MIT Election Data and Science Lab 2017</a>)</span>. The candidates are Bill Clinton, George H. W. Bush, Ross Perot, and Earl Farwell Dodge Jr.&nbsp;Clinton and Bush were the nominees of the Democratic and Republican party, respectively, and Perot was a prominent independent candidate. All three appeared on the ballots in all 50 US states and the District of Columbia. Dodge represented the prohibition party and, according to the data, appeared on only two state ballots.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>The research question is to understand the success rate with which each candidate attracted votes from the states and overall. This is non-trivial, because the states vary widely in terms of the number of voters, and Dodge is different from the other candidates by being involved in only two state votes.</p>
+<section id="us-election-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="us-election-data">Data</h3>
+<div id="table-usElectionsData">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;1.11:</span> The structure of the US Elections data.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Candidate</th>
+<th style="text-align: right;">Votes</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: center;">State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Bush</td>
+<td style="text-align: right;">804,283</td>
+<td style="text-align: right;">1,688,060</td>
+<td style="text-align: center;">AL</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Clinton</td>
+<td style="text-align: right;">690,080</td>
+<td style="text-align: right;">1,688,060</td>
+<td style="text-align: center;">AL</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Perot</td>
+<td style="text-align: right;">183,109</td>
+<td style="text-align: right;">1,688,060</td>
+<td style="text-align: center;">AL</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Bush</td>
+<td style="text-align: right;">102,000</td>
+<td style="text-align: right;">258,506</td>
+<td style="text-align: center;">AK</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Clinton</td>
+<td style="text-align: right;">78,294</td>
+<td style="text-align: right;">258,506</td>
+<td style="text-align: center;">AK</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Perot</td>
+<td style="text-align: right;">73,481</td>
+<td style="text-align: right;">258,506</td>
+<td style="text-align: center;">AK</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Bush</td>
+<td style="text-align: right;">261,617</td>
+<td style="text-align: right;">569,986</td>
+<td style="text-align: center;">NM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Clinton</td>
+<td style="text-align: right;">212,824</td>
+<td style="text-align: right;">569,986</td>
+<td style="text-align: center;">NM</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Perot</td>
+<td style="text-align: right;">91,895</td>
+<td style="text-align: right;">569,986</td>
+<td style="text-align: center;">NM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Dodge</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">569,986</td>
+<td style="text-align: center;">NM</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-usElectionsData">Table&nbsp;1.11</a> shows some of the data. The first three rows correspond to the 1,6888,060 votes cast in Alabama, with Bush receiving 804,283, Clinton receiving 690,080, and Perot receiving 183,109. The next three rows correspond to the votes for the same three candidates in Alaska. The bottom four rows correspond to New Mexico and show that Dodge received 120 of the 569,986 votes cast. Overall, there are <span class="math inline">3\times 51+2=155</span> rows in the data, each giving a success count of votes received out of a total number of votes cast for one of the four candidates.</p>
+</section>
+<section id="us-election-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="us-election-results">Results</h3>
+<p>The hierarchical success rate model is applied to the data by treating each vote for a candidate in a state as an “individual,” and assuming each comes for a group distribution corresponding to the candidates. This means that there are four groups, with 51 individuals in the first three groups corresponding to Bush, Clinton, and Perot, and two individuals in the fourth group corresponding to Dodge.</p>
+<p>Using the model in this way, the interesting level of analysis is not at the individual level of the 155 observations for specific candidates in specific states. It is at the group level of the candidates themselves, which integrated across all of the state-level information.</p>
+<section id="us-election-results-group-posteriors" class="level4 page-columns page-full">
+<h4 data-anchor-id="us-election-results-group-posteriors">Group posteriors</h4>
+<p><a href="#figure-usElectionGroup">Figure&nbsp;1.20</a> shows the joint and marginal posterior distribution for the group means <span class="math inline">\mu_g</span> and standard deviations <span class="math inline">\sigma_g</span>. The center panel shows the joint posterior distributions , the top panel shows the marginal posterior distributions of the means, and the right panel shows the marginal posterior distributions of the standard deviations.</p>
+<div id="figure-usElectionGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_usElection_group.png" class="img-fluid" style="width: 100%;" alt="Figure 1.20: The joint and marginal posterior distributions of the group mean mu and group standard deviation sigma for the hierarchical success rate model analysis of the US Election data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.20:</span> The joint and marginal posterior distributions of the group mean <span class="math inline">\mu</span> and group standard deviation <span class="math inline">\sigma</span> for the hierarchical success rate model analysis of the US Election data.</p></div>
+<p>It is likely that the mean success rate for Clinton is a little higher than for Bush, and it is clear that Perot is lower than both. In the context of the election, this can be interpreted as meaning Clinton is likely to win the national vote, with Bush the only other possibility. The inferences about the standard deviations show that Clinton, Bush, and Perot are similarly variable in their success rates across states. The marginal posterior distributions show some certainty that all have standard deviations around 0.1.</p>
+<p>The group inferences for Dodge are different. Both the marginal posteriors for the mean and standard deviation peak at small values but have long tails across the entire range of possible values. This means that it is most likely that his mean success rate is small and has low variability across states. But, because of the lack of information, there is considerable uncertainty, and other values are possible.</p>
+</section>
+<section id="us-election-results-representative-success-rates" class="level4 page-columns page-full">
+<h4 data-anchor-id="us-election-results-representative-success-rates">Representative success rates</h4>
+<p><a href="#figure-usElectionRepresentative">Figure&nbsp;1.21</a> shows the representative success rate for each candidate. They can be interpreted as the distribution of possible success rates for the candidate in a random state. Or, if a new state was added to the US election elections, the candidate’s success rate in receiving votes in that state.</p>
+<div id="figure-usElectionRepresentative" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalSuccessRate_1_usElection_panels.png" class="img-fluid" style="width: 100%;" alt="Figure 1.21: The representative success rate for the four presidential candidates, based on the hierarchical success rate model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;1.21:</span> The representative success rate for the four presidential candidates, based on the hierarchical success rate model.</p></div>
+<p>The results emphasize the variability across states in the success rates for Bush, Clinton, and Perot. For example, Clinton’s average success rate is about 0.40, but it varies as low as about 0.20 and as high as about 0.60. This is consistent with the variability in the popularity of candidates across different states. The overlap in the posterior representative distributions of Bush and Clinton shows that either could receive the most votes in different states, and there is also some overlap with Perot. For example, it is possible that there is a state for which Perot has a 0.30 success rate but both Clinton and Bush are closer to 0.20.</p>
+<p>The posterior representative distribution of Dodge shows different results. His most likely success rate is very low, but there is some probability that it could be as high as 0.20. The low expectation comes from the small number of votes he received in the two states with available data. The uncertainty comes from the lack of additional information from other states.</p>
+<p>It is interesting to compare the group inferences about success rates in <a href="#figure-usElectionGroup">Figure&nbsp;1.20</a>, which naturally relate to the overall popular vote, with the representative individual inferences about success rates, which naturally relate to individual states. For example, <a href="#figure-usElectionGroup">Figure&nbsp;1.20</a> shows that Perot has a lower mean success rate than both Clinton and Bush, but the representative distribution in <a href="#figure-usElectionRepresentative">Figure&nbsp;1.21</a> shows that he has a non-negligible probability of being able to win a state vote.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">1.10</span> Formal Details</h2>
+<section id="formal-details-the-success-rate-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-the-success-rate-model"><span class="book-number">1.10.1</span> The Success Rate model</h3>
+<section id="formal-details-the-success-rate-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-success-rate-model-priors">Priors</h4>
+<p>The success rate model assumes the probability of success for individual&nbsp;<span class="math inline">i</span> is equally likely to take any possible value, and so the uncertainty about its value is represented by the uniform distribution from 0 to 1. In statistical notation, this is written as <span class="math display">
+\theta_i \sim \mathrm{uniform}\bigl(0,1\bigr), \tag{1.1}
+</span> where the <span class="math inline">\sim</span> symbol can be read “is distributed as.”</p>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/headHierarchy.png" class="img-fluid" alt=""></p>
+</div></div></section>
+<section id="formal-details-the-success-rate-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-success-rate-model-likelihood">Likelihood</h4>
+<p>The model assumes that the process that generates the success count <span class="math inline">k_i</span> out of <span class="math inline">n_i</span> observations for individual <span class="math inline">i</span> is the binomial distribution. Statistically, this is written as <span class="math display">
+k_i \sim \mathrm{binomial}\bigl(\theta_i, n_i\bigr). \tag{1.2}
+</span> The likelihood acts as the bridge between latent parameters and observable data, and serves two important purposes. The first is that it allows inference, so that the information provided by observing <span class="math inline">k_i</span> successes out of <span class="math inline">n_i</span> observations can be incorporated into the uncertainty about <span class="math inline">\theta_i</span>. The second is that it allows prediction, so that what is known about <span class="math inline">\theta_i</span> can be translated into uncertain expectations about the probability of different predicted success counts <span class="math inline">\hat{k}_i</span> from <span class="math inline">\hat{n}_i</span> observations. Quantifying these predictions simply uses the likelihood the same way, so that <span class="math display">
+\hat{k}_i \sim \mathrm{binomial}\bigl(\theta_i, \hat{n}_i\bigr). \tag{1.3}
+</span></p>
+</section>
+<section id="formal-details-the-success-rate-model-pairwise-comparison" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-success-rate-model-pairwise-comparison">Pairwise comparison</h4>
+<p>The probability that the success rate for individual&nbsp;<span class="math inline">i</span> is greater than the success rate for individual&nbsp;<span class="math inline">j</span> is defined as <span class="math display">
+\pi_{ij} = \Pr\bigl(\theta_i &gt; \theta_j\bigr). \tag{1.4}
+</span> The <span class="math inline">\pi_{ij}</span> comparison probability is a deterministic function of the <span class="math inline">\theta_i</span> and <span class="math inline">\theta_j</span> success rate parameters.</p>
+</section>
+<section id="formal-details-the-success-rate-model-jasp-implementation" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-success-rate-model-jasp-implementation">JASP Implementation</h4>
+<p>The JAGS code for the success rate model is shown below.</p>
+<pre class="jags"><code># Success Rate
+data{
+  nIndividuals = length(k)
+}
+model{
+  for (i in 1:nIndividuals){
+    # Likelihood
+    k[i] ~ dbin(theta[i], n[i])
+    # Prior
+    theta[i] ~ dunif(0, 1)
+    # Predictive
+    kPrd[i] ~ dbin(theta[i], nPrd[i])
+    # Probability each rate is greater than each other
+    for (j in 1:nIndividuals){
+      pi[i, j] = step(theta[i] - theta[j])
+    }
+  }
+}</code></pre>
+<p>The JAGS code starts with a data block to determine the number of individuals <code>nIndividuals</code>.</p>
+<p>The main <code>model</code> block is organized in terms of the</p>
+<ul>
+<li><p><strong>likelihood</strong> that connects the success counts <code>k[i]</code> to the success rate <code>theta[i]</code> and number of observations <code>n[i]</code> for each individual</p></li>
+<li><p><strong>prior distribution</strong> for <code>theta[i]</code></p></li>
+<li><p><strong>predictive distribution</strong> for generating <code>kPred[i]</code> from <code>theta[i]</code> and <code>nPrd[i]</code></p></li>
+<li><p><strong>pairwise comparison</strong> of success rates <code>pi[i,j]</code></p></li>
+</ul>
+</section>
+</section>
+<section id="formal-details-the-hierarchical-success-rate-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-the-hierarchical-success-rate-model"><span class="book-number">1.10.2</span> The Hierarchical Success Rate model</h3>
+<section id="formal-details-the-hierarchical-success-rate-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-hierarchical-success-rate-model-priors">Priors</h4>
+<p>The hierarchical success rate model has priors for the mean and standard deviation of the group distributions. Both are assumed to be uniform from 0 to 1, giving prior density to every possible value <span class="math display">
+\begin{align}
+\mu_g &amp;\sim \mathrm{uniform}\bigl(0,1\bigr) \nonumber \\
+\sigma_g &amp;\sim \mathrm{uniform}\bigl(0,1\bigr). \tag{1.5}
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-the-hierarchical-success-rate-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-hierarchical-success-rate-model-likelihood">Likelihood</h4>
+<p>Because of the hierarchical extension, the success rates are generated from their group distribution. This means they are defined as part of the likelihood. Specifically, each <span class="math inline">\theta_i</span> is generated from the Gaussian group distribution determined by its group membership <span class="math inline">g_i</span>. The value is truncated to lie in the range from 0 to 1 to ensure it is a valid success rate: <span class="math display">
+\theta_i \sim \mathrm{Gaussian}_{\left(0,1\right)}\bigl(\mu_{g_i}, \dfrac{1}{\sigma_{g_i}^2}\bigr). \tag{1.6}
+</span> The success rate for the representative individual is generated in exactly the same way: <span class="math display">
+\tilde{\theta}_g \sim \mathrm{Gaussian}_{\left(0,1\right)}\bigl(\mu_g, \dfrac{1}{\sigma_g^2}\bigr). \tag{1.7}
+</span> The posterior predictive success count <span class="math inline">\hat{k}_i</span> out of <span class="math inline">\hat{n}</span> observations for individual <span class="math inline">i</span> is given by: <span class="math display">
+\hat{k}_i \sim \mathrm{binomial}\bigl(\theta_i, \hat{n}\bigr). \tag{1.8}
+</span> The posterior predictive success count <span class="math inline">\hat{k}_g</span> also out of <span class="math inline">\hat{n}</span> observations for the representative individual from group <span class="math inline">g</span> is based on the success rate <span class="math inline">\tilde{\theta}_g</span>, and is generated the same way: <span class="math display">
+\hat{\tilde{k}}_g \sim \mathrm{binomial}\bigl(\tilde{\theta}_{g}, \hat{n}\bigr). \tag{1.9}
+</span></p>
+</section>
+<section id="formal-details-the-hierarchical-success-rate-model-jasp-implementation" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-the-hierarchical-success-rate-model-jasp-implementation">JASP implementation</h4>
+<p>The JAGS code for the hierarchical success rate model is shown below.</p>
+<pre class="jags"><code># Hierarchical Success Rate
+data{
+  nIndividuals = length(k)
+  nGroups = max(group)
+}
+model{
+  # Individuals
+  for (i in 1:nIndividuals){
+    k[i] ~ dbin(theta[i], n[i])
+    theta[i] ~ dnorm(mu[group[i]], 1/sigma[group[i]]^2)T(0, 1)
+    kPrd[i] ~ dbin(theta[i], nPrd[1])
+  }
+  # Groups
+  for (g in 1:nGroups){
+    mu[g] ~ dunif(0, 1)
+    sigma[g] ~ dunif(0, 1)
+    # Representative
+    thetaRep[g] ~ dnorm(mu[g], 1/sigma[g]^2)T(0, 1)
+    kRepPrd[g] ~ dbin(thetaRep[g], nPrd[1])
+  }
+} </code></pre>
+<p>The JAGS code starts with a data block to determine the number of decision sources <code>nIndividuals</code> and the number of groups <code>nGroups</code>.</p>
+<p>The main <code>model</code> block has a loop over the <code>nIndividuals</code> that defines the likelihood of the observed success counts <code>k[i]</code>, the generation of individual success rates <code>theta[i]</code> from the appropriate group <code>g[i]</code>, and the posterior predicted individual success counts <code>kPrd[i]</code> from <code>nPrd</code> observations.</p>
+<p>There is also a loop over the <code>nGroups</code> that defines the group prior distributions for the group means <code>mu[g]</code> and standard deviations <code>sigma[g]</code>, the generation of the representative individual <code>thetaRep[g]</code> for each group, and the posterior predicted representative individual success counts <code>kRepPrd[g]</code> from <code>nPrd</code> observations.</p>
+
+
+
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/leavingDodge.png" class="img-fluid" alt=""></p>
+</div></div></section>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bartos2023fair" class="csl-entry" role="listitem">
+<span class="nocase">Bartoš, František, Alexandra Sarafoglou, Henrik R Godmann, et al.</span> 2023. <span>“Fair Coins Tend to Land on the Same Side They Started: Evidence from 350,757 Flips.”</span> <em>arXiv Preprint arXiv:2310.04153</em>.
+</div>
+<div id="ref-DVN/42MVDX_2017" class="csl-entry" role="listitem">
+MIT Election Data and Science Lab. 2017. <em><span>U.S. President 1976–2020</span></em>. Version V8. Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/42MVDX">https://doi.org/10.7910/DVN/42MVDX</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

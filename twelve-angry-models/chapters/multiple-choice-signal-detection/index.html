@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5 Multiple-Choice Signal Detection – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#multiple-choice-signal-detection-model" id="toc-multiple-choice-signal-detection-model" class="nav-link active" data-scroll-target="#multiple-choice-signal-detection-model"><span class="book-number">5.1</span> Multiple-Choice Signal Detection Model</a>
+  <ul class="collapse">
+  <li><a href="#multiple-choice-signal-detection-model-motivation" id="toc-multiple-choice-signal-detection-model-motivation" class="nav-link" data-scroll-target="#multiple-choice-signal-detection-model-motivation"><span class="book-number">5.1.1</span> Motivation</a></li>
+  <li><a href="#multiple-choice-signal-detection-model-model" id="toc-multiple-choice-signal-detection-model-model" class="nav-link" data-scroll-target="#multiple-choice-signal-detection-model-model"><span class="book-number">5.1.2</span> Model</a></li>
+  <li><a href="#multiple-choice-signal-detection-model-mechanics" id="toc-multiple-choice-signal-detection-model-mechanics" class="nav-link" data-scroll-target="#multiple-choice-signal-detection-model-mechanics"><span class="book-number">5.1.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#visual-metacognition" id="toc-visual-metacognition" class="nav-link" data-scroll-target="#visual-metacognition"><span class="book-number">5.2</span> <em>Visual Metacognition</em></a>
+  <ul class="collapse">
+  <li><a href="#visual-metacognition-data" id="toc-visual-metacognition-data" class="nav-link" data-scroll-target="#visual-metacognition-data">Data</a></li>
+  <li><a href="#visual-metacognition-results" id="toc-visual-metacognition-results" class="nav-link" data-scroll-target="#visual-metacognition-results">Results</a></li>
+  </ul></li>
+  <li><a href="#conditioned-recognition" id="toc-conditioned-recognition" class="nav-link" data-scroll-target="#conditioned-recognition"><span class="book-number">5.3</span> <em>Conditioned Recognition</em></a>
+  <ul class="collapse">
+  <li><a href="#conditioned-recognition-data" id="toc-conditioned-recognition-data" class="nav-link" data-scroll-target="#conditioned-recognition-data">Data</a></li>
+  <li><a href="#conditioned-recognition-results" id="toc-conditioned-recognition-results" class="nav-link" data-scroll-target="#conditioned-recognition-results">Results</a></li>
+  </ul></li>
+  <li><a href="#hierarchical-multiple-choice-signal-detection-model" id="toc-hierarchical-multiple-choice-signal-detection-model" class="nav-link" data-scroll-target="#hierarchical-multiple-choice-signal-detection-model"><span class="book-number">5.4</span> Hierarchical Multiple-Choice Signal Detection Model</a>
+  <ul class="collapse">
+  <li><a href="#hierarchical-multiple-choice-signal-detection-model-motivation" id="toc-hierarchical-multiple-choice-signal-detection-model-motivation" class="nav-link" data-scroll-target="#hierarchical-multiple-choice-signal-detection-model-motivation"><span class="book-number">5.4.1</span> Motivation</a></li>
+  <li><a href="#hierarchical-multiple-choice-signal-detection-model-model" id="toc-hierarchical-multiple-choice-signal-detection-model-model" class="nav-link" data-scroll-target="#hierarchical-multiple-choice-signal-detection-model-model"><span class="book-number">5.4.2</span> Model</a></li>
+  <li><a href="#hierarchical-multiple-choice-signal-detection-model-mechanics" id="toc-hierarchical-multiple-choice-signal-detection-model-mechanics" class="nav-link" data-scroll-target="#hierarchical-multiple-choice-signal-detection-model-mechanics"><span class="book-number">5.4.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#baggage-screening" id="toc-baggage-screening" class="nav-link" data-scroll-target="#baggage-screening"><span class="book-number">5.5</span> <em>Baggage Screening</em></a>
+  <ul class="collapse">
+  <li><a href="#baggage-screening-data" id="toc-baggage-screening-data" class="nav-link" data-scroll-target="#baggage-screening-data">Data</a></li>
+  <li><a href="#baggage-screening-results" id="toc-baggage-screening-results" class="nav-link" data-scroll-target="#baggage-screening-results">Results</a></li>
+  </ul></li>
+  <li><a href="#fake-news" id="toc-fake-news" class="nav-link" data-scroll-target="#fake-news"><span class="book-number">5.6</span> <em>Fake News</em></a>
+  <ul class="collapse">
+  <li><a href="#fake-news-data" id="toc-fake-news-data" class="nav-link" data-scroll-target="#fake-news-data"><span class="book-number">5.6.1</span> Data</a></li>
+  <li><a href="#fake-news-results" id="toc-fake-news-results" class="nav-link" data-scroll-target="#fake-news-results"><span class="book-number">5.6.2</span> Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">5.7</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-multiple-choice-signal-detection-model" id="toc-formal-details-multiple-choice-signal-detection-model" class="nav-link" data-scroll-target="#formal-details-multiple-choice-signal-detection-model"><span class="book-number">5.7.1</span> Multiple-choice signal detection model</a></li>
+  <li><a href="#formal-details-jasp-implementation" id="toc-formal-details-jasp-implementation" class="nav-link" data-scroll-target="#formal-details-jasp-implementation"><span class="book-number">5.7.2</span> JASP implementation</a></li>
+  <li><a href="#formal-details-hierarchical-multiple-choice-signal-detection-model" id="toc-formal-details-hierarchical-multiple-choice-signal-detection-model" class="nav-link" data-scroll-target="#formal-details-hierarchical-multiple-choice-signal-detection-model"><span class="book-number">5.7.3</span> Hierarchical multiple-choice signal detection model</a></li>
+  <li><a href="#formal-details-jasp-implementation-2" id="toc-formal-details-jasp-implementation-2" class="nav-link" data-scroll-target="#formal-details-jasp-implementation-2"><span class="book-number">5.7.4</span> JASP implementation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">5 Multiple-Choice Signal Detection</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="multiple-choice-signal-detection-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="multiple-choice-signal-detection-model"><span class="book-number">5.1</span> Multiple-Choice Signal Detection Model</h2>
+<section id="multiple-choice-signal-detection-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="multiple-choice-signal-detection-model-motivation"><span class="book-number">5.1.1</span> Motivation</h3>
+<p>The basic two choice signal detection model is covered in <a href="../../chapters/two-choice-signal-detection/index.html">Chapter&nbsp;2</a>. If you are not familiar with signal detection models, it is recommended that you read that chapter first.</p>
+<p>The signal detection model in <a href="../../chapters/two-choice-signal-detection/index.html">Chapter&nbsp;2</a> allows for only two choice alternatives. In one way, this is reasonable, since it designed for situations in which there really are two possible states of the world: “signal” or “noise.” In another way, this is a limiting assumption, because it is often useful to allow decision makers to express their level of confidence in their decision.</p>
+<p>One common approach is to use ratings scales with verbal expressions of confidence, such as “definitely noise,” “probably noise,” “unsure”, “probably signal,” or “definitely signal.” Another common approach is to use a numerical rating scale ranging from, for example, 1 to 7, with 7 indicating the highest confidence in there being a signal and indicating the highest confidence in there not being a signal.</p>
+<div id="figure-mulipleChoiceSDTframework" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT.png" class="img-fluid" style="width: 100%;" alt="Figure 5.1: The multiple-choice SDT modeling framework."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.1:</span> The multiple-choice SDT modeling framework.</p></div>
+<p><a href="#figure-mulipleChoiceSDTframework">Figure&nbsp;5.1</a> shows a signal detection model that allow for multiple responses. There is still one signal and one noise distribution, but there are now multiple decision criteria. On each trial, a strength value is still sampled from either the signal or noise distribution, depending on whether there really is a signal. Where that sampled value occurs in relation to the decision criteria determines the response.</p>
+</section>
+<section id="multiple-choice-signal-detection-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="multiple-choice-signal-detection-model-model"><span class="book-number">5.1.2</span> Model</h3>
+<div id="figure-multipleChoiceSDTModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDTModel.png" class="img-fluid" style="width: 100%;" alt="Figure 5.2: The structure of the multiple-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.2:</span> The structure of the multiple-choice signal detection model.</p></div>
+<p><a href="#figure-multipleChoiceSDTModel">Figure&nbsp;5.2</a> summarizes the structure of the multiple-choice signal detection model. An individual has a discriminability <span class="math inline">d^\prime</span> and set of criteria <span class="math inline">\bm{k}</span>. The bold <span class="math inline">\bm{k}</span> indicates that there is a vector of criteria. This means that <span class="math inline">\bm{k}=\left(k_{1}, k_{2}, \ldots\right)</span> with as many criteria as are needed for the number of response options. The two-choice signal detection model has a single criterion for an individual, since there are only two possible responses.</p>
+<p>The data for the multiple-choice signal detection model no longer are expressed in terms of hit, miss, false alarm, and correct rejection counts: since there are no longer single “signal” and “noise” response options, those counts are not well defined. Instead, the data take the form of the responses <span class="math inline">y_{t}</span> on each trial, and the true state <span class="math inline">t_{t}</span> for each trials, indicating whether it was signal or noise.</p>
+</section>
+<section id="multiple-choice-signal-detection-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="multiple-choice-signal-detection-model-mechanics"><span class="book-number">5.1.3</span> Mechanics</h3>
+<p><a href="#table-multiplechoiceSDTModelJASP">Table&nbsp;5.1</a> details the meaning of the parameters and variables in the multiple-choice signal detection model, their name in the model as shown in <a href="#figure-multipleChoiceSDTModel">Figure&nbsp;5.2</a>, and their name in JASP.</p>
+<div id="table-multiplechoiceSDTModelJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;5.1:</span> The meaning of the observed variables and latent parameters in the multiple-choice signal detection model, with their statistical and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">response</td>
+<td style="text-align: center;"><span class="math inline">y</span></td>
+<td style="text-align: left;"><code>response</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">signal or noise truth</td>
+<td style="text-align: center;"><span class="math inline">t</span></td>
+<td style="text-align: left;"><code>truth</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of signal observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{s}}</span></td>
+<td style="text-align: left;"><code>nPrdSig</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of noise observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{n}}</span></td>
+<td style="text-align: left;"><code>nPrdNoi</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">discriminability</td>
+<td style="text-align: center;"><span class="math inline">d^\prime</span></td>
+<td style="text-align: left;"><code>d</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">criteria</td>
+<td style="text-align: center;"><span class="math inline">\bm{k}</span></td>
+<td style="text-align: left;"><code>k[1]</code>, <code>k[2]</code>, …</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">predicted signal response count</td>
+<td style="text-align: center;"><span class="math inline">\hat{\bm{k}}^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>respSigPrd</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">predicted noise response count</td>
+<td style="text-align: center;"><span class="math inline">\hat{\bm{k}}^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>respNoiPred</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="multiple-choice-signal-detection-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="multiple-choice-signal-detection-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-multipleChoiceSDTdata">Table&nbsp;5.5</a> shows the general data format using some of the data from the <em>Visual Metacognition</em> example. The data are in a long format, with each row representing a trial.</p>
+<div id="table-multipleChoiceSDTdata" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;5.2:</span> JASP data format for the multiple-choice signal detection model.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> person</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> truth</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> response</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdSign</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdNoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">120</td>
+<td style="text-align: center;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code>person</code> column indicates which decision source made the response on the trial. The <code>truth</code> column indicates whether the stimulus for the trial is signal (<code>truth=1</code>) or noise (<code>truth=2</code>). The <code>response</code> column provides the response that the decision source made for the stimulus. The <code>response</code> data must be coded from 1 to the total number of possible choices.</p>
+<p>The <code>nPrdSig</code> and <code>nPrdNoi</code> columns fill only as many rows as there are decision sources. They provide the number of signal and noise trials to be used to define the posterior predictive distribution for each decision source.</p>
+</section>
+<section id="multiple-choice-signal-detection-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="multiple-choice-signal-detection-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides three analyses.</p>
+<ul>
+<li><p><strong>discriminability and criteria marginal posteriors</strong>: the marginal posterior distributions of the discriminability <span class="math inline">d^\prime</span> and the criteria <span class="math inline">\bm{k}</span> for each individual</p></li>
+<li><p><strong>posterior predictions</strong>: the marginal posterior predictive distribution for each possible response for signal <span class="math inline">\hat{y}_{j}^{\mathrm{s}}</span> and noise <span class="math inline">\hat{y}_{j}^{\mathrm{n}}</span> stimuli, based on <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal observations and <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise observations</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="visual-metacognition" class="level2 page-columns page-full">
+<h2 data-anchor-id="visual-metacognition"><span class="book-number">5.2</span> <em>Visual Metacognition</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/05-multipleChoiceSDT/visualMetacognition/visualMetacognition.jasp"><code>visualMetacognition.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="shekhar2018distinguishing">Shekhar and Rahnev (<a href="#ref-shekhar2018distinguishing" role="doc-biblioref">2018</a>)</span> studied the role of different brain regions in visual metacognition. They were particularly interested in the dorsolateral prefrontal cortex and the anterior prefrontal cortex. In their experiment, people completed a simple task choosing beween two possible orientations of Gabor stimuli, and were subjected to transcranial magnetic stimulation to interfere with the generation of decisions and confidence ratings.</p>
+<section id="visual-metacognition-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="visual-metacognition-data">Data</h3>
+<p>We use the data from just three participants, chosen because they show differences in their ability to detect orientations and their use of the confidence scale. We only consider the control condition, in which the transcranial magnetic stimulation was applied to the somatosensory cortex.</p>
+<p>For each participant, there were 120 trials in which a right-titled Gabor was presented, and 120 trials in which a left-titled Gabor was presented. Decisions and confidence responses were collected simultaneously with a single keypress. The four left-hand fingers were mapped to four confidence responses for left-oriented decisions, and the four right-hand fingers were mapped to four confidence responses for right-oriented decisions. The finger mappings were designed so that, for each hand, the index finger indicated the lowest confidence of 1 and little finger indicated the highest confidence of 4.</p>
+<div id="figure-dataPlotVisualMetacognition" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 5.3: Summary of the behavioral data for three participants in the visual metacognition task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.3:</span> Summary of the behavioral data for three participants in the visual metacognition task.</p></div>
+<p>The performance of the three participants is summarized in <a href="#figure-dataPlotVisualMetacognition">Figure&nbsp;5.3</a>. The circular markers show how often each of the eight possible responses is made, with yellow markers corresponding to left-oriented stimuli and blue markers corresponding to right-oriented stimuli.</p>
+<p>Participant&nbsp;A seems to be able to distinguish between the two types of stimuli. They generally give “right” responses to right-oriented stimuli and “left” responses to left-oriented stimuli. The most common confidence rating is 4 for both decisions, although the other levels of confidence are also frequently used. Participant&nbsp;B also generally makes correct decisions, but shows an interesting pattern of often judging their confidence to be 3. Participant&nbsp;C makes relatively inaccurate decisions, especially in failing to detect right-oriented stimuli.</p>
+</section>
+<section id="visual-metacognition-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="visual-metacognition-results">Results</h3>
+<section id="visual-metacognition-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="visual-metacognition-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<p>There is no danger of the two-choice signal detection model failing to describe the data, as long as there is a discriminability and bias (or criterion) parameter for every set of hit, miss, false alarm, and correct rejection counts being modeled. This is because the model essentially reparameterizes the hit and false alarm counts in terms of the discriminability and bias parameters. The purpose of the model is not to compress the data into a simpler underlying parameterization, but to express observed counts in terms of psychologically meaningful concepts.</p>
+<p>Sometimes this sort of model is called a <em>saturated model</em>. Because saturated models can always describe data, the value of posterior predictive analysis lies not in checking descriptive adequacy, but in making predictions about behavior in different circumstances. The examples in Chapter&nbsp;?? applied posterior predictive analysis to examining the variability in replications of an experiment, or to situations with different numbers of signal and noise trials.</p>
+<p>The multiple-choice signal detection model, however, is not saturated. It is possible for it to fail to describe observed data, because the same set of criteria have to match the response distribution for both signal and noise stimuli. This means that posterior predictive analysis is useful for checking descriptive adequacy. Accordingly, it makes sense to prioritize the posterior predictive analysis. If the multiple-choice signal detection model fails to be descriptively adequate, it is difficult to know what value lies in the parameter posterior distributions.</p>
+<div id="figure-posteriorPredictiveVisualMetacognition" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 5.4: Posterior predictive analysis of the visual metacognition data using the multiple-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.4:</span> Posterior predictive analysis of the visual metacognition data using the multiple-choice signal detection model.</p></div>
+<p><a href="#figure-posteriorPredictiveVisualMetacognition">Figure&nbsp;5.4</a> shows a posterior predictive check of descriptive adequacy, based on the summary of the behavioral data presented in <a href="#figure-dataPlotVisualMetacognition">Figure&nbsp;5.3</a>. The vertical histograms—sometimes called violin plots or ballerina plots—indicate the posterior predictive mass for each possible number of counts at every level of confidence for both right-oriented and left-oriented stimuli. Because the number of right-oriented and left-oriented stimuli chosen for posterior predictive analysis match the experimental design, the posterior predictive distributions provide a test of the model’s descriptive adequacy for the observed data.</p>
+<p>There is clear agreement between the posterior predictive distribution and the data. All of the data counts are given non-negligible posterior predictive mass, and often are close to the counts with the greatest mass.</p>
+</section>
+<section id="visual-metacognition-results-posterior-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="visual-metacognition-results-posterior-distributions">Posterior distributions</h4>
+<p><a href="#figure-jointDiscriminabilityBiasVisualMetacognition">Figure&nbsp;5.5</a> shows the joint and marginal posterior distributions of discriminability and the seven criteria for the three participants. One clear result is that participant&nbsp;A, with a posterior mean discriminability <span class="math inline">d_\mathrm{A}^\prime=2.35</span> and 95% credible interval <span class="math inline">\left(1.91, 2.85\right)</span>, and participant&nbsp;B, with a posterior mean discriminability <span class="math inline">d_\mathrm{B}^\prime=1.88</span> and 95% credible interval <span class="math inline">\left(1.54, 2.20\right)</span>, are very likely to have better discriminability than participant&nbsp;C, with a posterior mean discriminability <span class="math inline">d_\mathrm{C}^\prime=1.09</span> with a 95% credible interval <span class="math inline">\left(0.81, 1.35\right)</span>.</p>
+<div id="figure-jointDiscriminabilityBiasVisualMetacognition" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_jointCriteria.png" class="img-fluid" style="width: 100%;" alt="Figure 5.5: The joint and marginal posterior distributions for discriminability d^prime and criteria bmk for the visual metacognition data based on the multiple-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.5:</span> The joint and marginal posterior distributions for discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for the visual metacognition data based on the multiple-choice signal detection model.</p></div>
+<p>The criteria are a little more difficult to interpret. For example, many of the criteria for Participant B have very similar values near 1. This actually explains participant B’s frequent use of the confidence rating 3, but that may not be intuitively clear in <a href="#figure-jointDiscriminabilityBiasVisualMetacognition">Figure&nbsp;5.5</a>.</p>
+<div id="figure-sdtVisualizationVisualMetacognition2" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_sdtVisualization_2.png" class="img-fluid" style="width: 100%;" alt="Figure 5.6: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for participant B."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.6:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for participant&nbsp;B.</p></div>
+<p>An alternative visualization of the inferences for participant&nbsp;B is provided in <a href="#figure-sdtVisualizationVisualMetacognition2">Figure&nbsp;5.6</a>. The top part of the figure shows a visualization based on the posterior means for the stimulus discriminability and response criteria.The left-oriented stimulus distribution is centered at zero and the right-oriented stimulus distribution is centered at <span class="math inline">d_\mathrm{B}^\prime=1.88</span>. The criteria are placed at the posterior means for <span class="math inline">k_1,\ldots,k_7</span>.</p>
+<p>This visualization makes clear how the inferred criteria lead to the frequent use of confidence ratings of 3. The leftmost and rightmost criteria are set at very stringent levels, making it unlikely that stimuli will be sampled from the stimulus distributions that fall in the region corresponding to confidence ratings of 4. The other criteria are placed very near each other, making the gaps between them small, and limiting the possibility of confidence ratings of 1 or 2. The net result is that there a high probability of a sample from the right distribution leading to a “right” decision with confidence 3, and a similarly high probability of a sample from the left distribution leading to a “left” decision with confidence 3.</p>
+<p><a href="#figure-sdtVisualizationVisualMetacognition2">Figure&nbsp;5.6</a> also shows the marginal posterior distributions for <span class="math inline">d^\prime</span> and <span class="math inline">k_1,\ldots,k_7</span>. These distributions provide information about uncertainty. For example, although the right-oriented stimulus distribution is set at the posterior mean of 1.88, it could be that the true discriminability is as small as about 1.5 or as large as about 2.5.</p>
+<div id="figure-sdtVisualizationJointDependence" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_jags_jointDependence.png" class="img-fluid" style="width: 100%;" alt="Figure 5.7: The joint and marginal posterior distributions for criteria k_2 and k_3 for participant C."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.7:</span> The joint and marginal posterior distributions for criteria <span class="math inline">k_2</span> and <span class="math inline">k_3</span> for participant&nbsp;C.</p></div>
+<p>The marginal distributions for the criteria provide also useful information about uncertainty. It is clear, for example, that <span class="math inline">k_1</span> is much smaller than <span class="math inline">k_2</span> and <span class="math inline">k_7</span> is much larger than <span class="math inline">k_6</span>. In general, however, it is important to appreciate the limitations of using the marginal distributions of the criteria to communicate uncertainty. For example, the multiple-choice signal detection model constrains the criteria so that <span class="math inline">k_1\leq k_2 \leq \ldots k_7</span>. This seems contradicted by the overlap in the marginal posteriors for <span class="math inline">k_2,\ldots,k_6</span> in <a href="#figure-sdtVisualizationVisualMetacognition2">Figure&nbsp;5.6</a>. The problem is that the underlying joint posterior distribution for the criteria is not well approximated by the product of its marginal distributions. <a href="#figure-sdtVisualizationJointDependence">Figure&nbsp;5.7</a> helps demonstrate the issue, by showing the joint and marginal distribution for just for criteria <span class="math inline">k_2</span> and <span class="math inline">k_3</span>. It is clear in the joint distribution that the constraint <span class="math inline">k_2\leq k_3</span> is satisfied, since all of the posterior density is above the diagonal line. But it is also true that the marginal distributions overlap.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;The issue of joint distributions potentially have more information than marginal distributions was originally discussed in <a href="../../chapters/introduction/index.html#bayesian-methods-probability-distributions-joint-and-marginal-distributions">Chapter&nbsp;0.2.1</a>. If the result in <a href="#figure-sdtVisualizationVisualMetacognition2">Figure&nbsp;5.6</a> is not clear, it may be helpful to review that discussion at this point.</p></div></div><p>With this caveat in place, the visualization in <a href="#figure-sdtVisualizationJointDependence">Figure&nbsp;5.7</a> is useful for interpreting the model inferences for participant&nbsp;B. It shows they have reasonably good discriminability, but an unusual strategy for assigning confidence to their decisions that can be explained in terms of criteria placement by the multiple-choice signal detection model.</p>
+<div id="figure-sdtVisualizationVisualMetacognition1" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_sdtVisualization_1.png" class="img-fluid" style="width: 100%;" alt="Figure 5.8: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for participant A."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.8:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for participant&nbsp;A.</p></div>
+<p><a href="#figure-sdtVisualizationVisualMetacognition1">Figure&nbsp;5.8</a> presents the same visualization for participant&nbsp;A. It shows that they are able to discriminate the two types of stimuli very well. It also shows that they place the criteria defining the confidence rating regions relatively evenly along the stimulus representation dimension. These findings are consistent with the behavioral data for Participant A, who generally made accurate decisions but expressed confidence over the full range of possible responses.</p>
+<div id="figure-sdtVisualizationVisualMetacognition3" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_visualMetacognition_sdtVisualization_3.png" class="img-fluid" style="width: 100%;" alt="Figure 5.9: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for participant C."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.9:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for participant&nbsp;C.</p></div>
+<p>In contrast, the visualization for participant&nbsp;C in <a href="#figure-sdtVisualizationVisualMetacognition3">Figure&nbsp;5.9</a> shows that they have relatively poor discriminability. There is significant overlap between the distributions for the right and left stimuli, which provides an explanation for their inaccurate decisions. Their criteria are relatively evenly spaced relative to one another, but are shifted to the right with respect to the stimulus distributions. In particular, the criterion <span class="math inline">k_4</span> that separates “left” from “right” responses is very likely to be greater than the point near 0.5 at which the two stimulus distributions have equal likelihood. This explains the bias towards responding “left” evident in participant&nbsp;C’s behavioral data.</p>
+</section>
+</section>
+</section>
+<section id="conditioned-recognition" class="level2 page-columns page-full">
+<h2 data-anchor-id="conditioned-recognition"><span class="book-number">5.3</span> <em>Conditioned Recognition</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/05-multipleChoiceSDT/conditionedRecognition/conditionedRecognition.jasp"><code>conditionedRecognition.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/05-multipleChoiceSDT/conditionedRecognition/conditionedRecognitionTwoChoice.jasp"><code>conditionedRecognitionTwoChoice.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="vijayakumar2024memory">Vijayakumar (<a href="#ref-vijayakumar2024memory" role="doc-biblioref">2024</a>)</span> studied the interaction between of recognition memory and conditioning social and monetary rewards. In the recognition memory test, a two-stage response procedure was used. Participants first deciced whether the presented item was old or new, and then rated their confidence in their decision.</p>
+<p>This response procedure is not exactly aligned with the single-response assumption of the multiple-choice signal detection model. Accordingly, this example considers how to make a two-stage response procedure compatible with the model. It also compares the inferences based on the multiple-choice signal detection model with those based on the two-choice signal detection model using just the initial binary decision.</p>
+<section id="conditioned-recognition-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="conditioned-recognition-data">Data</h3>
+<p><span class="citation" data-cites="vijayakumar2024memory">Vijayakumar (<a href="#ref-vijayakumar2024memory" role="doc-biblioref">2024</a>)</span> studied the recognition memory of 44 participants. The study task involved three phases, called the preconditioning, conditioning, and post-conditioning phases. In the preconditioning phase, participants were shown images and had to categorize them as animals or tools. In the conditioning phase participants were presented with 48 forced-choice recognition trials, each including one image from preconditioning and a new image. In a between-participants manipulation, monetary and social rewards were provided for correct answers involving either animal or tool images. In the post-conditioning phase, as for preconditioning, participants viewed 48 new images and had to classify them as animals or tools.</p>
+<p>The recognition memory task occurred 24 hours later. Each of 240 trials presented a single image, coming from the 144 old images from the preconditioning, conditioning, and post-conditioning phases, and 96 new images. On each trial, participants provided a binary response as to whether the image was old or new. They then rated their confidence in their decision on all 11-point scale numbered from 0 (“’not at all confident”) to 10 (“extremely confident”).</p>
+<p>The obvious way to combine these two responses to produce one response is to consider an “old” decision with confidence 10 as the response +10, an “old” decision with confidence 9 as the response +9, and so on. Similarly, we consider a “new” decision with confidence 10 as the response -10, a “new” decision with confidence 9 as the response -9, and so on. If the confidence is 0, it does not matter whether the initial decision was “old” or “new.” In this way, each trial has a single response <span class="math inline">-10,-9,\ldots-1,0,+1,\ldots,+9,+10</span>.</p>
+<div id="figure-dataPlotConditionedRecognition" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_conditionedRecognition_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 5.10: Summary of the behavioral data for three participants in the conditioned recognition task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.10:</span> Summary of the behavioral data for three participants in the conditioned recognition task.</p></div>
+<p>We consider only three participants, whose behavior is summarized in <a href="#figure-dataPlotConditionedRecognition">Figure&nbsp;5.10</a>. The circular markers show how often each of the 21 possible responses is made, with blue markers corresponding to old images and yellow markers corresponding to new images.</p>
+<p>Participant&nbsp;A mostly responds with a confidence of 10, for both “old” and “new” decisions. Occasionally they respond with a confidence of 0. Even less often, they respond with a confidence of 5. These three confidence ratings cover 238 of their 240 responses. The only exceptions—which are only just perceptible in the visualization—are a confidence of 6 for a “new” decision and a confidence of 9 for an “old” decision. Their high-confidence decisions are often correct, but do contain errors. The +10 response values are mostly for old images, but not always, indicating a number of false alarms. Their -10 decisions are more often for new images, but there are also some misses.</p>
+<p>Participant&nbsp;B responds with maximum confidence even more often than participant&nbsp;A. About three-quarters of their confidence ratings are 10, and the lowest level of confidence they provide is 5. Their decisions are also more accurate. There are very few false alarms and misses.</p>
+<p>Participant&nbsp;C, in contrast, uses all of the confidence ratings for at least a few trials, but mostly provides low levels of confidence. About two-thirds of their responses have confidence 3 or below. Their decisions are also much less accurate. Most of the 21 responses are provided about equally often for old as for new images, which is consistent with near-chance performance.</p>
+</section>
+<section id="conditioned-recognition-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="conditioned-recognition-results">Results</h3>
+<section id="conditioned-recognition-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="conditioned-recognition-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<p><a href="#figure-posteriorPredictiveConditionedRecognition">Figure&nbsp;5.11</a> shows a posterior predictive check of the descriptive adequacy of the multiple-choice signal detection model. The vertical histograms show the posterior predictive mass for each possible number of counts for every response for both old and new images. The number of old and new words chosen for posterior predictive analysis match the experimental design.</p>
+<div id="figure-posteriorPredictiveConditionedRecognition" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_conditionedRecognition_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 5.11: Posterior predictive analysis of the conditioned recognition data using the multiple-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.11:</span> Posterior predictive analysis of the conditioned recognition data using the multiple-choice signal detection model.</p></div>
+<p>The agreement between the predictive distributions and the observed counts is not perfect. For example, the predictive distribution for +10 responses to old images for participant&nbsp;A gives most of its mass to counts smaller than the 104 observed. Overall, however, the predictive distributions are close to the observed counts, and follow the important patterns of change. The predictive distributions capture the reliance on confidence ratings of 0, 5, and 10 for participant&nbsp;A, the near-exclusive use of the confidence rating of 10 for participant&nbsp;B, and the use of a range of low confidence ratings by participant&nbsp;C.</p>
+</section>
+<section id="conditioned-recognition-results-posterior-distributions" class="level4 page-columns page-full">
+<h4 data-anchor-id="conditioned-recognition-results-posterior-distributions">Posterior distributions</h4>
+<div id="figure-sdtVisualizationConditionedRecognition1" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_conditionedRecognition_noKvisualization_1.png" class="img-fluid" style="width: 100%;" alt="Figure 5.12: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for participant A."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.12:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for participant&nbsp;A.</p></div>
+<p><a href="#figure-sdtVisualizationConditionedRecognition1">Figure&nbsp;5.12</a> presents the multiple-choice signal detection model visualization for participant&nbsp;A. The top panel shows the signal and noise distributions corresponding to old and new images based on the posterior mean for discriminability. It also shows the 20 criteria, based on their posterior means. The lower panel shows the marginal posterior distribution for discriminability. The marginal distributions for the criteria are not shown, because of the limitations discussed in the <em>Visual Metacognition</em> example in <a href="#visual-metacognition">Chapter&nbsp;5.2</a>.</p>
+<p><a href="#figure-sdtVisualizationConditionedRecognition1">Figure&nbsp;5.12</a> shows that participant&nbsp;A is inferred to have modest discriminability with a posterior mean <span class="math inline">d^\prime=1.78</span> and 95% credible interval <span class="math inline">\left(1.45, 2.10\right)</span>.</p>
+<p><a href="#figure-sdtVisualizationConditionedRecognition1">Figure&nbsp;5.12</a> also shows how the multiple-choice signal detection model explains participant&nbsp;A’s use of confidence ratings of 0, 5, and 10. Most of the noise distribution is smaller than the smallest criterion, which makes “new” decisions with confidence 10, corresponding to -10 responses, very likely when new images are presented. Similarly, +10 responses are very likely for old images.</p>
+<p>Most of the criteria are clustered tightly together. The only visible gaps correspond to responses of -5, 0, and +5. Note that confidence ratings of 0, corresponding to the central region between the criteria, have roughly equal density under the signal and noise distributions. This is consistent with the observed behavior of providing confidence ratings of 0 about equally often for old as for new images.</p>
+<div id="figure-sdtVisualizationConditionedRecognition2" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_conditionedRecognition_noKvisualization_2.png" class="img-fluid" style="width: 100%;" alt="Figure 5.13: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for participant B."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.13:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for participant&nbsp;B.</p></div>
+<p><a href="#figure-sdtVisualizationConditionedRecognition2">Figure&nbsp;5.13</a> shows the signal detection visualization for participant&nbsp;B. Although the visualization shows extreme separation of the signal and noise distributions, based on the posterior mean of <span class="math inline">d^\prime=5.60</span>, there is large uncertainty in the separation, with a 95% credible interval of <span class="math inline">\left(3.28, 8.75\right)</span>. Participant&nbsp;B’s frequent confidence of 10 for old images is captured by the largest criterion being at the left edge of the signal distribution, but it is important to interpret this in the context of the uncertainty for <span class="math inline">d^\prime</span>. The discriminability could be a smaller value such as 3 or 4, which would introduce overlap between the largest criteria and the signal distribution.</p>
+<p>A reasonable inference is that participant&nbsp;B discriminates very well between old and new images, and sets their criteria such that high confidence responses for old images are likely. In the same way, it is clear that their confidence for new images is sometimes not quite as high, since there are more high density areas of the noise distribution between the leftmost criteria.</p>
+<div id="figure-sdtVisualizationConditionedRecognition3" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/multipleChoiceSDT_1_conditionedRecognition_noKvisualization_3.png" class="img-fluid" style="width: 100%;" alt="Figure 5.14: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for participant C."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.14:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for participant&nbsp;C.</p></div>
+<p>Finally, <a href="#figure-sdtVisualizationConditionedRecognition3">Figure&nbsp;5.14</a> shows the signal detection visualization for participant&nbsp;C. The obvious result is that discriminability is near zero with a posterior mean <span class="math inline">d^\prime=0.05</span> and 95% credible interval <span class="math inline">\left(-0.27, 0.36\right)</span>. This corresponds to the signal and noise distributions not being separated. The criteria are located so that low confidence responses are likely for both old and new images, with many of the largest criteria to the right of the distributions and many of the smallest criteria to the left.</p>
+</section>
+<section id="conditioned-recognition-results-comparison-to-the-two-choice-signal-detection-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="conditioned-recognition-results-comparison-to-the-two-choice-signal-detection-model">Comparison to the two-choice signal detection model</h4>
+<p>Because the experimental design involved responses being collected in two stages, it is possible to apply the two-choice signal detection model to the initial binary decisions, ignoring the confidence ratings. It is interesting to compare the inferences about discriminability for participants&nbsp;A and B made this way with those made by the multiple-choice signal detection model incorporating the confidence ratings.</p>
+<p><a href="#table-sdtCountsConditionedRecognition">Table&nbsp;5.3</a> shows the signal detection counts for participants&nbsp;A and B based on the initial binary decisions. The patterns of counts are quite similar for the two participants. Both show good performance, with high hit and correct rejection counts, although participant&nbsp;B performs a little better. Both participants’ errors tend to be misses rather than false alarms.</p>
+<div id="table-sdtCountsConditionedRecognition">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;5.3:</span> Signal detection counts of the initial binary decisions for Participants&nbsp;A and B in the conditioned recognition task.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+truth
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+participant&nbsp;A
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+participant&nbsp;B
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+decision
+</td>
+<td style="text-align: center;">
+old
+</td>
+<td style="text-align: center;">
+new
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+old
+</td>
+<td style="text-align: center;">
+new
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+old
+</td>
+<td style="text-align: center;">
+113
+</td>
+<td style="text-align: center;">
+11
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+118
+</td>
+<td style="text-align: center;">
+7
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+new
+</td>
+<td style="text-align: center;">
+31
+</td>
+<td style="text-align: center;">
+85
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+26
+</td>
+<td style="text-align: center;">
+89
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Based on these counts, the two-choice signal detection model infers participant&nbsp;A’s discriminability to have a posterior mean of <span class="math inline">d^\prime=2.00</span> with a 95% credible interval <span class="math inline">\left(1.57, 2.39\right)</span>. The inference for participant&nbsp;B is <span class="math inline">d^\prime=2.38</span> with a 95% credible interval <span class="math inline">\left(1.93, 2.84\right)</span>. Thus, both participants are inferred to have similar discriminability, although participant&nbsp;B’s is likely a little better, consistent with the signal detection counts.</p>
+<p>It is striking that the conclusions reached for the two participants using their intitial binary decisions are not mirrored by what was found by including confidence ratings and using the multiple-choice signal detection model. As discussed above, the multiple-choice model found participant&nbsp;A to have a posterior mean <span class="math inline">d^\prime=1.78</span>, consistent with the two-choice inferences, but found participant&nbsp;B to have a much higher posterior mean of <span class="math inline">d^\prime=5.60</span> with a 95% credible interval of <span class="math inline">\left(3.28, 8.75\right)</span>.</p>
+<p>Thus, it seems clear that including confidence and using the multiple-choice signal detection model changes the inference about the discriminality of participant&nbsp;B, but not participant&nbsp;A. Intuitively, this is because the confidence ratings provide additional information about how well the participants could discriminate old from new words. The confidence ratings provided by participant&nbsp;A include many <span class="math inline">0</span> and <span class="math inline">5</span> responses, which are consistent with difficulties in discrimination. They also express a confidence of <span class="math inline">10</span> in the majority of their misses, as shown by the blue marker for the response <span class="math inline">-10</span> in <a href="#figure-dataPlotConditionedRecognition">Figure&nbsp;5.10</a>. This is also strong evidence for failure in discrimination. The confidence ratings provided by participant&nbsp;B, in contrast, are all high, and are mostly the maximum of <span class="math inline">10</span>. Very few of their errors, however, are made with full confidence. In this way, the confidence ratings provide additional evidence of good discrimination.</p>
+<p>One way to understand the diverging inferences about discriminability for the two participants under the two models is that participant&nbsp;A made many initial binary decisions that were correct, but had low confidence (often zero confidence) in them. Participant&nbsp;B, in contrast, was most confident in their correct decisions. The multiple-choice signal detection model is able to use this additional evidence to make more informed inferences about discriminability.</p>
+</section>
+</section>
+</section>
+<section id="hierarchical-multiple-choice-signal-detection-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="hierarchical-multiple-choice-signal-detection-model"><span class="book-number">5.4</span> Hierarchical Multiple-Choice Signal Detection Model</h2>
+<section id="hierarchical-multiple-choice-signal-detection-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-multiple-choice-signal-detection-model-motivation"><span class="book-number">5.4.1</span> Motivation</h3>
+<p>In the same way as the two-choice signal detection model, the hierarchical extension of the multiple-choice signal detection models has the motivation of providing a group level account of how individuals are related to each other in their discriminability and criteria. For the multiple-choice signal detection model the focus is often more on discriminability than criteria, especially in making comparisons across different groups. Experimental manipulations, or other ways of forming groups, often systematically affect discriminability rather than criteria. The hierarchical model, however, places group structure on both discriminability and every criterion, so inferences about both are available.</p>
+</section>
+<section id="hierarchical-multiple-choice-signal-detection-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-multiple-choice-signal-detection-model-model"><span class="book-number">5.4.2</span> Model</h3>
+<div id="figure-hierarchicalMultipleChoiceSDTModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDTModel.png" class="img-fluid" style="width: 100%;" alt="Figure 5.15: The structure of the hierarchical multiple-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.15:</span> The structure of the hierarchical multiple-choice signal detection model.</p></div>
+<p><a href="#figure-hierarchicalMultipleChoiceSDTModel">Figure&nbsp;5.15</a> summarizes the structure of the multiple-choice signal detection model. The multiple individuals are shown with their own discriminabilities <span class="math inline">d^\prime_i</span> and criteria <span class="math inline">\bm{k}_i=\left(k_{i1}, k_{i2}, \ldots\right)</span>, with as many criteria as are needed for the number of response options. For individuals in the same group, these parameters are linked by an overarching group distributions with means <span class="math inline">\mu^{d^\prime}</span> and <span class="math inline">\mu^{\bm{k}}</span>, and standard deviations <span class="math inline">\sigma^{d^\prime}</span> and <span class="math inline">\sigma^{\bm{k}}</span>.</p>
+<p>The data take the form of the responses <span class="math inline">y_{it}</span> for each individual on each trial, and the true state <span class="math inline">t_{it}</span> for each trial, indicating whether it was signal or noise. The additional observed information is the group membership <span class="math inline">g_i</span> of each individual.</p>
+<p>The inferences about the group distributions allow the discriminability and biases of a representative individual <span class="math inline">\tilde{d}^\prime_g</span> and criteria <span class="math inline">\tilde{\bm{k}}_g</span> from each group to be generated. This, in turn, allows a predictions to be made about the responses <span class="math inline">\hat{y}_t</span> for a representative individual in each group.</p>
+</section>
+<section id="hierarchical-multiple-choice-signal-detection-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-multiple-choice-signal-detection-model-mechanics"><span class="book-number">5.4.3</span> Mechanics</h3>
+<p><a href="#table-hierarchicalMultiplechoiceSDTModelJASP">Table&nbsp;5.4</a> details the meaning of the parameters and variables in the multiple-choice signal detection model, their name in the model as shown in <a href="#figure-hierarchicalMultipleChoiceSDTModel">Figure&nbsp;5.15</a>, and their name in JASP.</p>
+<div id="table-hierarchicalMultiplechoiceSDTModelJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;5.4:</span> The meaning of the observed variables and latent parameters in the multiple-choice signal detection model, with their statistical and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">response</td>
+<td style="text-align: center;"><span class="math inline">y_t</span></td>
+<td style="text-align: left;"><code>response[t]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">signal or noise truth</td>
+<td style="text-align: center;"><span class="math inline">t_t</span></td>
+<td style="text-align: left;"><code>truth[t]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group membership</td>
+<td style="text-align: center;"><span class="math inline">g_i</span></td>
+<td style="text-align: left;"><code>group[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of signal observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{s}}</span></td>
+<td style="text-align: left;"><code>nPrdSig[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of noise observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{n}}</span></td>
+<td style="text-align: left;"><code>nPrdNoi[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>individual discriminability</td>
+<td style="text-align: center;"><span class="math inline">d_i^\prime</span></td>
+<td style="text-align: left;"><code>d[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">individual criteria</td>
+<td style="text-align: center;"><span class="math inline">\bm{k}_i</span></td>
+<td style="text-align: left;"><code>k[i,]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">individual bias</td>
+<td style="text-align: center;"><span class="math inline">c_i</span></td>
+<td style="text-align: left;"><code>c[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group discriminability mean</td>
+<td style="text-align: center;"><span class="math inline">\mu^{d^\prime}_g</span></td>
+<td style="text-align: left;"><code>muD[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group discriminability standard deviation</td>
+<td style="text-align: center;"><span class="math inline">\sigma^{d^\prime}_g</span></td>
+<td style="text-align: left;"><code>sigmaD[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group mean criteria</td>
+<td style="text-align: center;"><span class="math inline">\mu^{\bm{k}}_g</span></td>
+<td style="text-align: left;"><code>muK[g,]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group criteria standard deviation</td>
+<td style="text-align: center;"><span class="math inline">\sigma^{\bm{k}}_g</span></td>
+<td style="text-align: left;"><code>sigmaK[g,]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group representative discriminability</td>
+<td style="text-align: center;"><span class="math inline">\tilde{d}^\prime</span></td>
+<td style="text-align: left;"><code>dRep</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group representative criteria</td>
+<td style="text-align: center;"><span class="math inline">\tilde{\bm{k}}_g</span></td>
+<td style="text-align: left;"><code>kRep[g,]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group predicted signal responses</td>
+<td style="text-align: center;"><span class="math inline">\hat{y}^{\mathrm{s}}_g</span></td>
+<td style="text-align: left;"><code>respSigPrd[g,]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group predicted noise responses</td>
+<td style="text-align: center;"><span class="math inline">\hat{y}^{\mathrm{n}}_g</span></td>
+<td style="text-align: left;"><code>respNoiPrd[g,]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="hierarchical-multiple-choice-signal-detection-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-multiple-choice-signal-detection-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-multipleChoiceSDTdata">Table&nbsp;5.5</a> shows the general data format for some of the data from the <em>Baggage Screeners</em> example. The first three column are in a long format, with each row representing a trial. The <code>person</code> column indicates the individual making the decision, the <code>truth</code> column indicates whether a signal or noise stimulus is presented, and the <code>response</code> column indicates whether a signal or noise response was made.</p>
+<p>The fourth <code>group</code> column corresponds to individuals. It has as many entries as there are individuals, and indicates the group to which each individual belongs. The final two <code>nPrdSig</code> and <code>nPrdNoi</code> columns correspond to groups, and indicate the number of predicted signal and noise trials for the posterior predictive analysis.</p>
+<div id="table-multipleChoiceSDTdata" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;5.5:</span> JASP data format for the multiple-choice signal detection model.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> person</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> truth</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> response</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> group</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdSig</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdNoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="hierarchical-multiple-choice-signal-detection-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-multiple-choice-signal-detection-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides four analyses.</p>
+<ul>
+<li><p><strong>individual discriminability, criterion, and bias</strong>: the marginal posterior distributions of the discriminability <span class="math inline">d^\prime_i</span>, criteria <span class="math inline">\bm{k}_i</span>, and biases <span class="math inline">\bm{c}_i</span> for each individual</p></li>
+<li><p><strong>group discriminability and criteria</strong>: the marginal posterior distribution of the mean discriminability <span class="math inline">\mu_g^{d^\prime}</span> and mean criteria <span class="math inline">\mu_g^{\bm{k}}</span> for each group</p></li>
+<li><p><strong>representative individual discriminability and bias</strong>: the marginal posterior distribution of the representative discriminability <span class="math inline">\tilde{d}_g^\prime</span> and criteria <span class="math inline">\tilde{\bm{k}}_g</span> for each group</p></li>
+<li><p><strong>representative posterior predictions</strong>: the marginal posterior predictive distributions of the representative trial responses <span class="math inline">\hat{y}_{gt}</span> from <span class="math inline">\hat{n}^\mathrm{s}</span> signal observations and <span class="math inline">\hat{n}^\mathrm{n}</span> noise trials for each group</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="baggage-screening" class="level2 page-columns page-full">
+<h2 data-anchor-id="baggage-screening"><span class="book-number">5.5</span> <em>Baggage Screening</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/05-multipleChoiceSDT/baggageScreening/baggageScreening.jasp"><code>baggageScreening.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="enright2019collaborative">Enright and McCarley (<a href="#ref-enright2019collaborative" role="doc-biblioref">2019</a>)</span> studied people’s decision making in a mock baggage screening task, examining how well individual people and pairs of people working together could detect a knife in an x-ray image of baggage.</p>
+<section id="baggage-screening-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="baggage-screening-data">Data</h3>
+<p>The experiment conducted by <span class="citation" data-cites="enright2019collaborative">Enright and McCarley (<a href="#ref-enright2019collaborative" role="doc-biblioref">2019</a>)</span> baggage screening involved sixteen pairs of people. Each person completed a screening task individually as well as in pair. The task involved 250 trials, with 100 of the images containing a knife and the other 150 not containing a knife. The image was presented throughout the trial and there was no time limit for making decisions.</p>
+<p>On each trial, the person or people responded on a 6-point scale with labels “definitely no,” “probably no,” “guess no,” “guess yes,” “probably yes,” and “definitely yes." Because of this labeling, the first three responses can be treated as”no” responses and the last three treated as “yes” responses. This two-choice summary was used to provide feedback on every trial.</p>
+<div id="figure-dataPlotBaggageScreening" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_baggageScreening_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 5.16: Summary of the baggage screening behavioral data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.16:</span> Summary of the baggage screening behavioral data.</p></div>
+<p><a href="#figure-dataPlotBaggageScreening">Figure&nbsp;5.16</a> summarizes the behavioral data. The left panel relates to individual decisions and the right panel relates to the decisions made by pairs of people. The circular markers show how often each of the six possible responses is made, with lines connecting the response frequencies for the same individual or pair. Lines with blue markers correspond to stimuli in which a knife is present and yellow markers corresponding to stimuli in which no knife is present.</p>
+<p>This visual summary of the results makes clear that there is variability across both different individuals and different pairs. For example, some individuals almost always respond “guess no” when no knife is present. This is a correct decision, but expressed with low confidence. Some other individuals almost always respond “probably no,” and still others almost always respond “definitely no.” Thus, there appear to be individual differences in the confidence people are willing to express when they believe there is no knife. The same variability is evident for pairs of people.</p>
+<p>In contrast, both individuals and pairs often respond “definitely yes” for images that do have a knife, and “probably yes” and “maybe yes” are must less often used. This suggests there is an asymmetry in how confidently people and pairs of people can detect the presence versus absence of a knife.</p>
+<p><a href="#figure-dataPlotBaggageScreening">Figure&nbsp;5.16</a> does not show obvious large differences between the decisions and confidence of individual people and pairs of people. One hint of a difference is that individuals seem to respond with “no” decisions for images with knives relatively more often. This suggests that pairs of people may be better at detecting knives when they are present.</p>
+</section>
+<section id="baggage-screening-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="baggage-screening-results">Results</h3>
+<section id="baggage-screening-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="baggage-screening-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<div id="figure-posteriorPredictiveBaggageScreening" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_baggageScreening_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 5.17: Posterior predictive analysis of the baggage screening data using the multiple-choice signal detection model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.17:</span> Posterior predictive analysis of the baggage screening data using the multiple-choice signal detection model.</p></div>
+<p><a href="#figure-posteriorPredictiveBaggageScreening">Figure&nbsp;5.17</a> shows a posterior predictive check of descriptive adequacy. It overlays the posterior representative distribution on the summary of the behavioral data presented in <a href="#figure-dataPlotBaggageScreening">Figure&nbsp;5.16</a>. The posterior representative distribution is appropriate, because it is at the level of a single individual or single pair, but applies to all of the observed individuals and pairs. An alternative approach to checking descriptive adequacy would be to compare the posterior predictive distribution for each individual and each pair to their specific behavioral data. This would have the advantage of assessing descriptive adequacy in a more detailed way, but would be impossible to present in a consolidated visualization.</p>
+<p>The posterior predictive check in <a href="#figure-posteriorPredictiveBaggageScreening">Figure&nbsp;5.17</a> serves the purpose of providing confirmation of the descriptive adequacy of the multiple-choice signal detection model. It shows that the expected behavior of a representative individual or pairs spans the range of behavior observed across all individuals and pairs. Most importantly, the posterior representative distributions capture the important regularities of the behavioral data. For example, they expect “no” responses to images with knives to be rare, and they allow for a wide range of frequencies for “no” responses with different levels of confidence when images do not have knives.</p>
+</section>
+<section id="baggage-screening-results-group-results" class="level4 page-columns page-full">
+<h4 data-anchor-id="baggage-screening-results-group-results">Group results</h4>
+<div id="figure-groupIndividualBaggageScreening" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_baggageScreening_sdtVisualizationGrp_1.png" class="img-fluid" style="width: 100%;" alt="Figure 5.18: Multiple-choice signal detection model presentation of the group discriminability d^prime and criteria bmk for people completing the baggage screening task as individuals."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.18:</span> Multiple-choice signal detection model presentation of the group discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for people completing the baggage screening task as individuals.</p></div>
+<div id="figure-groupPairsBaggageScreening" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_baggageScreening_sdtVisualizationGrp_2.png" class="img-fluid" style="width: 100%;" alt="Figure 5.19: Multiple-choice signal detection model presentation of the group discriminability d^prime and criteria bmk for people completing the baggage screening task in pairs."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.19:</span> Multiple-choice signal detection model presentation of the group discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for people completing the baggage screening task in pairs.</p></div>
+<p><a href="#figure-groupIndividualBaggageScreening">Figures&nbsp;5.18</a> and <a href="#figure-groupPairsBaggageScreening">5.19</a> the inferences about group discriminability and criteria for the individual and pair task conditions, respectively. The clear result is that the pairs of people have greater mean discrimability. Their mean discriminability has posterior mean <span class="math inline">\mu_{d^\prime} = 2.31</span> with 95% credible interval <span class="math inline">\left(2.12, 2.52\right)</span>, while the mean discriminability for the individuals is <span class="math inline">\mu_{d^\prime} = 1.73</span> with 95% credible interval <span class="math inline">\left(1.59, 1.86\right)</span>.</p>
+<p>The results are much less clear for the criteria. One interesting possibility is that pairs may set more conservative criteria than individuals, as shown by criteria being further to the right, requiring more evidence before being confident there is a signal. But, this is not a clear result. The clear result is that the criteria are so uncertain as to make a group-level characterization difficult. There are several possible reasons for this, including large homogeneity in the criteria used by different individuals and pairs.</p>
+</section>
+<section id="baggage-screening-results-representative-results" class="level4 page-columns page-full">
+<h4 data-anchor-id="baggage-screening-results-representative-results">Representative results</h4>
+<div id="figure-sdtVisualizationBaggageScreeningIndividual" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_baggageScreening_sdtVisualizationRep_1.png" class="img-fluid" style="width: 100%;" alt="Figure 5.20: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for the representative individual person."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.20:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for the representative individual person.</p></div>
+<div id="figure-sdtVisualizationBaggageScreeningPairs" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_baggageScreening_sdtVisualizationRep_2.png" class="img-fluid" style="width: 100%;" alt="Figure 5.21: Multiple-choice signal detection model presentation of the discriminability d^prime and criteria bmk for the representative pair of people."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.21:</span> Multiple-choice signal detection model presentation of the discriminability <span class="math inline">d^\prime</span> and criteria <span class="math inline">\bm{k}</span> for the representative pair of people.</p></div>
+<p><a href="#figure-sdtVisualizationBaggageScreeningIndividual">Figures&nbsp;5.20</a> and <a href="#figure-sdtVisualizationBaggageScreeningPairs">5.21</a> show the inferences about individual discriminability and criteria for the representative individual and the representative pair of people, respectively. At the representative individual level, with its sensitivity to individual differences, there is so much uncertainty about the criteria that there is little that can be concluded. The interesting results relate to discriminability. The group mean discriminabilities shown in <a href="#figure-groupIndividualBaggageScreening">Figures&nbsp;5.18</a> and <a href="#figure-groupPairsBaggageScreening">5.19</a> are well separated. At the level an individual person or pair of people, however, there is more uncertainty and more overlap in the posterior distributions. The representative individual discriminability has posterior mean <span class="math inline">\mu_{d^\prime} = 1.72</span> with 95% credible interval <span class="math inline">\left(1.08, 2.34\right)</span>, while the representative pair discriminability has has posterior mean <span class="math inline">\mu_{d^\prime} = 2.31</span> with 95% credible interval <span class="math inline">\left(1.60, 3.04\right)</span>. This is because of the additional uncertainty again introduced by individual differences in the representative analysis.</p>
+</section>
+</section>
+</section>
+<section id="fake-news" class="level2 page-columns page-full">
+<h2 data-anchor-id="fake-news"><span class="book-number">5.6</span> <em>Fake News</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/05-multipleChoiceSDT/fakeNews/fakeNews.jasp"><code>fakeNews.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="luo2022credibility">Luo et al. (<a href="#ref-luo2022credibility" role="doc-biblioref">2022</a>, Experiment&nbsp;1)</span> studied people’s ability to distinguish between real and fake news headlines, sourced from social media. People’s judgments were collected on a 7-point scale.</p>
+<section id="fake-news-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="fake-news-data"><span class="book-number">5.6.1</span> Data</h3>
+<p>The 337 participants were randomly assigned to different conditions corresponding to different news content areas: health, politics, or science. Each participant was shown ten headlines, five of which were real and five or which were fake. For each headline, they provided a response on a seven-point scaling ranging from 1 = “definitely fake” to 7 = “definitely real.”</p>
+<div id="figure-dataPlotFakeNews" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_fakeNews_dataPlot.png" class="img-fluid" style="width: 100%;" alt="Figure 5.22: Summary of the fake news behavioral data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.22:</span> Summary of the fake news behavioral data.</p></div>
+<p><a href="#figure-dataPlotFakeNews">Figure&nbsp;5.22</a> summarizes the behavioral data. The three panels relate the three content topics. The area of the circular markers show how often an individual participant made each of the seven possible responses, for both real and fake headlines. The responses range from definitely fake “DF” to definitely real “DR.” The middle response is shown as “?” since it is not clear whether it indicated the decision of a real or fake headline. <span class="citation" data-cites="luo2022credibility">Luo et al. (<a href="#ref-luo2022credibility" role="doc-biblioref">2022</a>)</span> give these ranking an accuracy score of 0.5 in their analyses. Blue markers correspond to real headlines and yellow markers corresponding to fake headlines. The connecting lines show the frequencies connecting individual participants across the response frequencies.</p>
+<p>This visual summary is not easy to interpret, but does show that participants did not discriminate very well between the real and fake headlines. Most response options have similar distributions over the possible frequencies for both real and fake headlines. It is also clear that few individuals were consistent in their behavior. It is rare that a participant used the same response for either real or fake headlines all five times they were presented.</p>
+<div id="figure-dataCollapseFakeNews" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_fakeNews_dataCollapse.png" class="img-fluid" style="width: 100%;" alt="Figure 5.23: A simpler summary of the fake news behavioral data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.23:</span> A simpler summary of the fake news behavioral data.</p></div>
+<p><a href="#figure-dataCollapseFakeNews">Figure&nbsp;5.23</a> provides a simpler summary of the data that does not consider individual differences. It shows the frequency of all responses between the bounds of 0 and 5, averaged over all participants in each condition, for both real and fake headlines. This visualization continues the show the all of the responses used for both real and fake headlines, but provides the insight that headlines are better distinguished in the politics condition.</p>
+</section>
+<section id="fake-news-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="fake-news-results"><span class="book-number">5.6.2</span> Results</h3>
+<section id="fake-news-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="fake-news-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<p>An advantage of the simpler data summary in <a href="#figure-dataCollapseFakeNews">Figure&nbsp;5.23</a> is that it provides a way to visualize the posterior predictive distribution. <a href="#figure-dataCollapsePosteriorPredictiveFakeNews">Figure&nbsp;5.24</a> overlays the means and 95% credible intervals of the posterior predictive distribution for the representative individual in each condition. It is clear the posterior predictive distributions are uncertain, but their means track the changes in the distributions of observed responses. This provides some evidence that the multiple-choice signal detection model achieves a basic level of descriptive adequacy.</p>
+<div id="figure-dataCollapsePosteriorPredictiveFakeNews" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_fakeNews_dataCollapsePosteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 5.24: Posterior predictive analysis of the representative individual against average individual behavior for the fake news data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.24:</span> Posterior predictive analysis of the representative individual against average individual behavior for the fake news data.</p></div>
+</section>
+<section id="fake-news-results-group-means" class="level4 page-columns page-full">
+<h4 data-anchor-id="fake-news-results-group-means">Group means</h4>
+<div id="figure-jointCriteriaFakeNews" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalMultipleChoiceSDT_1_fakeNews_jointCriteria.png" class="img-fluid" style="width: 100%;" alt="Figure 5.25: Marginal posteriors for the mean discriminability of the three content areas for the fake news data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;5.25:</span> Marginal posteriors for the mean discriminability of the three content areas for the fake news data.</p></div>
+<p><a href="#figure-jointCriteriaFakeNews">Figure&nbsp;5.25</a> shows the joint posterior distribution of the group mean discriminability and group mean criteria for both three conditions. Participants were best able to detect fake politics headlines, with <span class="math inline">\mu_{d_2^\prime} =0.85</span> and 95% credible interval <span class="math inline">\left(0.85, 1.05\right)</span>. They also showed some ability to detect fake health headlines, with <span class="math inline">\mu_{d_1^\prime} =0.36</span> and 95% credible interval <span class="math inline">\left(0.20, 0.47\right)</span>. There is no evidence they were able to detect fake science headlines with <span class="math inline">\mu_{d_3^\prime} =0.02</span> and 95% credible interval <span class="math inline">\left(-0.10, 0.15\right)</span>.</p>
+<p>The multiple-choice signal detection model provides all sort of other inferences that could be used in a more extensive analysis. It is possible to look at the individual discriminabilities and criteria of participants or representative participants from each of the three groups. Sometimes, however, endless possibilities can lead to a loss of focus on the results that answer the motivating research question. The primary goal of <span class="citation" data-cites="luo2022credibility">Luo et al. (<a href="#ref-luo2022credibility" role="doc-biblioref">2022</a>, Experiment&nbsp;1)</span> is to learn about people’s general ability to detect fake news for the three content areas. This is answered directly by the inferences about the group-level mean discriminability parameters.</p>
+<p>Presenting an abbreviated set of results does not mean, however, that conceptually simpler model than the multiple-choice signal detection model could or should have been used. The criteria parameters are needed to make inferences about discriminability. Without them, the signal detection model is incomplete and does not make predictions about the experimental data. In this context, the criteria can be regarded as what are sometimes called <em>nuisance</em> parameters <span class="citation" data-cites="hotelling1940selection">(<a href="#ref-hotelling1940selection" role="doc-biblioref">Hotelling 1940</a>)</span>: parameters that are necessary to define the model, but not of inherent interest in the current scientific context. In the same way, the use of a hierarchical model is necessary to make realistic assumptions about individual differences for the fake news data. But inferences about the individual-level parameters themselves are not of interest, especially because there are so few trials per participant. Their role is to make sure that inferences about the group discriminability parameters are founded on good assumptions.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">5.7</span> Formal Details</h2>
+<section id="formal-details-multiple-choice-signal-detection-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-multiple-choice-signal-detection-model"><span class="book-number">5.7.1</span> Multiple-choice signal detection model</h3>
+<section id="formal-details-multiple-choice-signal-detection-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-multiple-choice-signal-detection-model-priors">Priors</h4>
+<p>For an m-choice task, there are <span class="math inline">m-1</span> criteria, and these must satisfy the order constraint that <span class="math inline">k_{1} \leq k_{2} \leq \ldots \leq k_{\left(m-1\right)}</span> to make the model identifiable. The prior for the discriminability <span class="math inline">d^\prime</span> is the Gaussians centered on zero with a standard deviation of 3, consistent with the priors used for the standard two-choice signal detection model. The marginal distributions of the criteria are given the same distribution, so that <span class="math display">
+\begin{align}
+d^\prime &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+   k_{1} , k_{2}, \ldots, k_{\left(m-1\right)} &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr)\colon k_{1} \leq k_{2} \leq \ldots \leq k_{\left(m-1\right)}. \nonumber
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-multiple-choice-signal-detection-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-multiple-choice-signal-detection-model-likelihood">Likelihood</h4>
+<p>The probability of each response is given by the geometry shown in <a href="#figure-mulipleChoiceSDTframework">Figure&nbsp;5.1</a> as the area under either the signal or noise distribution between the relevant adjacent criteria. For the leftmost response, this means that the response probabilities <span class="math inline">\theta_{i1}^s</span> and <span class="math inline">\theta_{i1}^n</span> for signal and noise trials, respectively, are <span id="equation-multipleChoiceSDTlikelihoodStart"></span><span class="math display">
+\begin{align}
+\theta_{1}^s &amp;= \Phi\bigl(k_{1}-d^\prime \bigr) \nonumber \\
+\theta_{1}^n &amp;= \Phi\bigl(k_{1} \bigr). \nonumber
+\end{align}
+</span> Analogously, the rightmost response has probabilities <span class="math display">
+\begin{align}
+\theta_{m}^s &amp;= 1-\Phi\bigl(k_{\left(m-1\right)}-d^\prime \bigr) \nonumber \\
+\theta_{m}^n &amp;= 1-\Phi\bigl(k_{\left(m-1\right)} \bigr). \nonumber
+\end{align}
+</span> The probabilities for the intermediate responses are <span id="equation-multipleChoiceSDTlikelihoodEnd"></span><span class="math display">
+\begin{align}
+\theta_{j}^s &amp;= \Phi\bigl(k_{j}-d^\prime \bigr) - \Phi\bigl(k_{\left(j-1\right)}-d^\prime \bigr) \nonumber \\
+\theta_{j}^n &amp;= \Phi\bigl(k_{j} \bigr) - \Phi\bigl(k_{\left(j-1\right)} \bigr). \nonumber
+\end{align}
+</span></p>
+<p>The observed response <span class="math inline">y_{t}</span> on the trial <span class="math inline">t</span> follows these response probabilities, depending on whether the stimulus is signal or noise, so that <span id="equation-multipleChoiceSDTlikelihoodSresponses"></span>$$ <span class="math display">\begin{align}
+
+    y_{t}\sim
+\begin{cases}
+\operatorname{categorical}\bigl(\theta_{1}^s, \theta_{2}^s,  \ldots \theta_{m}^s\bigr) &amp; \mathrm{if}\ t_t=1 \\[-1em]
+\operatorname{categorical}\bigl(\theta_{1}^n, \theta_{2}^n,  \ldots \theta_{m}^n\bigr) &amp; \mathrm{if}\ t_t=2.  
+\end{cases} \nonumber
+\end{align}</span> $$</p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation"><span class="book-number">5.7.2</span> JASP implementation</h3>
+<p>The JAGS code is shown below.</p>
+<pre class="jags"><code># multiple choice SDT
+data{
+  nTrials = length(individual)
+  nIndividuals = max(individual)
+  nResponses = max(response)
+  nCriteria = max(response)-1
+  lo = 0.01
+}
+model{
+  for (t in 1:nTrials){
+    response[t] ~ dcat(theta[t, 1:nResponses, truth[t]])
+    # signal
+    theta[t, 1, 1] = max(lo, phi(k[individual[t], 1] - dPrime[individual[t]]))
+    for (j in 2:(nResponses-1)){
+      theta[t, j, 1] = max(lo,phi(k[individual[t], j] - dPrime[individual[t]]) - phi(k[individual[t], j-1] - dPrime[individual[t]]))
+    }
+    theta[t, nResponses, 1] = 1 - max(lo, phi(k[individual[t], nCriteria] - dPrime[individual[t]]))
+    # noise
+    theta[t, 1, 2] = max(lo, phi(k[individual[t], 1]))
+    for (j in 2:(nResponses-1)){
+      theta[t, j, 2] = max(lo, phi(k[individual[t], j]) - phi(k[individual[t], j-1]))
+    }
+    theta[t, nResponses, 2] = 1 - max(lo, phi(k[individual[t], nCriteria]))
+  }
+  for (i in 1:nIndividuals){
+    dPrime[i] ~ dnorm(0, 1/3^2)
+    for (j in 1:nCriteria){
+      kTmp[i, j] ~ dnorm(0, 1/3^2)
+    }
+    k[i, 1:nCriteria] = sort(kTmp[i, 1:nCriteria])
+    c[i, 1:nCriteria] = k[i, 1:nCriteria] - dPrime[i]/2
+    # posterior predictive
+    thetaPred[i, 1, 1] = max(lo, phi(k[i, 1] - dPrime[i]))
+    for (j in 2:(nResponses-1)){
+      thetaPred[i, j, 1] = max(lo, phi(k[i, j] - dPrime[i]) - phi(k[i, j-1] - dPrime[i]))
+    }
+    thetaPred[i, nResponses, 1] = 1 - max(lo,phi(k[i, nCriteria] - dPrime[i]))
+    thetaPred[i, 1, 2] = max(lo,phi(k[i, 1]))
+    for (j in 2:(nResponses-1)){
+      thetaPred[i, j, 2] = max(lo, phi(k[i, j]) - phi(k[i, j-1]))
+    }
+    thetaPred[i, nResponses, 2] = 1 - max(lo, phi(k[i, nCriteria]))
+    respSigPrd[i, 1:nResponses] ~ dmulti(thetaPred[i, 1:nResponses, 1], nPrdSig[1])
+    respNoiPrd[i, 1:nResponses] ~ dmulti(thetaPred[i, 1:nResponses, 2], nPrdNoi[1])
+  }
+}</code></pre>
+</section>
+<section id="formal-details-hierarchical-multiple-choice-signal-detection-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-hierarchical-multiple-choice-signal-detection-model"><span class="book-number">5.7.3</span> Hierarchical multiple-choice signal detection model</h3>
+<section id="formal-details-hierarchical-multiple-choice-signal-detection-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-hierarchical-multiple-choice-signal-detection-model-priors">Priors</h4>
+<p>The hierarchical multiple-choice signal detection model has priors for the group means for the discriminability and criteria that follow the non-hierarchical model, including the order constraints on the criteria: <span class="math display">
+\begin{align}
+\mu^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\mu^{k}_{g1}, \ldots, \mu^{k}_{g\left(m-1\right)} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr)\colon \mu^{k}_{g1} \leq \ldots \leq \mu^{k}_{g\left(m-1\right)} . \nonumber
+\end{align}
+</span></p>
+<p>The group standard deviations are <span class="math display">
+\begin{align}
+\sigma^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
+[2ex]
+\sigma^{k}_{g1}\ldots \sigma^{k}_{g\left(m-1\right)} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr). \tag{5.1}
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-hierarchical-multiple-choice-signal-detection-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-hierarchical-multiple-choice-signal-detection-model-likelihood">Likelihood</h4>
+<p>The discriminabilities and criteria for each individual are generated from their group distribution <span class="math display">
+\begin{align}
+d^\prime_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g_i}, \frac{1}{\left(\sigma^{d^\prime}_{g_i}\right)^2}\bigr) \nonumber \\
+[5ex]
+k_{ix} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{k}_{g_i x}, \frac{1}{\left(\sigma^{k}_{g_i} x\right)^2}\bigr).
+\nonumber
+\end{align}
+</span> The representative discriminability and bias for each group is generated in exactly the same way: <span class="math display">
+\begin{align}
+\tilde{d}^\prime_{g} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g}, \frac{1}{\left(\sigma^{d^\prime}_{g}\right)^2}\bigr) \nonumber \\
+[5ex]
+\tilde{k}_{gx} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{k}_{gx}, \frac{1}{\left(\sigma^{k}_{gx}\right)^2}\bigr). \tag{5.2} \\
+\nonumber
+\end{align}
+</span> The process that generates the posterior predicted hit and false alarm counts for each group is based on the representative discriminability and bias for that group, and is generated with respect to the specified number of signal and noise trials <span class="math display">
+\begin{align}
+\hat{k}^{\mathrm{h}}_{g} &amp;\sim \mathrm{binomial}\bigl(\tilde{\theta}^\mathrm{h}, \hat{n}^{s}\bigr) \nonumber \\
+\hat{k}^{\mathrm{f}}_{g} &amp;\sim \mathrm{binomial}\bigl(\tilde{\theta}^\mathrm{f}, \hat{n}^{n}\bigr). \tag{5.3}
+\end{align}
+</span></p>
+<p>The probability of each response is the same as for the non-hierarchical model, based on areas under the signal and noise distributions between adjacent criteria. <a href="#equation-multipleChoiceSDTlikelihoodStart">Equations&nbsp;5.0</a> to <a href="#equation-multipleChoiceSDTlikelihoodEnd">5.0</a> provide the probabilities for each individual on each trial. The likelihood observed responses <span class="math inline">y_t</span> also are the same as for the non-hierarchical model, and are given by <a href="#equation-multipleChoiceSDTlikelihoodSresponses">Equation&nbsp;5.0</a>.</p>
+<p>The predicted signal and noise responses for the representative individual from group <span class="math inline">g</span> are generated the same way <span class="math display">
+\begin{align}
+\hat{\bm{y}}^{\mathrm{s}}_g &amp;\sim \operatorname{categorical}\bigl(\theta_{g1}^s, \theta_{g2}^s,  \ldots \theta_{gm}^s\bigr) \nonumber \\
+\hat{\bm{y}}^{\mathrm{n}}_g &amp;\sim \operatorname{categorical}\bigl(\theta_{g1}^n, \theta_{g2}^n,  \ldots \theta_{gm}^n\bigr). \tag{5.4}
+\end{align}
+</span></p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation-2" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation-2"><span class="book-number">5.7.4</span> JASP implementation</h3>
+<p>The JAGS code is shown below.</p>
+<pre class="jags"><code># hierarchical multiple choice SDT
+data{
+  nTrials = length(individual)
+  nIndividuals = max(individual)
+  nResponses = max(response)
+  nCriteria = max(response)-1
+  nGroups = max(group)
+  lo = 0.01
+}
+model{
+  for (t in 1:nTrials){
+    response[t] ~ dcat(theta[t, 1:nResponses, truth[t]])
+    # signal
+    theta[t, 1, 1] = max(lo, phi(k[individual[t], 1] - dPrime[individual[t]]))
+    for (j in 2:(nResponses-1)){
+      theta[t, j, 1] = max(lo, phi(k[individual[t], j] - dPrime[individual[t]]) - phi(k[individual[t], j-1] - dPrime[individual[t]]))
+    }
+    theta[t, nResponses, 1] = 1 - max(lo, phi(k[individual[t], nCriteria] - dPrime[individual[t]]))
+    # noise
+    theta[t, 1, 2] = max(lo, phi(k[individual[t], 1]))
+    for (j in 2:(nResponses-1)){
+      theta[t, j, 2] = max(lo, phi(k[individual[t], j]) - phi(k[individual[t], j-1]))
+    }
+    theta[t, nResponses, 2] = 1 - max(lo, phi(k[individual[t], nCriteria]))
+  }
+  # Individual parameters
+  for (i in 1:nIndividuals){
+    dPrime[i] ~ dnorm(muD[group[i]], 1/sigmaD[group[i]]^2)
+    for (j in 1:nCriteria){
+      kTmp[i, j] ~ dnorm(muK[group[i], j], 1/sigmaK[group[i], j]^2)
+    }
+    k[i, 1:nCriteria] = sort(kTmp[i, 1:nCriteria])
+    c[i, 1:nCriteria] = k[i, 1:nCriteria] - dPrime[i]/2
+  }
+  # Group priors
+  for (g in 1:nGroups){
+    muD[g] ~ dnorm(0, 1/3^2)
+    sigmaD[g] ~ dnorm(0, 1)T(0, )
+    for (j in 1:nCriteria){
+      muKtmp[g, j] ~ dnorm(0, 1/3^2)
+      sigmaK[g, j] ~ dnorm(0, 1)T(0, )
+    }
+    muK[g, 1:nCriteria] = sort(muKtmp[g, 1:nCriteria])
+    for ( j in 1:nCriteria){
+      muC[g, j] = muK[g, j] - muD[g]/2
+    }
+  }
+  # Representative
+  for (g in 1:nGroups){
+    dPrimeRep[g] ~ dnorm(muD[g], 1/sigmaD[g]^2)
+    for (j in 1:nCriteria){
+      kRepTmp[g, j] ~ dnorm(muK[g, j], 1/sigmaK[g, j]^2)
+    }
+    kRep[g, 1:nCriteria] = sort(kRepTmp[g, 1:nCriteria])
+    cRep[g, 1:nCriteria] = kRep[g, 1:nCriteria] - dPrimeRep[g]/2
+    thetaRep[g, 1, 1] = max(lo, phi(kRep[g, 1] - dPrimeRep[g]))
+    for (j in 2:(nResponses-1)){
+      thetaRep[g, j, 1] = max(lo, phi(kRep[g, j] - dPrimeRep[g]) - phi(kRep[g, j-1] - dPrimeRep[g]))
+    }
+    thetaRep[g, nResponses, 1] = 1 - max(lo, phi(kRep[g, nCriteria] - dPrimeRep[g]))
+    thetaRep[g, 1, 2] = max(lo, phi(kRep[g, 1]))
+    for (j in 2:(nResponses-1)){
+      thetaRep[g, j, 2] = max(lo, phi(kRep[g, j]) - phi(kRep[g, j-1]))
+    }
+    thetaRep[g, nResponses, 2] = 1 - max(lo, phi(kRep[g, nCriteria]))
+    respSigRep[g, 1:nResponses] ~ dmulti(thetaRep[g, 1:nResponses, 1], nPrdSig[1])
+    respNoiRep[g, 1:nResponses] ~ dmulti(thetaRep[g, 1:nResponses, 2], nPrdNoi[1])
+  }
+}</code></pre>
+
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-enright2019collaborative" class="csl-entry" role="listitem">
+Enright, Alison, and Jason S McCarley. 2019. <span>“Collaborative Search in a Mock Baggage Screening Task.”</span> <em>Journal of Experimental Psychology: <span>A</span>pplied</em> 25 (4): 716. <a href="https://doi.org/10.31234/osf.io/8975x">https://doi.org/10.31234/osf.io/8975x</a>.
+</div>
+<div id="ref-hotelling1940selection" class="csl-entry" role="listitem">
+Hotelling, Harold. 1940. <span>“The Selection of Variates for Use in Prediction with Some Comments on the General Problem of Nuisance Parameters.”</span> <em>The Annals of Mathematical Statistics</em> 11 (3): 271–83.
+</div>
+<div id="ref-luo2022credibility" class="csl-entry" role="listitem">
+Luo, Mufan, Jeffrey T Hancock, and David M Markowitz. 2022. <span>“Credibility Perceptions and Detection Accuracy of Fake News Headlines on Social Media: Effects of Truth-Bias and Endorsement Cues.”</span> <em>Communication Research</em> 49 (2): 171–95. <a href="https://doi.org/10.1177/0093650220921321">https://doi.org/10.1177/0093650220921321</a>.
+</div>
+<div id="ref-shekhar2018distinguishing" class="csl-entry" role="listitem">
+Shekhar, Medha, and Dobromir Rahnev. 2018. <span>“Distinguishing the Roles of Dorsolateral and Anterior PFC in Visual Metacognition.”</span> <em>Journal of Neuroscience</em> 38 (22): 5078–87. <a href="https://doi.org/10.1101/280081">https://doi.org/10.1101/280081</a>.
+</div>
+<div id="ref-vijayakumar2024memory" class="csl-entry" role="listitem">
+Vijayakumar, K SO M. 2024. <span>“The Memory Remains: Monetary and Social Rewards in Retroactive Enhancement of Memory.”</span> PhD thesis, University of California Irvine. <a href="https://escholarship.org/uc/item/5vj0f34g">https://escholarship.org/uc/item/5vj0f34g</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

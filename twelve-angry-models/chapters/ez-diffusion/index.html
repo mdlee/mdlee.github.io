@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8 EZ Diffusion – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#the-ez-diffusion-model" id="toc-the-ez-diffusion-model" class="nav-link active" data-scroll-target="#the-ez-diffusion-model"><span class="book-number">8.1</span> The EZ Diffusion Model</a>
+  <ul class="collapse">
+  <li><a href="#the-ez-diffusion-model-model" id="toc-the-ez-diffusion-model-model" class="nav-link" data-scroll-target="#the-ez-diffusion-model-model"><span class="book-number">8.1.1</span> Model</a></li>
+  <li><a href="#the-ez-diffusion-model-mechanics" id="toc-the-ez-diffusion-model-mechanics" class="nav-link" data-scroll-target="#the-ez-diffusion-model-mechanics"><span class="book-number">8.1.2</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#random-dot-motion" id="toc-random-dot-motion" class="nav-link" data-scroll-target="#random-dot-motion"><span class="book-number">8.2</span> <em>Random Dot Motion</em></a>
+  <ul class="collapse">
+  <li><a href="#random-dot-motion-data" id="toc-random-dot-motion-data" class="nav-link" data-scroll-target="#random-dot-motion-data">Data</a></li>
+  <li><a href="#random-dot-motion-results" id="toc-random-dot-motion-results" class="nav-link" data-scroll-target="#random-dot-motion-results">Results</a></li>
+  </ul></li>
+  <li><a href="#speed-accuracy-tradeoff" id="toc-speed-accuracy-tradeoff" class="nav-link" data-scroll-target="#speed-accuracy-tradeoff"><span class="book-number">8.3</span> <em>Speed-Accuracy Tradeoff</em></a>
+  <ul class="collapse">
+  <li><a href="#speed-accuracy-tradeoff-data" id="toc-speed-accuracy-tradeoff-data" class="nav-link" data-scroll-target="#speed-accuracy-tradeoff-data">Data</a></li>
+  <li><a href="#speed-accuracy-tradeoff-individual-participant-analyses" id="toc-speed-accuracy-tradeoff-individual-participant-analyses" class="nav-link" data-scroll-target="#speed-accuracy-tradeoff-individual-participant-analyses">Individual participant analyses</a></li>
+  </ul></li>
+  <li><a href="#book-pages" id="toc-book-pages" class="nav-link" data-scroll-target="#book-pages"><span class="book-number">8.4</span> <em>Book Pages</em></a>
+  <ul class="collapse">
+  <li><a href="#book-pages-data" id="toc-book-pages-data" class="nav-link" data-scroll-target="#book-pages-data">Data</a></li>
+  <li><a href="#book-pages-results" id="toc-book-pages-results" class="nav-link" data-scroll-target="#book-pages-results">Results</a></li>
+  </ul></li>
+  <li><a href="#the-hierarchical-ez-diffusion-model" id="toc-the-hierarchical-ez-diffusion-model" class="nav-link" data-scroll-target="#the-hierarchical-ez-diffusion-model"><span class="book-number">8.5</span> The Hierarchical EZ Diffusion Model</a>
+  <ul class="collapse">
+  <li><a href="#the-hierarchical-ez-diffusion-model-motivation" id="toc-the-hierarchical-ez-diffusion-model-motivation" class="nav-link" data-scroll-target="#the-hierarchical-ez-diffusion-model-motivation"><span class="book-number">8.5.1</span> Motivation</a></li>
+  <li><a href="#the-hierarchical-ez-diffusion-model-model" id="toc-the-hierarchical-ez-diffusion-model-model" class="nav-link" data-scroll-target="#the-hierarchical-ez-diffusion-model-model"><span class="book-number">8.5.2</span> Model</a></li>
+  <li><a href="#the-hierarchical-ez-diffusion-model-mechanics" id="toc-the-hierarchical-ez-diffusion-model-mechanics" class="nav-link" data-scroll-target="#the-hierarchical-ez-diffusion-model-mechanics"><span class="book-number">8.5.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#numerosity" id="toc-numerosity" class="nav-link" data-scroll-target="#numerosity"><span class="book-number">8.6</span> <em>Numerosity</em></a>
+  <ul class="collapse">
+  <li><a href="#numerosity-data" id="toc-numerosity-data" class="nav-link" data-scroll-target="#numerosity-data">Data</a></li>
+  <li><a href="#numerosity-results" id="toc-numerosity-results" class="nav-link" data-scroll-target="#numerosity-results">Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">8.7</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-ez-diffusion-model" id="toc-formal-details-ez-diffusion-model" class="nav-link" data-scroll-target="#formal-details-ez-diffusion-model"><span class="book-number">8.7.1</span> EZ diffusion model</a></li>
+  <li><a href="#formal-details-jasp-implementation" id="toc-formal-details-jasp-implementation" class="nav-link" data-scroll-target="#formal-details-jasp-implementation"><span class="book-number">8.7.2</span> JASP Implementation</a></li>
+  <li><a href="#formal-details-hierarchical-ez-diffusion-model" id="toc-formal-details-hierarchical-ez-diffusion-model" class="nav-link" data-scroll-target="#formal-details-hierarchical-ez-diffusion-model"><span class="book-number">8.7.3</span> Hierarchical EZ diffusion model</a></li>
+  <li><a href="#formal-details-jasp-implementation-2" id="toc-formal-details-jasp-implementation-2" class="nav-link" data-scroll-target="#formal-details-jasp-implementation-2"><span class="book-number">8.7.4</span> JASP Implementation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">8 EZ Diffusion</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-ez-diffusion-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-ez-diffusion-model"><span class="book-number">8.1</span> The EZ Diffusion Model</h2>
+<p>Response times (also called response latencies) are arguably the most ubiquitous behavioral measure in psychology. As <span class="citation" data-cites="Luce1986">Luce (<a href="#ref-Luce1986" role="doc-biblioref">1986</a>)</span> points out, every behavior and every sequence of behaviors that people produce has a time course. The time it takes to produce behavior can provide a lot of information about underlying psychological processes. This potential makes psychological models that predict not just behaviors, but also the response times associated with them, very useful.</p>
+<p>Different sorts of tasks are used in the study of response times. One important distinction is between <em>simple</em> and <em>choice</em> response time tasks. Simple response time tasks only have one possible response. A good example is a vigilance task in which the goal is to press a button every time a tone sounds. Choice response time tasks involve an associated decision between two or more discrete alternatives, or choosing along some continuum of possible responses. An example involving discrete choice is deciding whether a person is a friend or foe. An example involving continuous choice is pointing in the direction that a sound is coming from.</p>
+<p>Another important distinction in studying response times is between <em>speeded</em> and <em>non-speeded</em> tasks. Speeded tasks require a response within a second or two. An example of a speeded simple response time task is ducking when an object is thrown at you. An example of a speeded choice response time task is deciding whether to duck or catch an object thrown at you. Non-speeded tasks involve decisions that happen over longer time frames, and usually have a much heavier reliance on memory, reasoning, or other cognitive capabilities beyond the immediate decision-making process.</p>
+<section id="the-ez-diffusion-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-ez-diffusion-model-model"><span class="book-number">8.1.1</span> Model</h3>
+<p>A general framework for modeling response time is provided by sequential sampling models. The idea is that a person collects information from a stimulus over time, and accumulates that information as evidence for making a response. Once some critical level of evidence has been accumulated, the person makes a response. It is helpful to think of this visually in terms of a running tally reaching a boundary that represents the critical threshold. Different specific sequential sampling models make different assumptions about how evidence is sampled <span class="citation" data-cites="busemeyer1993decision">(<a href="#ref-busemeyer1993decision" role="doc-biblioref">Busemeyer and Townsend 1993</a>)</span>, how evidence is accumulated <span class="citation" data-cites="brown2008simplest vickers1979decision">(<a href="#ref-brown2008simplest" role="doc-biblioref">Brown and Heathcote 2008</a>; <a href="#ref-vickers1979decision" role="doc-biblioref">Vickers 1979</a>)</span>, how evidence is maintained <span class="citation" data-cites="usher2001time">(<a href="#ref-usher2001time" role="doc-biblioref">Usher and McClelland 2001</a>)</span>, and whether boundaries change over time <span class="citation" data-cites="ratcliff2016diffusion">(<a href="#ref-ratcliff2016diffusion" role="doc-biblioref">Ratcliff et al. 2016</a>)</span>.</p>
+<p>In discrete choice tasks there are different boundaries for each of the possible decisions. For example, there may be an upper boundary corresponding to the “friend” response and a lower boundary corresponding to the “foe” response. The decision that is made depends on which boundary the tally crosses first. The response time depends on how many evidence samples were required for the crossing to happen. In continuous tasks, a continuous boundary is needed. One type of sequential sampling model for continuous choice tasks uses a circular boundary surrounding the evidence accumulation tally <span class="citation" data-cites="smith2016diffusion">(<a href="#ref-smith2016diffusion" role="doc-biblioref">Smith 2016</a>)</span>. The point at which the tally crosses the circle defines the continuous response, as in the example of pointing in the direction that a sound is coming from. Once again, the response time depends on how many evidence samples were required for the crossing to happen.</p>
+<section id="the-ez-diffusion-model-model-the-drift-diffusion-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-ez-diffusion-model-model-the-drift-diffusion-model">The drift diffusion model</h4>
+<p>The most popular and widely-used sequential sampling model of response times are <em>drift diffusion</em> models <span class="citation" data-cites="ratcliff1978theory ratcliff2008diffusion">(<a href="#ref-ratcliff1978theory" role="doc-biblioref">Ratcliff 1978</a>; <a href="#ref-ratcliff2008diffusion" role="doc-biblioref">Ratcliff and McKoon 2008</a>)</span>. They are usually applied to speeded tasks with discrete choices between two possible decisions. The Wiener diffusion process that underlies the drift diffusion model is shown in <a href="#figure-wienerDiffusionModel">Figure&nbsp;8.1</a>. In Wiener diffusion, momentary samples of evidence are repeatedly drawn from a Gaussian distribution. These evidence samples are combined in a single tally until it reaches one of two boundaries.</p>
+<div id="figure-wienerDiffusionModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/wienerDiffusion.png" class="img-fluid" style="width: 100%;" alt="Figure 8.1: The Wiener diffusion model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.1:</span> The Wiener diffusion model.</p></div>
+<p><a href="#figure-wienerDiffusionModel">Figure&nbsp;8.1</a> shows the Normal distribution at the left, shaded in gray. It has a mean of <span class="math inline">\delta</span>. This is known as the <em>drift rate</em>. The two boundaries are shown as associated with decision A and decision B. They are separated by a distance <span class="math inline">\alpha</span>. This is known as the <em>boundary separation</em>. A number of possible evidence tallies are shown by the blue and red lines. These show the cumulative values that result from summing independent samples from the Normal distribution. The tallies all start at <span class="math inline">\beta</span>. This is known as the <em>bias</em>. Time progresses from left to right as the evidence values are samples. The tallies do not start until a time <span class="math inline">\tau</span> has already elapsed. This is known as the <em>non-decision time</em>.</p>
+<p>The evidence tallies colored blue all eventually cross the decision&nbsp;A boundary, while the red tallies cross the decision&nbsp;B boundary. The blue and red histograms at the boundaries show the distribution of how long it takes for the tallies to reach the boundaries. Both show a positive skew that is typical of empirical response time distributions. Most tallies reach the boundaries relatively quickly, but a few take much longer. <a href="#figure-wienerDiffusionModel">Figure&nbsp;8.1</a> shows two blue evidence tallies that take much longer to reach the decision&nbsp;A boundary than the others.</p>
+<p>Technically, neither the blue nor red histograms are distributions, because they do not represent all possibilities. The total area of the blue histogram is not one, but is a measure of the probability of a decision&nbsp;A response. Similarly, the total area of the red histogram measures the probability of a decision&nbsp;B response. This means that, together, the red and blue histograms form a bi-variate distribution that represents both the probability of each decision, and the response time taken to make each sort of decision.</p>
+<p>The four key parameters in the Wiener diffusion model have natural interpretations in terms of predictions about decision probabilities and response times.</p>
+<ul>
+<li><p>The drift rate <span class="math inline">\delta</span> is the mean evidence for a decision provided by the evidence samples from the stimulus. Often, drift rates are best conceived as properties of the stimuli. For example, stimuli that are easy to make decisions about have large drift rates in favor of the decision boundary. This will mean that evidence tallies will generally quickly cross the boundary, corresponding to high probabilities of accurate responses and fast response times. More difficult stimuli, in contrast, have drift rates closer to zero. This will mean that the evidence tallies they generate are more likely to cross either boundary, and will generally take longer to do so. This corresponds to response probabilities closer to one-half and longer response times.</p></li>
+<li><p>The boundary separation <span class="math inline">\alpha</span> is the difference in evidence between the boundaries for the decisions. Often boundary separations are best conceived as something the decision maker can control. For example, if a person is being cautious in their decision making, and emphasizing accuracy over speed, it makes sense to increase the boundary separation so that more evidence is required to make a decision. The probability of an unlucky set of evidence samples leading to a tally that crosses the wrong boundary decreases, but it will generally take longer to make decisions. In contrast, a small boundary separation will lead to faster decisions, but with choice probability closer to one-half.</p></li>
+<li><p>The non-decision time <span class="math inline">\tau</span> is the time taken to respond that does not involve the evidence accumulation process. It is sometimes called the time for encoding and responding. The idea is that it corresponds to the time it takes people to perceive the sensory information provided by the stimulus to initiate a decision-making process, and to produce the motor movements needed to respond. This means, for example, it is reasonable to expect non-decision time to be greater in older people with slower perceptual and motor systems.</p></li>
+<li><p>The bias <span class="math inline">\beta</span> is the starting point for the evidence tally relative to the boundaries. There are two ways to interpret bias. One interpretation is as prior information given by the base-rate of the two types of stimuli. If, for example, the last 100 trials have involved 99 stimuli in favor of decision&nbsp;A and only one in favor of decision&nbsp;B, it is reasonable to have a starting bias favoring decision&nbsp;A. The other interpretation of the starting point is in terms of the utilities for the decisions. If there is a high payoff for correctly identifying decision&nbsp;A stimuli, but a much smaller payoff for the correct identification of decision&nbsp;B stimuli, then it is again reasonable to have a bias towards decision&nbsp;A.</p></li>
+</ul>
+</section>
+<section id="the-ez-diffusion-model-model-the-ez-diffusion-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-ez-diffusion-model-model-the-ez-diffusion-model">The EZ diffusion model</h4>
+<p>The EZ diffusion model is an approximation to the drift diffusion model that is easy to apply computationally <span class="citation" data-cites="wagenmakers2007ez">(<a href="#ref-wagenmakers2007ez" role="doc-biblioref"><span class="nocase">Wagenmakers et al.</span> 2007</a>)</span>. The approximation does not include the bias parameter. As shown in <a href="#figure-ezDiffusionModel">Figure&nbsp;8.3</a>, the EZ diffusion model makes the simplifying assumption that the starting point is unbiased with <span class="math inline">\beta = \alpha/2</span>.</p>
+<div id="figure-ezDiffusionModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusion.png" class="img-fluid" alt="Figure 8.2: The EZ diffusion model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.2:</span> The EZ diffusion model.</p></div>
+<p>The original development of the EZ diffusion model by <span class="citation" data-cites="wagenmakers2007ez"><span class="nocase">Wagenmakers et al.</span> (<a href="#ref-wagenmakers2007ez" role="doc-biblioref">2007</a>)</span> provided a method for obtaining point estimates of the drift rate, boundary separation, and non-decision time parameters. It was not inherently probabilistic, and so not immediately amenable to Bayesian inference. <span class="citation" data-cites="delapena2025ez">Chávez De la Peña and Vandekerckhove (<a href="#ref-delapena2025ez" role="doc-biblioref">2025</a>)</span> developed a probabilistic implementation of the EZ diffusion model that does allow for Bayesian inference.</p>
+<p>The omission of the bias parameter limits the usefulness of the EZ diffusion model for some applications. We use the model because it has practical advantages. One is that it is easier to implement and use in JAGS and JASP than the Wiener diffusion model. The other advantage is that the EZ diffusion model does not require trial-level information about decisions and response times. The data it requires are summary measures of the decision and response times.</p>
+<div id="figure-ezDiffusionModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusionModel.png" class="img-fluid" style="width: 100%;" alt="Figure 8.3: The structure of the EZ diffusion model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.3:</span> The structure of the EZ diffusion model.</p></div>
+<p><a href="#figure-ezDiffusionModel">Figure&nbsp;8.3</a> summarize the structure of the EZ diffusion model, showing how it relates latent parameters to observed data. The parameters are the drift rate <span class="math inline">\delta</span>, boundary separation <span class="math inline">\alpha</span>, and the non-decision time <span class="math inline">\tau</span>. The observed data are the number of correct decisions <span class="math inline">k</span>, the number of decisions, the mean of the response times for correct decisions <span class="math inline">m</span>, and the variance of the response times for correct decisions <span class="math inline">v</span>.</p>
+</section>
+</section>
+<section id="the-ez-diffusion-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-ez-diffusion-model-mechanics"><span class="book-number">8.1.2</span> Mechanics</h3>
+<p><a href="#table-ezDiffusionJASP">Table&nbsp;8.1</a> details the meaning of the parameters and variables in the EZ diffusion model, their name in the model as shown in <a href="#figure-ezDiffusionModel">Figure&nbsp;8.3</a>, and their name in JASP.</p>
+<div id="table-ezDiffusionJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;8.1:</span> The meaning of the parameters and variables in the EZ diffusion model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 72%">
+<col style="width: 14%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">drift rate</td>
+<td style="text-align: center;"><span class="math inline">\delta</span></td>
+<td style="text-align: left;"><code>delta</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">boundary separation</td>
+<td style="text-align: center;"><span class="math inline">\alpha</span></td>
+<td style="text-align: left;"><code>alpha</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">non-decision time</td>
+<td style="text-align: center;"><span class="math inline">\tau</span></td>
+<td style="text-align: left;"><code>tau</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of correct decisions</td>
+<td style="text-align: center;"><span class="math inline">k</span></td>
+<td style="text-align: left;"><code>k</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of decisions</td>
+<td style="text-align: center;"><span class="math inline">n</span></td>
+<td style="text-align: left;"><code>n</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean of response times for correct decisions</td>
+<td style="text-align: center;"><span class="math inline">m</span></td>
+<td style="text-align: left;"><code>m</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">variance of response times for correct decisions</td>
+<td style="text-align: center;"><span class="math inline">v</span></td>
+<td style="text-align: left;"><code>v</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-ez-diffusion-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-ez-diffusion-model-mechanics-input-data">Input data</h4>
+<p>In some tasks or other data generating settings, there are correct answers. In other cases, however, there are two alternative choices, but neither is objectively correct. For example, if the task is to decide whether a person is a friend or a foe, there may be no ground truth. In these situations, one of the alternatives (say “friend”) should nominally be treated as “correct.” This would mean that the number of correct responses is calculated as the number of “friend” responses, and the mean and variance of the correct response times are similarly determined from the “friend” responses.</p>
+<p>In a situation with multiple individual decision sources, the four measures should be provided on a separate row for each individual. An example is shown in <a href="#table-ezDiffusionData">Table&nbsp;8.2</a>, which shows the data for the <em>Random Dot Motion</em> application <a href="#random-dot-motion">Chapter&nbsp;8.2</a>. There are five individual data sources, corresponding to five experimental conditions. Each has 384 trials but different numbers of correct responses and different means and variances for the response times of the correct responses.</p>
+<div id="table-ezDiffusionData" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;8.2:</span> Data format for EZ diffusion analysis.</caption>
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> trial</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> correct</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> meanRT</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> varRT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">250</td>
+<td style="text-align: center;">2.99</td>
+<td style="text-align: center;">1.44</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">291</td>
+<td style="text-align: center;">2.83</td>
+<td style="text-align: center;">1.08</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">342</td>
+<td style="text-align: center;">2.51</td>
+<td style="text-align: center;">0.57</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">2.19</td>
+<td style="text-align: center;">0.19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">384</td>
+<td style="text-align: center;">2.07</td>
+<td style="text-align: center;">0.11</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-ez-diffusion-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-ez-diffusion-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides a single analysis:</p>
+<ul>
+<li><strong>drift, boundary, and non-decision posteriors</strong>: the marginal posterior distributions of the drift rate <span class="math inline">\delta</span>, boundary separation <span class="math inline">\alpha</span>, and non-decision time <span class="math inline">\tau</span> parameters for each individual</li>
+</ul>
+</section>
+</section>
+</section>
+<section id="random-dot-motion" class="level2 page-columns page-full">
+<h2 data-anchor-id="random-dot-motion"><span class="book-number">8.2</span> <em>Random Dot Motion</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/08-ezDiffusion/randomDotMotion/randomDotMotion.jasp"><code>randomDotMotion.jasp</code></a></p>
+</div></div><p>A widely used task for study speeded choice response time involves detecting random dot motion. <a href="#figure-randomDotMotionTask">Figure&nbsp;8.4</a> shows the type of stimuli used in the task. Each stimulus contains a set of moving points, with a subset that are moving in the same direction while the others move in their own random directions. The goal of the task is to identify the direction of movement. Different stimuli have different proportions of dots moving in the same direction. This proportion is called the coherence of the stimuli. Greater coherence generally makes detecting the direction of motion easier.</p>
+<div id="figure-randomDotMotionTask" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/randomDotMotion.png" class="img-fluid" style="width: 100%;" alt="Figure 8.4: Stimuli with different levels of coherence in a random dot motion task. This figure is based on online documentation for the Empirica system for designing human experiments ."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.4:</span> Stimuli with different levels of coherence in a random dot motion task. This figure is based on <a href="https://docsv1.empirica.ly/community-demos/random-dot-motion">online documentation</a> for the Empirica system for designing human experiments <span class="citation" data-cites="almaatouq2021empirica">(<a href="#ref-almaatouq2021empirica" role="doc-biblioref">Almaatouq et al. 2021</a>)</span>.</p></div>
+<section id="random-dot-motion-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="random-dot-motion-data">Data</h3>
+<p><span class="citation" data-cites="hellmann2023simultaneous">Hellmann et al. (<a href="#ref-hellmann2023simultaneous" role="doc-biblioref">2023</a>, Experiment&nbsp;2)</span> used a random dot motion task in which 12 participants had to decide whether the direction of motion was up or down. The task involved five within-participant levels of coherence, with 1.6%, 3.2%, 6.4%, 12.8%, or 25.6% of dots moving coherently.</p>
+<div id="figure-randomDotMotionData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rtDistributionsHellmanPanels.png" class="img-fluid" style="width: 100%;" alt="Figure 8.5: The correct and error response time distributions for a single participant in the random dot motion task."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.5:</span> The correct and error response time distributions for a single participant in the random dot motion task.</p></div>
+<p><a href="#figure-randomDotMotionData">Figure&nbsp;8.5</a> shows the correct and error response time distributions for one participant across the five coherence conditions. The participant makes many more error decisions for the conditions with lower coherence. Their decisions were always correct in the two conditions with highest coherence. The mean response time become faster as coherence increases, decreasing from 2.99 to 2.07 seconds over the five conditions. Part of this overall increase is speed is due the reduction in long response times in the tails of the distributions. For example, response times over 5 seconds occur only in the three conditions with lowest coherence.</p>
+</section>
+<section id="random-dot-motion-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="random-dot-motion-results">Results</h3>
+<div id="figure-randomDotMotionResults" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusion_1_randomDotMotionCondition.png" class="img-fluid" style="width: 100%;" alt="Figure 8.6: Inferences for the EZ diffusion model parameters for the random dot motion data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.6:</span> Inferences for the EZ diffusion model parameters for the random dot motion data.</p></div>
+<p><a href="#figure-randomDotMotionResults">Figure&nbsp;8.6</a> shows the marginal posterior distributions for the drift rate, boundary separation, and non-decision time parameters for the five coherence conditions.</p>
+<p>The drift rate likely increases as the random dot motion stimuli become more coherent. The three conditions with lowest coherence clearly have lower drift rates than the two highest-coherence conditions. This is consistent with the interpretation of drift rate as measuring the information provided by stimuli. Higher coherence provides more evidence in terms of the up-or-down decision the participant was required to make. The uncertainty about the relationship between the 0.128 and 0.256 coherence conditions is likely a ceiling effect: the stimuli were easy enough that the participant made no errors and responded as quickly as possible in both conditions.</p>
+<p>The boundary separation does not clearly change over the five conditions. For the three conditions with lowest coherence the marginal posterior distributions are very similar. There is more uncertainty for the two conditions with highest coherence, but they allow for values around 2.5 consistent with the other conditions. A lack of change in boundary separation is consistent with its interpretation as a participant-specific level of caution. The uncertainty in the inference for the 0.128 and 0.256 coherence conditions is again likely related to the ease of these conditions. The lack of error responses means that the behavioral data provide little information about the separation of the upper and lower boundaries for correct and error decisions.</p>
+<p>Finally, the non-decision time also shows no clear evidence of change. This is consistent with its interpretation as related to participant-specific perceptual and motor speed.</p>
+</section>
+</section>
+<section id="speed-accuracy-tradeoff" class="level2 page-columns page-full">
+<h2 data-anchor-id="speed-accuracy-tradeoff"><span class="book-number">8.3</span> <em>Speed-Accuracy Tradeoff</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/08-ezDiffusion/speedAccuracyTradeoff/speedAccuracyTradeoffA.jasp"><code>speedAccuracyTradeoffA.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/08-ezDiffusion/speedAccuracyTradeoff/speedAccuracyTradeoffB.jasp"><code>speedAccuracyTradeoffB.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/08-ezDiffusion/speedAccuracyTradeoff/speedAccuracyTradeoffC.jasp"><code>speedAccuracyTradeoffC.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="grange2022computational">Grange (<a href="#ref-grange2022computational" role="doc-biblioref">2022</a>)</span> studied differences in decision making between depressed and non-depressed participants in a perceptual identification task. The task involved deciding whether a simple cartoon drawing of a face had a long mouth, extending to edge of the eyes, or a short mouth, contained entirely within boundary of the eyes. A within-participant experimental manipulation alternated instructions emphasizing either making fast decisions or accurate decisions. Accordingly, this application considers the <em>speed-accuracy tradeoff</em>, which is a central idea in understanding decision making, and a common application of diffusion and other sequential sampling models.</p>
+<div id="figure-depressedMouthsTask" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/mouthLength.png" class="img-fluid" style="width: 65%;" alt="Figure 8.7: Stimuli and trial structure used by ."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.7:</span> Stimuli and trial structure used by <span class="citation" data-cites="grange2022computational">Grange (<a href="#ref-grange2022computational" role="doc-biblioref">2022</a>)</span>.</p></div>
+<section id="speed-accuracy-tradeoff-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="speed-accuracy-tradeoff-data">Data</h3>
+<p>We consider the pilot data from 50 prolific participants <span class="citation" data-cites="grange2022computational">Grange (<a href="#ref-grange2022computational" role="doc-biblioref">2022</a>)</span> used as a manipulation check. In the accuracy emphasis condition participants were instructed to respond “as accurately as possible without taking too long to respond.” If participants made an error they saw the message “error!” presented centrally in red font for 1500ms.</p>
+<p>In the speed emphasis condition participants were instructed to respond “as quickly as possible without making too many mistakes. DO NOT GUESS.” If participants responded more slowly than 500ms they saw the message “TOO SLOW!” for 1500ms.</p>
+<p>Each participant completed 8 blocks of 48 trials, alternating between speed emphasis and accuracy emphasis blocks. Reminders of the speed or accuracy instructions were presented before each block. For all participants and all trials, 99% of the response times are between 0.1 seconds and 1 second. As a simple approach to decontamination, we consider that majority of the trials.</p>
+</section>
+<section id="speed-accuracy-tradeoff-individual-participant-analyses" class="level3 page-columns page-full">
+<h3 data-anchor-id="speed-accuracy-tradeoff-individual-participant-analyses">Individual participant analyses</h3>
+<p>We analyze the behavior of three of the participants using the EZ diffusion model. The first of these participants shows a classic speed-accuracy tradeoff, and the inferences of the EZ diffusion model explain the trade-off in terms of increased caution leading to greater boundary separation. The other two participants are presented as examples of different sorts of empirical regularities and patterns of EZ diffusion inferences found among the participants. These variations emphasize that neat theoretical accounts—such as the explanation of the speed-accuracy trade-off in terms of deliberate changes to caution—are not always cleanly reflected in model-based empirical science. Mike Tyson was on to something when he said “Everyone has a plan until they get punched in the mouth.”</p>
+<section id="speed-accuracy-tradeoff-individual-participant-analyses-participant-a" class="level4 page-columns page-full">
+<h4 data-anchor-id="speed-accuracy-tradeoff-individual-participant-analyses-participant-a">Participant&nbsp;A</h4>
+<div id="figure-speedAccuracyParticipantA" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusion_1_GrangeSATexp2_A.png" class="img-fluid" style="width: 100%;" alt="Figure 8.8: The correct and error response time distributions for participant A in the speed (top panel) and accuracy (bottom panel) of the mouth length task, and the (bottom panel) EZ diffusion model inferences."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.8:</span> The correct and error response time distributions for participant&nbsp;A in the speed (top panel) and accuracy (bottom panel) of the mouth length task, and the (bottom panel) EZ diffusion model inferences.</p></div>
+<p>The top two panels of <a href="#figure-speedAccuracyParticipantA">Figure&nbsp;8.8</a> show the correct and error response time distributions for participant A in the speed and accuracy conditions. The participant did not make many error decisions, but there are a few more in the speed condition. There is also an increase in the response time distribution for the accuracy condition.</p>
+<p>The bottom panel of <a href="#figure-speedAccuracyParticipantA">Figure&nbsp;8.8</a> shows the inferences of the EZ diffusion model. The posterior distributions for the drift rate and non-decision time parameters are extremely similar across the speed and accuracy conditions. The posterior distributions for the boundary separation, however, are different, with a larger boundary likely in the accuracy condition. This pattern of results suggests the change from speed to accuracy instructions does not affect the ability of the participant to gather evidence from the stimulus, nor their perceptual or motor speed. Instead, the impact of the accuracy instructions is to cause them to increase their caution, requiring more evidence before making a “long” or “short” response. This is the standard sequential sampling and diffusion model account of the speed-accuracy trade-off.</p>
+</section>
+<section id="speed-accuracy-tradeoff-individual-participant-analyses-participant-b" class="level4 page-columns page-full">
+<h4 data-anchor-id="speed-accuracy-tradeoff-individual-participant-analyses-participant-b">Participant&nbsp;B</h4>
+<div id="figure-speedAccuracyParticipantB" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusion_1_GrangeSATexp2_B.png" class="img-fluid" style="width: 100%;" alt="Figure 8.9: The correct and error response time distributions for participant B in the speed (top panel) and accuracy (bottom panel) of the mouth length task and the (bottom panel) EZ diffusion model inferences."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.9:</span> The correct and error response time distributions for participant&nbsp;B in the speed (top panel) and accuracy (bottom panel) of the mouth length task and the (bottom panel) EZ diffusion model inferences.</p></div>
+<p>The top two panels of <a href="#figure-speedAccuracyParticipantB">Figure&nbsp;8.9</a> show the correct and error response time distributions for participant&nbsp;B in the speed and accuracy conditions. Their accuracy is similar to participant&nbsp;A, with a few more error decision in the speed condition, but not many overall. There is little evidence, however, of a change in response time between the conditions. In other words, there is no clear evidence of a speed-accuracy trade-off.</p>
+<p>The bottom panel of <a href="#figure-speedAccuracyParticipantB">Figure&nbsp;8.9</a> shows the inferences of the EZ diffusion model. There is some evidence of an increase in both the drift rate and boundary separation for the accuracy condition. One interpretation of these results is that the participant was able to extract more information from the stimulus in the accuracy condition, but also was more cautious in reaching a decision. This is consistent with making fewer errors in the accuracy conditions without shortening the time to make those decisions. Another reasonable and simpler interpretation is that the speed versus accuracy instructions did not significantly impact the participant’s behavior.</p>
+</section>
+<section id="speed-accuracy-tradeoff-individual-participant-analyses-participant-c" class="level4 page-columns page-full">
+<h4 data-anchor-id="speed-accuracy-tradeoff-individual-participant-analyses-participant-c">Participant&nbsp;C</h4>
+<div id="figure-speedAccuracyParticipantC" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusion_1_GrangeSATexp2_C.png" class="img-fluid" style="width: 100%;" alt="Figure 8.10: The correct and error response time distributions for participant C in the speed (top panel) and accuracy (bottom panel) of the mouth length task and the (bottom panel) EZ diffusion model inferences."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.10:</span> The correct and error response time distributions for participant&nbsp;C in the speed (top panel) and accuracy (bottom panel) of the mouth length task and the (bottom panel) EZ diffusion model inferences.</p></div>
+<p>The top two panels of <a href="#figure-speedAccuracyParticipantC">Figure&nbsp;8.10</a> show the correct and error response time distributions for participant&nbsp;C in the speed and accuracy conditions. Participant&nbsp;C makes many more error decisions than participants&nbsp;A or B, especially in the speed condition, and shows a clear increase in response times in the accuracy condition.</p>
+<p>The bottom panel of <a href="#figure-speedAccuracyParticipantC">Figure&nbsp;8.10</a> shows the inferences of the EZ diffusion model. Despite the speed-accuracy trade-off, the inferences do not suggest only the boundary separation changed between conditions. In the same way as for participant&nbsp;B, both the drift rate and boundary separation increase in the accuracy condition. One way to interpret these results is that the larger number of errors in the speed condition is due to the participant being both less cautious and getting less information from the stimuli.</p>
+<p>It is worth contrasting the absolute values of the inferred drift rates and boundary separations across the three participants, and relating to those inferences to the proportions of errors and the absolute values of response times. Participant&nbsp;C makes made more errors and generally takes longer to respond. This is reflected in their smaller drift rate and larger boundary separation values.</p>
+</section>
+</section>
+</section>
+<section id="book-pages" class="level2 page-columns page-full">
+<h2 data-anchor-id="book-pages"><span class="book-number">8.4</span> <em>Book Pages</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/08-ezDiffusion/bookPages/bookPages.jasp"><code>bookPages.jasp</code></a></p>
+</div></div><p>The website <a href="https://app.thestorygraph.com/">Story Graph</a> collects people’s book reading activity, and their evaluations of what they have read. This example considers using fiction versus non-fiction books as two alternative “decisions,” and the number of pages in the books as “response times,” so that the EZ diffusion model can be applied. Nothing sensible or useful follows, which is the point.</p>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/pleasedRead.jpg" class="img-fluid" alt=""></p>
+</div></div><section id="book-pages-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="book-pages-data">Data</h3>
+<p>The data come from the first 50 books listed in the community notes of Story Graph on January 14, 2025. The top panel of <a href="#figure-bookPages">Figure&nbsp;8.11</a> shows the distribution of the number of pages in the 45 fiction and 5 non-fiction books sampled. These distributions look enough like response time distributions that the EZ diffusion model can be applied.</p>
+<div id="figure-bookPages" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/ezDiffusion_1_storyGraphBooks.png" class="img-fluid" style="width: 100%;" alt="Figure 8.11: The number of pages in a sample of fiction and non-fiction books (top panel) and the EZ diffusion model inferences (bottom panel) ."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.11:</span> The number of pages in a sample of fiction and non-fiction books (top panel) and the EZ diffusion model inferences (bottom panel) .</p></div>
+</section>
+<section id="book-pages-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="book-pages-results">Results</h3>
+<p>The bottom panel of <a href="#figure-bookPages">Figure&nbsp;8.11</a> shows the marginal posterior distributions for the three EZ diffusion model parameters. The drift rate is positive, he boundary separation is around 40, and the non-decision parameter is somewhere below 5.</p>
+<p>Interpreting the parameters is a challenge. The decision is to choose whether a book is fiction or not, so the momentary samples are measures of evidence for “fictionness,” whatever that is. The boundary separation measures how much fictionness is needed to make a decision. The number of evidence samples needed to reach the threshold measures the number of pages in a book. The non-decision parameter is something like the number of pages books have regardless of going through the process of distinguishing fiction from fact.</p>
+<p>If none of this makes sense to you, you are not alone. The EZ diffusion model is designed to provide a drift rate that measures the evidence stimuli provide for decision making, a boundary separation that measures the caution of the decision maker, and a non-decision time that measures the time it takes to perceive the stimulus and act. The book pages data come from a context that does not map to these interpretations, making the application of the model problematic. It is difficult to say what is learned from the parameter inferences, other than perhaps the positive drift rate is consistent with 45 of the 50 books being fiction books, and this could have been modeled much more simply with a success rate model.</p>
+<p>The moral of this example is that just because a cognitive model can statistically be applied to data does not mean that it is useful to do so. One of the key advantages of using cognitive models to analyze behavioral data is that the inferred parameters have psychological meaning. While regression analysis returns inferences about regression coefficients and other parameters that primarily have statistical interpretations, cognitive models return inferences about psychological properties. If the psychological interpretations are lost, much of the rationale for using cognitive models is also lost. This moral may seem obvious, but it is not hard to find questionable applications of cognitive models in journals and at conferences.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;For some reason diffusion models are among the most over-applied. My best guess is the desire to use the diffusion model in all circumstances comes from a kind of intellectually prepubescent physics envy, but I don’t really know. Observing the “diffusion models, is there anything they cannot do?” attitude reached a nadir for me recently when a friend, given the opportunity of an extended conversation with Charlize Theron, spent most of it talking about diffusion models.</p></div></div></section>
+</section>
+<section id="the-hierarchical-ez-diffusion-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-hierarchical-ez-diffusion-model"><span class="book-number">8.5</span> The Hierarchical EZ Diffusion Model</h2>
+<section id="the-hierarchical-ez-diffusion-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-ez-diffusion-model-motivation"><span class="book-number">8.5.1</span> Motivation</h3>
+<p>A hierarchical extension of the EZ diffusion models assumes that each parameter for an individual comes from a group distribution, and allows for different groups. The hierarchical model can make inferences about drift rates, boundary separations, and non-decision times at both the individual and group level, including inferences about a representative individual for each group.</p>
+</section>
+<section id="the-hierarchical-ez-diffusion-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-ez-diffusion-model-model"><span class="book-number">8.5.2</span> Model</h3>
+<p>The hierarchical EZ diffusion model assumes that the <span class="math inline">\delta_i, \alpha_i, \tau_i</span> parameters for the individual <span class="math inline">i</span> come from a Gaussian group distribution with a mean and standard deviation. There are separate group distributions for each of the three parameters. This means that there are group-level means <span class="math inline">\mu^\delta_g</span>, <span class="math inline">\mu^\alpha_g</span>, and <span class="math inline">\mu^\tau_g</span> and group-level standard deviations <span class="math inline">\sigma^\delta_g</span>, <span class="math inline">\sigma^\alpha_g</span>, and <span class="math inline">\sigma^\tau_g</span>. The group membership of the individual <span class="math inline">i</span> is assumed to be known and is specified by <span class="math inline">g_i</span>. The parameters for the representative individual of group <span class="math inline">g</span> are <span class="math inline">\tilde\delta_g,\tilde \alpha_g, \tilde\tau_g</span>. They are modeled as samples from the Gaussian group distributions.</p>
+<div id="figure-hierarchicalEzDiffusionModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalEzDiffusionModel.png" class="img-fluid" style="width: 100%;" alt="Figure 8.12: The structure of the hierarchical EZ diffusion model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.12:</span> The structure of the hierarchical EZ diffusion model.</p></div>
+<p><a href="#figure-hierarchicalEzDiffusionModel">Figure&nbsp;8.12</a> summarizes the structure of the hierarchical EZ diffusion model, showing how it relates latent parameters to observed data. The group level distributions generate the individual drift rate, boundary separation, and non-decision time parameters. These individual parameters, in turn, generate the observed behavior that is summarized by counts of correct responses and the mean and variance of their response times. The data also specify the group membership for each individual.</p>
+</section>
+<section id="the-hierarchical-ez-diffusion-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-hierarchical-ez-diffusion-model-mechanics"><span class="book-number">8.5.3</span> Mechanics</h3>
+<p><a href="#table-EzDiffusionJASP">Table&nbsp;8.3</a> details the meaning of the parameters and variables in the hierarchical EZ diffusion model, their name in the model as shown in <a href="#figure-hierarchicalEzDiffusionModel">Figure&nbsp;8.12</a>, and their name in JASP.</p>
+<div id="table-EzDiffusionJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;8.3:</span> The meaning of the parameters and variables in the explanatory Rasch model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">group membership</td>
+<td style="text-align: left;"><span class="math inline">g_i</span></td>
+<td style="text-align: left;"><code>group[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of correct decisions</td>
+<td style="text-align: left;"><span class="math inline">k_i</span></td>
+<td style="text-align: left;"><code>k[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of decisions</td>
+<td style="text-align: left;"><span class="math inline">n_i</span></td>
+<td style="text-align: left;"><code>n[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean of response times for correct decisions</td>
+<td style="text-align: left;"><span class="math inline">m_i</span></td>
+<td style="text-align: left;"><code>m[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">variance of response times for correct decisions</td>
+<td style="text-align: left;"><span class="math inline">v_i</span></td>
+<td style="text-align: left;"><code>v[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>individual drift rate</td>
+<td style="text-align: left;"><span class="math inline">\delta_i</span></td>
+<td style="text-align: left;"><code>delta[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">individual boundary separation</td>
+<td style="text-align: left;"><span class="math inline">\alpha_i</span></td>
+<td style="text-align: left;"><code>alpha[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">individual non-decision time</td>
+<td style="text-align: left;"><span class="math inline">\tau_i</span></td>
+<td style="text-align: left;"><code>tau[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group drift rate mean</td>
+<td style="text-align: left;"><span class="math inline">\mu^{\delta}_g</span></td>
+<td style="text-align: left;"><code>muDelta[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group drift rate standard deviation</td>
+<td style="text-align: left;"><span class="math inline">\sigma^{\delta}_g</span></td>
+<td style="text-align: left;"><code>sigmaDelta[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group boundary mean</td>
+<td style="text-align: left;"><span class="math inline">\mu^{\alpha}_g</span></td>
+<td style="text-align: left;"><code>muAlpha[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group boundary standard deviation</td>
+<td style="text-align: left;"><span class="math inline">\sigma^{\alpha}_g</span></td>
+<td style="text-align: left;"><code>sigmaAlpha[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group non-decision time mean</td>
+<td style="text-align: left;"><span class="math inline">\mu^{\tau}_g</span></td>
+<td style="text-align: left;"><code>muTau[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group non-decision time standard deviation</td>
+<td style="text-align: left;"><span class="math inline">\sigma^{\tau}_g</span></td>
+<td style="text-align: left;"><code>sigmaTau[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group representative drift rate</td>
+<td style="text-align: left;"><span class="math inline">\tilde{\delta}_g</span></td>
+<td style="text-align: left;"><code>deltaRep[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">group representative boundary</td>
+<td style="text-align: left;"><span class="math inline">\tilde{\alpha}_g</span></td>
+<td style="text-align: left;"><code>alphaRep[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group representative non-decision time</td>
+<td style="text-align: left;"><span class="math inline">\tilde{\tau}_g</span></td>
+<td style="text-align: left;"><code>tauRep[g]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-hierarchical-ez-diffusion-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-ez-diffusion-model-mechanics-input-data">Input data</h4>
+<p>An example is shown in <a href="#table-hierarchicalEzDiffusionJASP">Table&nbsp;8.4</a> using part of the data from the <em>Numerosity</em> example.</p>
+<div id="table-hierarchicalEzDiffusionJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;8.4:</span> Data format for hierarchical EZ diffusion analysis.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> trial</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> correct</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> meanRT</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> varRT</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3167</td>
+<td style="text-align: center;">0.386</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">2865</td>
+<td style="text-align: center;">0.413</td>
+<td style="text-align: center;">0.009</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3081</td>
+<td style="text-align: center;">0.378</td>
+<td style="text-align: center;">0.008</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3128</td>
+<td style="text-align: center;">0.492</td>
+<td style="text-align: center;">0.079</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3328</td>
+<td style="text-align: center;">0.493</td>
+<td style="text-align: center;">0.011</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3320</td>
+<td style="text-align: center;">0.427</td>
+<td style="text-align: center;">0.009</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3040</td>
+<td style="text-align: center;">2966</td>
+<td style="text-align: center;">0.489</td>
+<td style="text-align: center;">0.008</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3291</td>
+<td style="text-align: center;">0.509</td>
+<td style="text-align: center;">1.127</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3090</td>
+<td style="text-align: center;">0.544</td>
+<td style="text-align: center;">0.055</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3040</td>
+<td style="text-align: center;">3022</td>
+<td style="text-align: center;">0.622</td>
+<td style="text-align: center;">0.063</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3302</td>
+<td style="text-align: center;">0.505</td>
+<td style="text-align: center;">0.006</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3344</td>
+<td style="text-align: center;">3269</td>
+<td style="text-align: center;">0.714</td>
+<td style="text-align: center;">0.592</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="the-hierarchical-ez-diffusion-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-hierarchical-ez-diffusion-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides three analyses:</p>
+<ul>
+<li><p><strong>individual</strong> : the marginal posterior distributions of the drift rate <span class="math inline">\delta</span>, boundary separation <span class="math inline">\alpha</span>, and non-decision time <span class="math inline">\tau</span> parameters for each individual</p></li>
+<li><p><strong>group drift, boundary, and non-decision posteriors</strong>: the marginal posterior distributions of the mean drift rates&nbsp;<span class="math inline">\mu_g^{\delta}</span>, mean boundary separations&nbsp;<span class="math inline">\mu_g^\alpha</span>, and mean non-decision times&nbsp;<span class="math inline">\mu_g^\tau</span> for each group</p></li>
+<li><p><strong>representative drift, boundary, and non-decision posteriors</strong>: the marginal posterior distributions of the mean drift rates&nbsp;<span class="math inline">\tilde{\delta}_g</span>, mean boundary separations&nbsp;<span class="math inline">\tilde{\alpha}_g</span>, and mean non-decision times&nbsp;<span class="math inline">\tilde{\tau}_g</span> for the representative individual from each group</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="numerosity" class="level2 page-columns page-full">
+<h2 data-anchor-id="numerosity"><span class="book-number">8.6</span> <em>Numerosity</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/08-ezDiffusion/numerosity/numerosity.jasp"><code>numerosity.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="childers2023speed">Childers (<a href="#ref-childers2023speed" role="doc-biblioref">2023</a>)</span> provides data from a numerosity experiment. On each trial, a participant was presented with a visual array containing asterisk symbols at random location is presented, and had to decide whether more or fewer than 50 asterisks were present. <span class="citation" data-cites="childers2023speed">Childers (<a href="#ref-childers2023speed" role="doc-biblioref">2023</a>)</span> used both younger and older participant groups, and each participant completed blocks of trials under both speed and accuracy instructions.</p>
+<p>In this example, we use the hierarchical EZ diffusion model to make individual and group inferences for the four groups defined by the experimental design: younger participants with speed instructions, younger participants with accuracy instructions, older participants with speed instructions, and older participants with accuracy instructions. The hierarchical model is well suited to this analysis, because it makes inferences at both the group and individual levels. Comparisons of the group-level parameters provide information about differences due to age and task instructions. Inferences at the individual level provide information about what group-level differences mean for individual performance.</p>
+<section id="numerosity-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="numerosity-data">Data</h3>
+<p><span class="citation" data-cites="childers2023speed">Childers (<a href="#ref-childers2023speed" role="doc-biblioref">2023</a>)</span> used 19 younger and 19 older participants. Most participants completed 7040 trials in both speed and accuracy conditions. We use a subset of the data that correspond to “easy” trials, in which the true numerosity is less than 40 or greater than 60. About half the trials in the experiment meet these criteria.</p>
+<div id="figure-numerosityData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalEZDiffusion_1_numerosityChildersSAT_data.png" class="img-fluid" style="width: 100%;" alt="Figure 8.13: Aggregate response time and decision distributions for the four experimental groups in the numerosity data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.13:</span> Aggregate response time and decision distributions for the four experimental groups in the numerosity data.</p></div>
+<p><a href="#figure-numerosityData">Figure&nbsp;8.13</a> provides a summary of the numerosity data. Each panel corresponds to one of the experimental groups, showing the distribution of response time for correct and error responses aggregated over all participants. Because of the aggregation, this is a useful summary at the group level, but does not provide any information about the behavior of individuals in each of the groups.</p>
+</section>
+<section id="numerosity-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="numerosity-results">Results</h3>
+<section id="numerosity-results-group-inferences" class="level4 page-columns page-full">
+<h4 data-anchor-id="numerosity-results-group-inferences">Group inferences</h4>
+<p><a href="#figure-numerosityGroup">Figure&nbsp;8.14</a> shows the marginal posterior distributions for the group means for younger and older participants in both speed and accuracy conditions. Each panel corresponds to a parameter of the EZ diffusion model, and the four experimental groups are color coded.</p>
+<div id="figure-numerosityGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalEZDiffusion_1_numerosityChildersSAT_groupMeans.png" class="img-fluid" style="width: 100%;" alt="Figure 8.14: Posterior distributions for the group means for the numerosity data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.14:</span> Posterior distributions for the group means for the numerosity data.</p></div>
+<p>Another way of showing the same inferences is with a <span class="math inline">2\times 2</span> ANOVA-style graph. In <a href="#figure-numerosityANOVA">Figure&nbsp;8.15</a>, the <span class="math inline">x</span>-axes correspond to speed versus accuracy instructions, and the posterior mean and 95% credible interval of the group means are shown in each panel.</p>
+<div id="figure-numerosityANOVA" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalEZDiffusion_1_numerosityChildersSAT_anova.png" class="img-fluid" style="width: 100%;" alt="Figure 8.15: A 2times 2 ANOVA-style summary of the posterior distributions for the group means for the numerosity data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.15:</span> A <span class="math inline">2\times 2</span> ANOVA-style summary of the posterior distributions for the group means for the numerosity data.</p></div>
+<p><a href="#figure-numerosityGroup">Figure&nbsp;8.14</a> has the advantage of representing fully the marginal posterior distributions. <a href="#figure-numerosityANOVA">Figure&nbsp;8.15</a> summarizes this uncertainty with means and credible intervals, but provides clearer intuitions in thinking about main effects and interactions on the model parameters between the four groups.</p>
+<p>The clear result for drift rate seems to be that neither age nor instructions have an impact. This is consistent with the conception of drift rate as a property of the stimuli. There is evidence that accuracy instructions increase the boundary separation. This is consistent with its conception as reflecting the level of caution people use in making decisions. There is no clear difference in the non-decision time between the four groups. A reasonable theoretical expectation would be that non-decision time is greater for older people. While the group means for older participants are greater than those for young participants in both task conditions, the large uncertainties about all four means guard against this conclusion.</p>
+</section>
+<section id="numerosity-results-representative-individual-inferences" class="level4 page-columns page-full">
+<h4 data-anchor-id="numerosity-results-representative-individual-inferences">Representative individual inferences</h4>
+<p><a href="#figure-numerosityRepresentative">Figure&nbsp;8.16</a> shows the marginal posterior distributions for the representative individual in all four conditions. These distributions now represent the drift rate, boundary separation, and non-decision time, that could be expected for a random member of each of the four groups.</p>
+<div id="figure-numerosityRepresentative" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalEZDiffusion_1_numerosityChildersSAT_representative.png" class="img-fluid" style="width: 100%;" alt="Figure 8.16: Posterior distributions for the representative individual for the numerosity data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.16:</span> Posterior distributions for the representative individual for the numerosity data.</p></div>
+<p>It is clear that there is large uncertainty about the parameter values a representative individual has for all the parameters in all four groups. Given the large numbers of trials individuals completed, this uncertainty is unlikely to result primarily from a lack of informative behavioral data. It is much more likely to result from large individual differences within the four groups among the 19 observed participants.</p>
+<p>It is worth contrasting the inferences for group means in <a href="#figure-numerosityGroup">Figure&nbsp;8.14</a> with those for the representative individual in <a href="#figure-numerosityRepresentative">Figure&nbsp;8.16</a>. In particular, while it seems clear the task instructions impacted boundary separation at the groups level, it is much less clear what that impact translates to at the individual level. Thus, a research question such as “is there an effect of speed versus accuracy instructions on response caution?” does not have a simple answer. If the question is asking about an average effect across many people, the answer is probably yes. If the question is whether there are effects for specific individuals, the answer is unclear. There is no inherent contradiction in these different answers. The nuanced answer is needed because of the lack of precision in the question.</p>
+</section>
+<section id="numerosity-results-individual-inferences" class="level4 page-columns page-full">
+<h4 data-anchor-id="numerosity-results-individual-inferences">Individual inferences</h4>
+<p><a href="#figure-numerosityIndividuals">Figure&nbsp;8.17</a> summarizes the parameter inferences for every individual in all four groups. The top row of panels is for the younger participants and the bottom row of panels is for the older participants. Within each panel, the posterior mean and 95% credible interval are shown. An advantage of this organization is that the within-participant change in model parameters across the speed and accuracy task instructions is represented.</p>
+<div id="figure-numerosityIndividuals" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalEZDiffusion_1_numerosityChildersSAT_individuals.png" class="img-fluid" style="width: 100%;" alt="Figure 8.17: Posterior means and 95% credible intervals for each individual in the numerosity data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;8.17:</span> Posterior means and 95% credible intervals for each individual in the numerosity data.</p></div>
+<p><a href="#figure-numerosityIndividuals">Figure&nbsp;8.17</a> shows the complexity of the evidence provided by the experimental data in relation to the question drift rate, boundary separation, and non-decision time vary with age and instructions. There are general regularities, such as the boundary separations being larger for most participants when given accuracy rather than speed instructions. This is visually clear because the red markers are generally above the blue markers, and the yellow markers are generally above the green markers, in the middle column relating to boundary separation. This regularity leads to the difference in group means. But, at the individual level, there are exceptions. For example, the second older participant clearly has a larger boundary separation in their speed condition.</p>
+<p>In addition, there are clearly large individual differences in the level of evidence different participants need to make decisions. Many older participants have boundary separations around 1, but significant numbers have values as large as 2 and 3. This variability leads to the large uncertainty in the representative individual analysis. As anticipated earlier, the parameter inferences for the specific participants are relatively certain. But predicting the parameter value of the next participant (or a random one among those observed) is much more uncertain, because of the variability caused by individual differences.</p>
+<p>The results in <a href="#figure-numerosityIndividuals">Figure&nbsp;8.17</a> for the drift rate and non-decision time are even more difficult to parse. The general point is that careful thinking about scientific claims at the individual and group level are often required when, as is very often the case, there are individual differences in psychological variables.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">8.7</span> Formal Details</h2>
+<section id="formal-details-ez-diffusion-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-ez-diffusion-model"><span class="book-number">8.7.1</span> EZ diffusion model</h3>
+<section id="formal-details-ez-diffusion-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-ez-diffusion-model-likelihood">Likelihood</h4>
+<p>We follow the account given by <span class="citation" data-cites="delapena2025ez">Chávez De la Peña and Vandekerckhove (<a href="#ref-delapena2025ez" role="doc-biblioref">2025</a>)</span> in developing the probabilistic version of the EZ diffusion model, starting with the Wiener diffusion model. The Wiener diffusion model is described by the Wiener distribution. This is a bivariate distribution for both the binary decision <span class="math inline">y_{ij}</span> individual&nbsp;<span class="math inline">i</span> makes on trial&nbsp;<span class="math inline">j</span>, and the response time <span class="math inline">t_{ij}</span> for that decision. <span class="math display">
+\left(y_{ij}, t_{ij}\right) \sim \operatorname{Wiener}\bigl(\delta_i, \alpha_i, \tau_i\bigr). \tag{8.1}
+</span></p>
+<p>The EZ diffusion model is based on a system of equations that show how the parameters of the Wiener diffusion model predict the rate of accurate decisions <span class="math inline">\tilde{R}_i</span>, and the mean <span class="math inline">\tilde{M}_i</span> and variance <span class="math inline">\tilde{V}_i</span> of the response time for correct decisions. By setting <span class="math inline">z_i=\exp\left(-\alpha_i\delta_i\right)</span>, these equations are given by <span class="math display">
+\begin{align}
+\tilde{R}_i &amp;= \frac{1}{z_i+1} \tag{8.2} \\
+[1em]
+\tilde{M}_i &amp;= \tau_i + \left(\frac{\alpha_i}{2\delta_i}\right)\left(\frac{z_i-1}{z_i+1}\right) \tag{8.3} \\
+[1.5em]
+\tilde{V}_i &amp;= \left(\frac{\alpha_i}{2\delta_i^3}\right)\left(\frac{1-2\alpha_i\delta_i z_i - z_i^2}{\left(z_i+1\right)^2}\right) \tag{8.4}
+\end{align}
+</span> This system of equations can be inverted, providing point estimates <span class="math inline">\hat\delta_i</span>, <span class="math inline">\hat\alpha_i</span>. and <span class="math inline">\hat\tau_i</span> based on the accuracy rate, and mean and variance of correct response times.</p>
+<p>The probabilistic EZ diffusion makes assumptions about the uncertainty inherent in <span class="math inline">\tilde{R}_i</span>, <span class="math inline">\tilde{M}_i</span>, and <span class="math inline">\tilde{V}_i</span>. It assumes the number of correct responses <span class="math inline">k_i</span> is binomially distributions with respect to the accuracy rate <span class="math inline">\tilde{R}_i</span> and the total number of trials <span class="math inline">n_i</span> <span class="math display">
+k_i \sim \operatorname{binomial}\bigl(\tilde{R}_i, n_i\bigr). \tag{8.5}
+</span> It assumes the observed mean of correct response times has a Gaussian distribution with mean <span class="math inline">\tilde{M}_i</span> and variance <span class="math inline">\tilde{V}_i</span> scaled by the number of trials <span class="math inline">n_i</span> <span class="math display">
+m_i \sim \operatorname{Gaussian}\bigl(\tilde{M}_i, \frac{1}{\tilde{V}_i / n_i}\bigr). \tag{8.6}
+</span> Finally, the probabilistic EZ diffusion assumes that <span class="math inline">\tilde{V}_i</span> follows the probability law <span class="math display">
+\left(n_i-1\right)v_i/\tilde{V}_i \sim \operatorname{Chi-squared}\bigl(n_i-1\bigr). \tag{8.7}
+</span> After some simplification, and assuming the Gamma distribution is well-approximated by the Gaussian distribution for large enough <span class="math inline">n_i</span>, this leads to <span class="math display">
+v_i \sim \operatorname{Gaussian}\bigl(\tilde{V}_i, \frac{n_i-1}{2\tilde{V}_i^2}\bigr). \tag{8.8}
+</span></p>
+</section>
+<section id="formal-details-ez-diffusion-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-ez-diffusion-model-priors">Priors</h4>
+<p><span class="citation" data-cites="delapena2025ez">Chávez De la Peña and Vandekerckhove (<a href="#ref-delapena2025ez" role="doc-biblioref">2025</a>)</span> specify the following priors for the EZ diffusion parameters: <span class="math display">
+\begin{align}
+\alpha_i &amp;\sim \operatorname{Gamma}\bigl(2,1\bigr) \tag{8.9} \\
+\delta_i &amp;\sim \operatorname{Gaussian}\bigl(0,1\bigr) \tag{8.10} \\
+\tau_i &amp;\sim \operatorname{Exponential}\bigl(1\bigr). \tag{8.11}
+\end{align}
+</span></p>
+</section>
+</section>
+<section id="formal-details-jasp-implementation" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation"><span class="book-number">8.7.2</span> JASP Implementation</h3>
+<pre class="jags"><code># EZ Diffusion
+data{
+  nIndividuals = length(trials)
+}
+model {
+ for (i in 1:nIndividuals){
+    # Priors
+    alpha[i] ~ dgamma(2, 1)
+    delta[i] ~ dnorm(0, 1)
+    tau[i] ~ dexp(1)
+    # Forward equations from EZ Diffusion
+    y[i]   = -alpha[i] * delta[i]
+    Pc[i]  = 1/(1+exp(y[i]))
+    PRT[i] = 2*pow(delta[i], 3)/alpha[i]*pow(exp(y[i])+1, 2)/(2*y[i]*exp(y[i])-exp(2*y[i])+1)
+    MDT[i] = (alpha[i]/(2*delta[i]))*(1 - exp(y[i]))/(1 + exp(y[i]))
+    MRT[i] = MDT[i] + tau[i]
+    # Loss functions using MRT, PRT, and Pc
+    meanRT[i] ~ dnorm(MRT[i], PRT[i]*correct[i])
+    varRT[i] ~ dnorm(1/PRT[i], 0.5*correct[i]*PRT[i]*PRT[i])
+    correct[i] ~ dbin(Pc[i], trials[i])
+  }
+}</code></pre>
+</section>
+<section id="formal-details-hierarchical-ez-diffusion-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-hierarchical-ez-diffusion-model"><span class="book-number">8.7.3</span> Hierarchical EZ diffusion model</h3>
+<p><span class="math display">
+\begin{align}
+\delta_i &amp;\sim \operatorname{Gaussian}\bigl(\mu^\delta_{g_i}, \dfrac{1}{\left(\sigma^\delta_{g_i}\right)^2}\bigr) \nonumber \\
+[2em]
+\alpha_i &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\alpha_{g_i}, \dfrac{1}{\left(\sigma^\alpha_{g_i}\right)^2}\bigr) \nonumber \\
+[2em]
+\tau_i &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\tau_{g_i}, \dfrac{1}{\left(\sigma^\tau_{g_i}\right)^2}\bigr) \nonumber
+\end{align}
+</span></p>
+<p><span class="math display">
+\begin{align}
+\tilde\delta_g &amp;\sim \operatorname{Gaussian}\bigl(\mu^\delta_{g_i}, \dfrac{1}{\left(\sigma^\delta_{g}\right)^2}\bigr) \nonumber \\
+[2em]
+\tilde\alpha_g &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\alpha_{g_i}, \dfrac{1}{\left(\sigma^\alpha_{g}\right)^2}\bigr) \nonumber \\
+[2em]
+\tilde\tau_g &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\tau_{g_i}, \dfrac{1}{\left(\sigma^\tau_{g}\right)^2}\bigr) \nonumber
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-jasp-implementation-2" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation-2"><span class="book-number">8.7.4</span> JASP Implementation</h3>
+<pre class="jags"><code># Hierarchical EZ Diffusion
+data{
+  nIndividuals = length(trials)
+  nGroups = max(group)
+}
+model {
+ for (i in 1:nIndividuals){
+    # Individual parameters
+    alpha[i] ~ dnorm(muAlpha[group[i]], 1/sigmaAlpha[group[i]]^2)T(0, )
+    delta[i] ~ dnorm(muDelta[group[i]], 1/sigmaDelta[group[i]]^2)
+    tau[i]   ~ dnorm(muTau[group[i]], 1/sigmaTau[group[i]]^2)T(0, )
+    # Forward equations from EZ Diffusion
+    y[i]   = -alpha[i]*delta[i]
+    Pc[i]  = 1/(1 + exp(y[i]))
+    PRT[i] = 2*pow(delta[i], 3)/alpha[i]*pow(exp(y[i])+1, 2)/(2*y[i]*exp(y[i])-exp(2*y[i])+1)
+    MDT[i] = (alpha[i]/(2*delta[i]))*(1-exp(y[i]))/(1+exp(y[i]))
+    MRT[i] = MDT[i] + tau[i]
+    # Loss functions using MRT, PRT, and Pc
+    meanRT[i] ~ dnorm(MRT[i], PRT[i]*correct[i])
+    varRT[i] ~ dnorm(1/PRT[i], 0.5*correct[i]*PRT[i]*PRT[i])
+    correct[i] ~ dbin(Pc[i], trials[i])
+  }
+  # Group priors
+  for (g in 1:nGroups){
+   muAlpha[g] ~ dgamma(2, 1)
+   muDelta[g] ~ dnorm(0, 1)
+   muTau[g] ~ dexp(1)
+   sigmaAlpha[g] ~ dunif(0, 10)
+   sigmaDelta[g] ~ dunif(0, 10)
+   sigmaTau[g] ~ dunif(0, 10)
+  }
+  # Representative individuals
+  for (g in 1:nGroups){
+    alphaRep[g] ~ dnorm(muAlpha[g], 1/sigmaAlpha[g]^2)T(0, )
+    deltaRep[g] ~ dnorm(muDelta[g], 1/sigmaDelta[g]^2)
+    tauRep[g] ~ dnorm(muTau[g], 1/sigmaTau[g]^2)T(0, ) 
+  }
+}</code></pre>
+
+
+
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-almaatouq2021empirica" class="csl-entry" role="listitem">
+Almaatouq, Abdullah, Joshua Becker, James P Houghton, Nicolas Paton, Duncan J Watts, and Mark E Whiting. 2021. <span>“Empirica: A Virtual Lab for High-Throughput Macro-Level Experiments.”</span> <em>Behavior Research Methods</em> 53 (5): 2158–71. <a href="https://doi.org/10.3758/s13428-020-01535-9">https://doi.org/10.3758/s13428-020-01535-9</a>.
+</div>
+<div id="ref-brown2008simplest" class="csl-entry" role="listitem">
+Brown, S. D., and A. Heathcote. 2008. <span>“The Simplest Complete Model of Choice Response Time: <span>L</span>inear Ballistic Accumulation.”</span> <em>Cognitive Psychology</em> 57: 153–78.
+</div>
+<div id="ref-busemeyer1993decision" class="csl-entry" role="listitem">
+Busemeyer, J. R., and J. T. Townsend. 1993. <span>“Decision Field Theory: A Dynamic-Cognitive Approach to Decision Making.”</span> <em>Psychological Review</em> 100: 432–59. <a href="https://doi.org/DOI:10.1037/0033-295X.100.3.432">https://doi.org/DOI:10.1037/0033-295X.100.3.432</a>.
+</div>
+<div id="ref-delapena2025ez" class="csl-entry" role="listitem">
+Chávez De la Peña, Adriana F., and Joachim Vandekerckhove. 2025. <span>“<span>A</span>n <span>E</span><span>Z</span> <span>B</span>ayesian Hierarchical Drift Diffusion Model for Response Time and Accuracy.”</span> <em>PsyArXiv</em>.
+</div>
+<div id="ref-childers2023speed" class="csl-entry" role="listitem">
+Childers, R. 2023. <em>Speed/Accuracy Experiment Data</em>. <a href="https://osf.io/bsvqe/">https://osf.io/bsvqe/</a>.
+</div>
+<div id="ref-grange2022computational" class="csl-entry" role="listitem">
+Grange, James A. 2022. <span>“Computational Modelling of the Speed–Accuracy Tradeoff: No Evidence for an Association with Depression Symptomatology.”</span> <em>Journal of Psychiatric Research</em> 147: 111–25. <a href="https://doi.org/10.1016/j.jpsychires.2021.12.057">https://doi.org/10.1016/j.jpsychires.2021.12.057</a>.
+</div>
+<div id="ref-hellmann2023simultaneous" class="csl-entry" role="listitem">
+Hellmann, Sebastian, Michael Zehetleitner, and Manuel Rausch. 2023. <span>“Simultaneous Modeling of Choice, Confidence, and Response Time in Visual Perception.”</span> <em>Psychological Review</em>.
+</div>
+<div id="ref-Luce1986" class="csl-entry" role="listitem">
+Luce, R. D. 1986. <em>Response Times: Their Role in Inferring Elementary Mental Organization</em>. Oxford University Press.
+</div>
+<div id="ref-ratcliff1978theory" class="csl-entry" role="listitem">
+Ratcliff, R. 1978. <span>“A Theory of Memory Retrieval.”</span> <em>Psychological Review</em> 85: 59–108. <a href="https://doi.org/10.1037/0033-295x.85.2.59">https://doi.org/10.1037/0033-295x.85.2.59</a>.
+</div>
+<div id="ref-ratcliff2008diffusion" class="csl-entry" role="listitem">
+Ratcliff, R., and G. McKoon. 2008. <span>“The Diffusion Decision Model: <span>T</span>heory and Data for Two-Choice Decision Tasks.”</span> <em>Neural Computation</em> 20: 873–922. <a href="https://doi.org/10.1162/neco.2008.12-06-">https://doi.org/10.1162/neco.2008.12-06-</a>.
+</div>
+<div id="ref-ratcliff2016diffusion" class="csl-entry" role="listitem">
+Ratcliff, Roger, Philip L Smith, Scott D Brown, and Gail McKoon. 2016. <span>“Diffusion Decision Model: Current Issues and History.”</span> <em>Trends in Cognitive Sciences</em> 20 (4): 260–81.
+</div>
+<div id="ref-smith2016diffusion" class="csl-entry" role="listitem">
+Smith, Philip L. 2016. <span>“Diffusion Theory of Decision Making in Continuous Report.”</span> <em>Psychological Review</em> 123 (4): 425. <a href="https://doi.org/10.1037/rev0000023">https://doi.org/10.1037/rev0000023</a>.
+</div>
+<div id="ref-usher2001time" class="csl-entry" role="listitem">
+Usher, M, and J L McClelland. 2001. <span>“On the Time Course of Perceptual Choice: <span>T</span>he Leaky Competing Accumulator Model.”</span> <em>Psychological Review</em> 108: 550–92.
+</div>
+<div id="ref-vickers1979decision" class="csl-entry" role="listitem">
+Vickers, D. 1979. <em>Decision Processes in Visual Perception</em>. Academic Press.
+</div>
+<div id="ref-wagenmakers2007ez" class="csl-entry" role="listitem">
+<span class="nocase">Wagenmakers, E.–J., H. J. L. van der Maas, and R. P. P. P. Grasman</span>. 2007. <span>“An <span>EZ</span>-Diffusion Model for Response Time and Accuracy.”</span> <em>Psychonomic Bulletin &amp; Review</em> 14: 3–22.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

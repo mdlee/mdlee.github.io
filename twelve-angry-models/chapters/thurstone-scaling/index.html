@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7 Thurstone Scaling – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link active" data-scroll-target="#motivation"><span class="book-number">7.1</span> Motivation</a>
+  <ul class="collapse">
+  <li><a href="#motivation-model" id="toc-motivation-model" class="nav-link" data-scroll-target="#motivation-model"><span class="book-number">7.1.1</span> Model</a></li>
+  <li><a href="#motivation-mechanics" id="toc-motivation-mechanics" class="nav-link" data-scroll-target="#motivation-mechanics"><span class="book-number">7.1.2</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#us-states" id="toc-us-states" class="nav-link" data-scroll-target="#us-states"><span class="book-number">7.2</span> <em>US States</em></a>
+  <ul class="collapse">
+  <li><a href="#us-states-data" id="toc-us-states-data" class="nav-link" data-scroll-target="#us-states-data">Data</a></li>
+  <li><a href="#us-states-results" id="toc-us-states-results" class="nav-link" data-scroll-target="#us-states-results">Results</a></li>
+  </ul></li>
+  <li><a href="#piano-advertisements" id="toc-piano-advertisements" class="nav-link" data-scroll-target="#piano-advertisements"><span class="book-number">7.3</span> <em>Piano Advertisements</em></a>
+  <ul class="collapse">
+  <li><a href="#piano-advertisements-data" id="toc-piano-advertisements-data" class="nav-link" data-scroll-target="#piano-advertisements-data">Data</a></li>
+  <li><a href="#piano-advertisements-results" id="toc-piano-advertisements-results" class="nav-link" data-scroll-target="#piano-advertisements-results">Results</a></li>
+  </ul></li>
+  <li><a href="#basketball-predictions" id="toc-basketball-predictions" class="nav-link" data-scroll-target="#basketball-predictions"><span class="book-number">7.4</span> <em>Basketball Predictions</em></a>
+  <ul class="collapse">
+  <li><a href="#basketball-predictions-data" id="toc-basketball-predictions-data" class="nav-link" data-scroll-target="#basketball-predictions-data">Data</a></li>
+  <li><a href="#basketball-predictions-results" id="toc-basketball-predictions-results" class="nav-link" data-scroll-target="#basketball-predictions-results">Results</a></li>
+  </ul></li>
+  <li><a href="#star-wars" id="toc-star-wars" class="nav-link" data-scroll-target="#star-wars"><span class="book-number">7.5</span> <em>Star Wars</em></a>
+  <ul class="collapse">
+  <li><a href="#star-wars-data" id="toc-star-wars-data" class="nav-link" data-scroll-target="#star-wars-data">Data</a></li>
+  <li><a href="#star-wars-results" id="toc-star-wars-results" class="nav-link" data-scroll-target="#star-wars-results">Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">7.6</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-thurstone-scaling-model" id="toc-formal-details-thurstone-scaling-model" class="nav-link" data-scroll-target="#formal-details-thurstone-scaling-model"><span class="book-number">7.6.1</span> Thurstone scaling model</a></li>
+  </ul></li>
+  <li><a href="#jasp-implementation" id="toc-jasp-implementation" class="nav-link" data-scroll-target="#jasp-implementation"><span class="book-number">7.7</span> JASP implementation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">7 Thurstone Scaling</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="motivation" class="level2 page-columns page-full">
+<h2 data-anchor-id="motivation"><span class="book-number">7.1</span> Motivation</h2>
+<p>The Thurstone scaling model has its origins in the foundational psychophysical model known as the “law” of comparative judgment <span class="citation" data-cites="thurstone1927law">L. L. Thurstone (<a href="#ref-thurstone1927law" role="doc-biblioref">1927</a>)</span>. This law can be understood as a model of how people make simple perceptual decisions about physical stimuli. Examples include judging which of two lights is brighter, which of two lights is flashed on longer, which of two sounds is louder, or which of two weights is heavier.</p>
+<div id="figure-law" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/lawComparativeJudgment.png" class="img-fluid" style="width: 100%;" alt="Figure 7.1: The framework for the law of comparative judgment."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.1:</span> The framework for the law of comparative judgment.</p></div>
+<p>The basic assumptions of the law of comparative choice are shown in <a href="#figure-law">Figure&nbsp;7.1</a>, which considers the situation of deciding which of two stimuli is “greater.” Both stimuli are represented by values on a psychological scale that represents the brightness, duration, loudness, heaviness, or whatever the perceptual property is. The true value of the red stimulus on this scale is <span class="math inline">A</span> while the true value of the green stimulus is <span class="math inline">B</span>, with <span class="math inline">B&gt;A</span>.</p>
+<p>According to the law, however, both stimuli have an inherent “discriminal” variability that applies moment to moment. This means that they are not always perceived perfectly by the human senses, nor always in exactly the same way. At each instant in time, different perceptions of their brightness, duration, loudness, heaviness, or other physical properties are possible. These different perceptions fall within the green and red distributions. Examples of specific momentary perceptions are shown by cross markers.</p>
+<p>Given these representational assumptions, the law of comparative judgment adds the decision-making assumption that the the probability a person chooses the green stimulus is the probability that its momentary perception is greater than the momentary perception of the red stimulus. In <a href="#figure-law">Figure&nbsp;7.1</a> it is very likely that the green stimulus will correctly be judged to be greater, but it is not certain. The two specific momentary perceptions shown in <a href="#figure-law">Figure&nbsp;7.1</a> correspond to a case in which the red stimulus would be judged to be greater.</p>
+<p>The Thurstone scaling model extends these representational and decision-making assumptions to multiple stimuli. Instead of choosing between two stimuli, behavioral judgments are made in the form of orders of many stimuli. Accommodating order data was an explicit motivation for the original development of the law of comparative judgment <span class="citation" data-cites="thurstone1927law thurstone1927method">L. L. Thurstone (<a href="#ref-thurstone1927law" role="doc-biblioref">1927</a>; <a href="#ref-thurstone1927method" role="doc-biblioref">Louis L. Thurstone 1927</a>)</span>. The early reliance on using only choices between pairs of stimuli, which is the most limited form of order data, was because of computational considerations rather than inherent limitations of the model.</p>
+<section id="motivation-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="motivation-model"><span class="book-number">7.1.1</span> Model</h3>
+<div id="figure-thurstoneAssumptions" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneAssumptions.png" class="img-fluid" style="width: 100%;" alt="Figure 7.2: Thurstone scaling model for inferring ground truths and expertise from order data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.2:</span> Thurstone scaling model for inferring ground truths and expertise from order data.</p></div>
+<p>The Thurstone scaling model is shown in <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a>. The example shows a situation in which two individuals are order four stimuli. The ground truth locations of the stimuli along the single dimension are represented by a parameter <span class="math inline">\mu_j</span>. These stimulus locations are assumed to be the same for all people, consistent with the idea that there is a ground truth.</p>
+<p>Following the law of comparative judgment, when an individual orders stimuli they are assumed to experience mental samples that vary around the true value from moment to moment. The samples come from Gaussian distributions that are centered at the true values, but with a level of variability that is determined by a standard deviation <span class="math inline">\sigma_i</span> for the individual <span class="math inline">i</span>.</p>
+<p>The model assumes that the ordering of the mental samples determines the decisions made by each individual. In <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a> individual&nbsp;1 has mental samples for red, green, blue, and gray from left to right, and so they provide the order <span class="math inline">\bm y_1 = \left(1,2,3,4\right)</span>. Individual&nbsp;2, in contrast, has mental samples for red, blue, gray, and green, and so they provide the order <span class="math inline">\bm y_2 = \left(1,3,4,2\right)</span>.</p>
+<p>Individual&nbsp;1 in <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a> samples with less variability than individual&nbsp;2. Their smaller standard deviation means they are more likely to produce the correct order, because their mental samples will deviate less from the ground truth. For this reason, it is natural to interpret the standard deviation parameter <span class="math inline">\sigma_i</span> as a measure of expertise, with smaller values reflecting greater expertise.</p>
+<div id="figure-thurstoneModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneModel.png" class="img-fluid" style="width: 100%;" alt="Figure 7.3: The structure of the Thurstone scaling model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.3:</span> The structure of the Thurstone scaling model.</p></div>
+<p><a href="#figure-thurstoneModel">Figure&nbsp;7.3</a> summarizes the latent parameters and observed data for the Thurstone scaling model. The latent parameters are the stimulus locations <span class="math inline">\mu_j</span> and individual expertises <span class="math inline">\sigma_i</span>. The observed data are the orders <span class="math inline">\bm y_i</span> provided by the individuals.</p>
+<p>It is important to understand that the Thurstone scaling model does not have access to the true values. The only information with which it is provided are the orders provided by individuals. This makes its ability to infer expertise potentially useful. The inference is not based on comparing individuals’ order to true orders. Instead, the inference comes from the pattern of agreement among individuals’ orders. Intuitively, if a subset of individuals all provide similar orders, that is very unlikely to be by chance, because there are so many possible orders. The model implicitly uses agreement between individuals as a sign of their expertise, and gives the orders of more expert individuals more weight in inferring the aggregate group order.</p>
+<p>The lack of requiring a true values also means that the Thurstone scaling model can operate in practical situations in which the ground truth is yet not known, such as when people are asked to make predictions, or for situations in which there is no objective ground truth, such as the expression of socially or culturally determined preferences.</p>
+</section>
+<section id="motivation-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="motivation-mechanics"><span class="book-number">7.1.2</span> Mechanics</h3>
+<p><a href="#table-thustoneJASP">Table&nbsp;7.1</a> details the meaning of the parameters and variables in the Thurstone scaling model, their name in the model as shown in <a href="#figure-thurstoneModel">Figure&nbsp;7.3</a>, and their name in JASP.</p>
+<div id="table-thustoneJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;7.1:</span> The meaning of the parameters and variables in the Thurstone scaling model, with their model and JASP names.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">item location</td>
+<td style="text-align: center;"><span class="math inline">\mu_j</span></td>
+<td style="text-align: left;"><code>mu[j]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">individual expertise</td>
+<td style="text-align: center;"><span class="math inline">\sigma_i</span></td>
+<td style="text-align: left;"><code>sigma[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">ranked position of item</td>
+<td style="text-align: center;"><span class="math inline">y_{pq}</span></td>
+<td style="text-align: left;"><code>y[p, q]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>item location comparison</td>
+<td style="text-align: center;"><span class="math inline">\pi_{jk}</span></td>
+<td style="text-align: left;"><code>pi[j, k]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="motivation-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="motivation-mechanics-input-data">Input data</h4>
+<p>The data are represented in JASP in a long format, with each row specifying the position that a person placed an item. As a concrete example, consider the orders of the two individuals in <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a>. Individual&nbsp;1 provides the order red, green, blue, gray. Individual&nbsp;2 provides the order red, blue, gray, green.</p>
+<p>Assuming the colors are coded according to the true values, so that <code>1=red</code>, <code>2=green</code>, <code>3=blue</code>, and <code>4=gray</code>, this leads to the observed orders <span class="math inline">\bm{y}_1=\left(1, 2, 3, 4\right)</span> and <span class="math inline">\bm{y}_2=\left(1, 3, 4, 2\right)</span> shown in <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a>. The JASP data format, however, does not use these orders directly. Instead, it uses the <em>rank</em> form of the same information.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The rank form asks what position each item was placed in, not the order of the items. Formally, the <span class="math inline">i</span>th element of a ranking gives the position of item <span class="math inline">i</span> in the order. It does <em>not</em> give the number of the item that occurs in the <span class="math inline">i</span>th position.</p>
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;The difference between the <em>order</em> and <em>rank</em> representation is conceptually simple, but notoriously difficult to keep straight. It is well explained <a href="https://towardsdatascience.com/r-rank-vs-order-753cc7665951">here</a>.</p></div></div><p>Concretely, for individual&nbsp;1, the first item (red) was placed in the first position, the second item (green) was placed in the second position, and so on. So, in this case, the rank representation is <span class="math inline">\bm{p}_1=\left(1,2,3,4\right)</span>, which happens to match the order representation. For individual&nbsp;2, the first item (red) was placed in the first position, the second item (green) was placed in the fourth position, the third item (blue) was placed in the second position, and the fourth item (gray) was placed in the third position. So the rank representation is <span class="math inline">\bm{p}_2=\left(1,4,2,3\right)</span>. This is different from the order representation <span class="math inline">\bm{y}_2=\left(1,3,4,2\right)</span> shown in <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a>.</p>
+<p>The long format for the rank representations is shown in Table&nbsp;??. The first row says that individual&nbsp;1 ranked the first item in the first position. The last row says that individual&nbsp;2 ranked the fourth item in the second position.</p>
+<div id="table-thurstoneJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;7.2:</span> Data format for the Thurstone scaling model.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> person</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> item</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> ranked</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>It is important to provide the rows in the sequence shown in <a href="#table-thurstoneJASP">Table&nbsp;7.2</a>, with all of the items for the individual&nbsp;1 listed first, then all the items for the individual&nbsp;2, and so on. It is also necessary to arrange the items consecutively within each individual, starting from the first item and finishing with the last one.</p>
+</section>
+<section id="motivation-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="motivation-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides three analyses:</p>
+<ul>
+<li><p><strong>item locations</strong>: the marginal posterior distributions of the item locations <span class="math inline">\mu_j</span></p></li>
+<li><p><strong>person expertise</strong>: the marginal posterior distributions of the person expertises <span class="math inline">\sigma_i</span></p></li>
+<li><p><strong>item location comparisons</strong>: the comparison probabilities <span class="math inline">\pi_{jk}^\beta</span> that the location of item <span class="math inline">j</span> is to the left of (corresponds to a higher rank than item <span class="math inline">k</span></p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="us-states" class="level2 page-columns page-full">
+<h2 data-anchor-id="us-states"><span class="book-number">7.2</span> <em>US States</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/07-thurstoneScaling/usStates/usStates.jasp"><code>usStates.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="LeeEtAl2014WOC">Lee et al. (<a href="#ref-LeeEtAl2014WOC" role="doc-biblioref">2014</a>)</span> studied the wisdom of the crowd <span class="citation" data-cites="surowiecki2004wisdom">(<a href="#ref-surowiecki2004wisdom" role="doc-biblioref">Surowiecki 2004</a>)</span> in various general knowledge and prediction using the Thurstone scaling model.</p>
+<section id="us-states-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="us-states-data">Data</h3>
+<p>The data reported by <span class="citation" data-cites="LeeEtAl2014WOC">Lee et al. (<a href="#ref-LeeEtAl2014WOC" role="doc-biblioref">2014</a>)</span> involve 78 participants ordering 10 US states geographically from the west to the east. The states were chosen so that there was no ambiguity arising from overlaps between the states. The states in their correct order are Oregon, Utah, Nebraska, Iowa, Alabama, Ohio, Virginia, Delaware, Connecticut, and Maine.</p>
+<div id="figure-usStatesData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_usStates_jags_data.png" class="img-fluid" style="width: 80%;" alt="Figure 7.4: Summary of US states data. Darker shading corresponds to more participants placing a state in a position in their order."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.4:</span> Summary of US states data. Darker shading corresponds to more participants placing a state in a position in their order.</p></div>
+<p><a href="#figure-usStatesData">Figure&nbsp;7.4</a> summarizes the orders provided by all of the participants. States are shown in rows and positions in the orders are shown in columns. Darker shading represents more participants placed a state in a position within their order. The states are arranged from top to bottom in terms of their true geographic locations from west to east. It is clear, for example, that Oregon was usually placed in position&nbsp;1, Utah in position&nbsp;2, and Maine in position&nbsp;10. For the other states, there is a broader distribution over the possible positions within the orders provided.</p>
+</section>
+<section id="us-states-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="us-states-results">Results</h3>
+<section id="us-states-results-inferred-representation" class="level4 page-columns page-full">
+<h4 data-anchor-id="us-states-results-inferred-representation">Inferred representation</h4>
+<p><a href="#figure-usStates">Figure&nbsp;7.5</a> shows the marginal posterior distributions for the <span class="math inline">\mu_j</span> location parameters based on the Thurstone scaling model. The states are again arranged from top to bottom in terms of the ground truth. One way to summarize the inferences is to create a group order based on the posterior means of the <span class="math inline">\mu_j</span> locations. This aggregate order is correct to the extent the posterior means increase to the right moving down the states, which is almost the case. The only error is that Ohio is inferred to be to the west of Alabama, but it is actually to the east.</p>
+<div id="figure-usStates" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_usStates_jags_posterior.png" class="img-fluid" style="width: 100%;" alt="Figure 7.5: Inferences about the location of the US states in the aggregate ranking."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.5:</span> Inferences about the location of the US states in the aggregate ranking.</p></div>
+<p>One way to measure the accuracy of an order is using a measure known as the tau distance <span class="citation" data-cites="kendall1938new">(<a href="#ref-kendall1938new" role="doc-biblioref">Kendall 1938</a>)</span> (see <span class="citation" data-cites="vanDoorn2021using"><span class="nocase">van Doorn et al.</span> (<a href="#ref-vanDoorn2021using" role="doc-biblioref">2021</a>)</span> for an overview aimed at social science researchers). The tau distance counts the number of pairwise swaps between two orders, and can be interpreted as an error measure. Because only the adjacent Ohio and Alabama in the aggregate order need to be swapped to produce the true order, the tau distance of the aggregate order is one. Less accurate orders of the states would require more swaps of adjacent pairs and increase the tau disance measure.</p>
+<p>It is tempting to use the marginal posterior distributions of <span class="math inline">\mu_j</span> to reach conclusions about the uncertainty of the group order. The visual overlap seen in <a href="#figure-usStates">Figure&nbsp;7.5</a> can, however, be misleading. For example, the marginal posteriors for Ohio and Alabama have significant overlap, suggesting that the group order is uncertain about which is further west. This is not, in fact, the case, because the joint posterior distribution has more information than the marginal distributions.</p>
+<div id="figure-usStatesJoint" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_usStates_jags_jointDependence.png" class="img-fluid" style="width: 100%;" alt="Figure 7.6: The joint and marginal posterior distributions for mu_5 and mu_6."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.6:</span> The joint and marginal posterior distributions for <span class="math inline">\mu_5</span> and <span class="math inline">\mu_6</span>.</p></div>
+<p><a href="#figure-usStatesJoint">Figure&nbsp;7.6</a> demonstrates the issue for the relationship between Alabama and Ohio represented by the <span class="math inline">\mu_5</span> and <span class="math inline">\mu_6</span> parameters. The central panel shows the joint posterior distribution and the top and right panels show the marginal distributions. The dotted diagonal line in the central panel shows where <span class="math inline">\mu_5=\mu_6</span>. There is a clear correlation in the joint posterior distribution that leads to <span class="math inline">\mu_5</span> almost always being greater than <span class="math inline">\mu_6</span>, despite the marginals having much greater overlap. The issue of joint distributions potentially have more information than marginal distributions was originally discussed in <a href="../../chapters/introduction/index.html#bayesian-methods-probability-distributions-joint-and-marginal-distributions">Chapter&nbsp;0.2.1</a>, and may be helpful if the idea conveyed by <a href="#figure-usStatesJoint">Figure&nbsp;7.6</a> is unclear.</p>
+<p>The uncertainty in the group ranking is accurately quantified by the <span class="math inline">\pi_{jk}</span> probabilities shown in <a href="#table-piUSstates">Table&nbsp;7.3</a>, which are calculated with respect to the joint posterior distribution. The states are now arranged from top to bottom (and left to right) in terms of the posterior means of the <span class="math inline">\mu_j</span> parameters. This means that they follow the aggregate order rather than the ground truth. The entries below the diagonal show the probability that the state in the row is earlier in the aggregate order (i.e., judged to be to the west of) the state in the column. Most of these probabilities are <span class="math inline">1.00</span>, indicating strong certainty in the group order. The largest exception is in the comparison of Alabama and Ohio, which shows a probability of <span class="math inline">0.97</span> that Ohio is further west. This corresponds to the joint distribution in <a href="#figure-usStatesJoint">Figure&nbsp;7.6</a>, which shows that only 3% of the joint posterior samples lie above the diagonal line.</p>
+<div id="table-piUSstates">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;7.3:</span> Probabilities <span class="math inline">\pi_{ij}</span> that each US state is to the west of each other state.</caption>
+<colgroup>
+<col style="width: 17%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">Ore</th>
+<th style="text-align: center;">Uta</th>
+<th style="text-align: center;">Neb</th>
+<th style="text-align: center;">Iow</th>
+<th style="text-align: center;">Ohi</th>
+<th style="text-align: center;">Ala</th>
+<th style="text-align: center;">Vir</th>
+<th style="text-align: center;">Del</th>
+<th style="text-align: center;">Con</th>
+<th style="text-align: center;">Mai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Oregon</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Utah</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Nebraska</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Iowa</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Ohio</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Alabama</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Virginia</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Delaware</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Connecticut</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Maine</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="us-states-results-individual-expertise" class="level4 page-columns page-full">
+<h4 data-anchor-id="us-states-results-individual-expertise">Individual expertise</h4>
+<p>The inferences about the expertise of each individual are provided by the posterior distributions for <span class="math inline">\sigma_i</span>. As an example of these inferences, consider the first two participants, who provided the following rankings:</p>
+<ul>
+<li><p><em>participant 1</em>: Oregon, Utah, Nebraska, Iowa, Delaware, Connecticut, Ohio, Alabama, Virginia, Maine</p></li>
+<li><p><em>participant 2</em>: Connecticut, Alabama, Oregon, Delaware, Virginia, Iowa, Ohio, Nebraska, Utah, Maine</p></li>
+</ul>
+<p>The posterior mean for participant&nbsp;1 is <span class="math inline">\sigma_1=0.98</span> with a 95% credible interval <span class="math inline">\left(0.41, 2.00\right)</span>, and for participant&nbsp;2 the posterior mean is <span class="math inline">\sigma_2=2.14</span> with a 95% credible interval <span class="math inline">\left(1.49, 2.63\right)</span>. Thus, participant&nbsp;1 was inferred to be much more expert than participant&nbsp;2, which is consistent with the much more accurate order they gave. It is worth emphasizing again that the Thurstone scaling model makes these predictions about individual expertise <em>without</em> access to the ground truth.</p>
+</section>
+</section>
+</section>
+<section id="piano-advertisements" class="level2 page-columns page-full">
+<h2 data-anchor-id="piano-advertisements"><span class="book-number">7.3</span> <em>Piano Advertisements</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/07-thurstoneScaling/pianoAdvertisements/pianoAdvertisements.jasp"><code>pianoAdvertisements.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="knight1921comparison">Knight (<a href="#ref-knight1921comparison" role="doc-biblioref">1921</a>)</span> studied individual and group judgments in a 1921 thesis, with tasks ranging from orderings the lengths of lines to ordering the intelligence of people from photographs. This example focuses on judgments of the effectiveness of different advertisements.</p>
+<section id="piano-advertisements-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="piano-advertisements-data">Data</h3>
+<p><span class="citation" data-cites="knight1921comparison">Knight (<a href="#ref-knight1921comparison" role="doc-biblioref">1921</a>)</span> [Table&nbsp;3]<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> reports the orders of 40 people who were shown 15 advertisements of the “Virtuolo Player piano." The people were asked to</p>
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;A scanned version of the table is <a href="https://osf.io/7m846">here</a>. As it turns out, the rankings provided in the table for two people are problematic. Person 16 has two entries for “4” and none for “12”, while person 32 has two entries for “14” and none for “15”. This leaves 38 people with valid available rankings.</p></div></div><blockquote class="blockquote">
+<p>“Arrange the advertisements in the order of the degree in which they would influence you to buy the product advertised. Put the one that would have the strongest influence in that direction on top, the next strongest second, etc.”</p>
+</blockquote>
+<div id="figure-pianoAdvertisementsData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_pianoAdvertisements_jags_data.png" class="img-fluid" style="width: 80%;" alt="Figure 7.7: Summary of piano advertisements data. Darker shading corresponds to more participants ranking a state in a position."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.7:</span> Summary of piano advertisements data. Darker shading corresponds to more participants ranking a state in a position.</p></div>
+<p>An objective measure of the advertisements was determined based on their commercial returns. It seems unlikely the people making the judgments were aware of these returns, so their task can be viewed as a prediction of a ground truth.</p>
+<p><a href="#figure-pianoAdvertisementsData">Figure&nbsp;7.7</a> summarizes the predictions people made. Advertisements are shown in rows and predicted rankings are shown in columns. Darker shading represents more people predicting an advertisement in a rank position. The advertisements are arranged from top to bottom according to the true commercial returns. The data show significant variability in the judgments of people. There is no clear agreement for most of the advertisements. Perhaps one eception is that the lowest-return advertisements 13, 14, and 15 are often placed near the end of people’s orders.</p>
+</section>
+<section id="piano-advertisements-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="piano-advertisements-results">Results</h3>
+<div id="figure-pianoAdvertisements" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_pianoAdvertisements_jags_posterior.png" class="img-fluid" style="width: 100%;" alt="Figure 7.8: Inferences about the position of the 15 piano advertisements in the aggregate order."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.8:</span> Inferences about the position of the 15 piano advertisements in the aggregate order.</p></div>
+<p><a href="#figure-pianoAdvertisements">Figure&nbsp;7.8</a> shows the marginal posterior distributions for the <span class="math inline">\mu_j</span> location parameters based on the Thurstone scaling model. The advertisements are arranged in terms of the true commercial returns from top to bottom. These inferences show an interesting pattern. Advertisements 1 to 9, which have the highest commercial returns, are positioned first in the aggregate order. Within this subset, however, the aggregate order does not relate systematically to the true returns. Advertisements 10 to 14, which have the lowest commercial returns, are positioned last in the aggregate order. There is meaningful ordering within this subset of advertisements, largely following the true returns.</p>
+<p>The Kendall tau distance again provides a way to quantify the accuracy of the aggregate prediction. The order provided by the posterior means of the <span class="math inline">\mu_j</span> parameters requires 16 pairwise swaps to match the true ranking in terms of commercial returns. One person was equally as accurate as the aggregate order, but the other 37 made less accurate judgments. The mean tau distance across all people is about 45.</p>
+<div id="table-piPianoAdvertisements">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;7.4:</span> Probability that each advertisement is positioned ahead of each other advertisement in the aggregate order.</caption>
+<colgroup>
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">10</th>
+<th style="text-align: center;">11</th>
+<th style="text-align: center;">12</th>
+<th style="text-align: center;">13</th>
+<th style="text-align: center;">15</th>
+<th style="text-align: center;">14</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.52</td>
+<td style="text-align: center;">0.41</td>
+<td style="text-align: center;">0.38</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.17</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: center;">0.48</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.45</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">0.26</td>
+<td style="text-align: center;">0.21</td>
+<td style="text-align: center;">0.24</td>
+<td style="text-align: center;">0.17</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: center;">0.59</td>
+<td style="text-align: center;">0.55</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.17</td>
+<td style="text-align: center;">0.17</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">9</td>
+<td style="text-align: center;">0.62</td>
+<td style="text-align: center;">0.61</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">0.21</td>
+<td style="text-align: center;">0.23</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: center;">0.78</td>
+<td style="text-align: center;">0.74</td>
+<td style="text-align: center;">0.78</td>
+<td style="text-align: center;">0.75</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.39</td>
+<td style="text-align: center;">0.47</td>
+<td style="text-align: center;">0.11</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.79</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">0.79</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.42</td>
+<td style="text-align: center;">0.49</td>
+<td style="text-align: center;">0.14</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">0.76</td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.77</td>
+<td style="text-align: center;">0.61</td>
+<td style="text-align: center;">0.58</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.55</td>
+<td style="text-align: center;">0.17</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: center;">0.87</td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">0.53</td>
+<td style="text-align: center;">0.51</td>
+<td style="text-align: center;">0.45</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">0.93</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">0.89</td>
+<td style="text-align: center;">0.86</td>
+<td style="text-align: center;">0.83</td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">0.09</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">11</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.91</td>
+<td style="text-align: center;">0.73</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.08</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">15</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.22</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.92</td>
+<td style="text-align: center;">0.78</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-piPianoAdvertisements">Table&nbsp;7.4</a> shows the probability each advertisement is positioned ahead of every other advertisement in the aggregate order. The advertisements are now arranged from top to bottom in terms of the posterior means of the <span class="math inline">\mu_j</span> parameters, following the aggregate order rather than the true commercial returns. These probabilities quantify the cluster structure observed in <a href="#figure-pianoAdvertisements">Figure&nbsp;7.8</a>. There is uncertainty about the order of each pair of advertisements in the subset of advertisements 1 to 9. There is much more certainty for the ordering of advertisements 10 to 14.</p>
+</section>
+</section>
+<section id="basketball-predictions" class="level2 page-columns page-full">
+<h2 data-anchor-id="basketball-predictions"><span class="book-number">7.4</span> <em>Basketball Predictions</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/07-thurstoneScaling/basketballPredictions/basketballPredictions.jasp"><code>basketballPredictions.jasp</code></a></p>
+</div></div><p>This example also uses data from the <span class="citation" data-cites="LeeEtAl2014WOC">Lee et al. (<a href="#ref-LeeEtAl2014WOC" role="doc-biblioref">2014</a>)</span> wisdom of the crowd study, using data from a prediction task involving teams in the US National Basketball Association’s Eastern Conference</p>
+<section id="basketball-predictions-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="basketball-predictions-data">Data</h3>
+<div id="figure-basketballPredictionsData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_basketballPredictions_jags_data.png" class="img-fluid" style="width: 80%;" alt="Figure 7.9: Summary of basketball prediction data. Darker shading corresponds to more participants ranking a state in a position."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.9:</span> Summary of basketball prediction data. Darker shading corresponds to more participants ranking a state in a position.</p></div>
+<p>The data were collected from 148 participants early in the 2010 season. Each participants was asked to predict the final standings of the 15 teams at the end of the regular season, before the playoffs. <a href="#figure-basketballPredictionsData">Figure&nbsp;7.9</a> summarizes the predictions people made. Teams are shown in rows and predicted final standings are shown in columns. Darker shading represents more participants predicted a team will finish in a position. The teams are ordered from top to bottom according to their eventual final standings. This is a ground truth that was not known at the time the predictions were made, but later become available once the regular season was completed.</p>
+<p><a href="#figure-basketballPredictionsData">Figure&nbsp;7.9</a> shows that Cleveland was often predicted to finish top of the standings, and Boston and Orlando were often predicted to finish in the top three. It also shows teams like New Jersey, Washington, Toronto, Charlotte and Milwaukee were predicted to finish bottom. In general, though, it seems clear there is no strong consensus across the predictions. Most teams are predicted to finish in most final positions by a non-negligible number of participants.</p>
+</section>
+<section id="basketball-predictions-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="basketball-predictions-results">Results</h3>
+<p><a href="#figure-basketballPredictions">Figure&nbsp;7.10</a> shows the marginal posterior distributions for the <span class="math inline">\mu_j</span> location parameters based on the Thurstone scaling model. The teams are again arranged in terms of the true final standings from top to bottom. This means that the aggregate predicted order based on the posterior means is correct to the extent they increase to the right moving down the final standings. Visually, <a href="#figure-basketballPredictions">Figure&nbsp;7.10</a> shows that this generally happens, but there are many misorderings. For example, the aggregate prediction for the top four is Cleveland, Boston, Orlando, and Miami. These teams finished first, fourth, second, and fifth, respectively, which identifies many of the top teams, but does not perfectly predict their final standings.</p>
+<div id="figure-basketballPredictions" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_basketballPredictions_jags_posterior.png" class="img-fluid" style="width: 100%;" alt="Figure 7.10: Inferences about the location of the NBA teams in the aggregate prediction of final standings."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.10:</span> Inferences about the location of the NBA teams in the aggregate prediction of final standings.</p></div>
+<p>The Kendall tau distance again provides a way to quantify the accuracy of the aggregate prediction. The order provided by the posterior means of the <span class="math inline">\mu_j</span> parameters requires 21 pairwise swaps to match the true final standings. The predictions of 10 participants were closer to the truth, but the other 138 made less accurate predictions. The mean tau distance across all people is about 46.</p>
+<div id="table-piBasketballPredictions">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;7.5:</span> Probability that each NBA team is predicted to finish above each other team by the aggregate order.</caption>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+<col style="width: 5%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">Cle</th>
+<th style="text-align: center;">Bos</th>
+<th style="text-align: center;">Orl</th>
+<th style="text-align: center;">Mia</th>
+<th style="text-align: center;">Chi</th>
+<th style="text-align: center;">Atl</th>
+<th style="text-align: center;">Det</th>
+<th style="text-align: center;">Cha</th>
+<th style="text-align: center;">Phi</th>
+<th style="text-align: center;">Tor</th>
+<th style="text-align: center;">New</th>
+<th style="text-align: center;">Ind</th>
+<th style="text-align: center;">Was</th>
+<th style="text-align: center;">Mil</th>
+<th style="text-align: center;">New</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">Cleveland</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Boston</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Orlando</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Miami</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Chicago</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.49</td>
+<td style="text-align: center;">0.21</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Atlanta</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.51</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Detroit</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.79</td>
+<td style="text-align: center;">0.67</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.14</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Charlotte</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.86</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.21</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.07</td>
+<td style="text-align: center;">0.04</td>
+<td style="text-align: center;">0.02</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Philadelphia</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.79</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.22</td>
+<td style="text-align: center;">0.19</td>
+<td style="text-align: center;">0.10</td>
+<td style="text-align: center;">0.06</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Toronto</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.93</td>
+<td style="text-align: center;">0.78</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.51</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.15</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">New York</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.93</td>
+<td style="text-align: center;">0.81</td>
+<td style="text-align: center;">0.49</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.29</td>
+<td style="text-align: center;">0.18</td>
+<td style="text-align: center;">0.05</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Indiana</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">0.90</td>
+<td style="text-align: center;">0.73</td>
+<td style="text-align: center;">0.71</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.27</td>
+<td style="text-align: center;">0.12</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">Washington</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">0.94</td>
+<td style="text-align: center;">0.85</td>
+<td style="text-align: center;">0.82</td>
+<td style="text-align: center;">0.73</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.37</td>
+<td style="text-align: center;">0.01</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">Milwaukee</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">0.88</td>
+<td style="text-align: center;">0.63</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.05</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">New Jersey</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.95</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-piBasketballPredictions">Table&nbsp;7.5</a> shows the probability each team is predicted to finish ahead of every other team by the inferred group ordering. The teams are now arranged from top to bottom in terms of the posterior means of the <span class="math inline">\mu_j</span> parameters, following the aggregate prediction rather than the final standings.</p>
+<p>Once again, for the reasons explained in <a href="#us-states-results-inferred-representation">Chapter&nbsp;7.2</a>, the probabilities in <a href="#table-piBasketballPredictions">Table&nbsp;7.5</a> show that there is much more certainty than the overlap of the marginal posterior distributions of the <span class="math inline">\mu_j</span> parameters in <a href="#figure-basketballPredictions">Figure&nbsp;7.10</a> suggests. There are, however, parts of the aggregate prediction that are uncertain. For example, there is only a 51% probability Atlanta is predicted to finish ahead of Chicago.</p>
+</section>
+</section>
+<section id="star-wars" class="level2 page-columns page-full">
+<h2 data-anchor-id="star-wars"><span class="book-number">7.5</span> <em>Star Wars</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/07-thurstoneScaling/starWars/starWars.jasp"><code>starWars.jasp</code></a></p>
+</div></div><p>This <a href="https://www.kaggle.com/datasets/samaxtech/star-wars-survey-data/data">Kaggle data repository</a> involves a survey of fans of the Star Wars movie franchise. One of the questions asks people to provide a preference order for the first six movies in the franchise. This example is one in which there is no ground truth, since it involves subjective movie preferences. The aggregate order can be thought of as a fan consensus opinion.</p>
+<section id="star-wars-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="star-wars-data">Data</h3>
+<p>The available data involve the order provided by 834 fans for the six movies: “A New Hope”, “The Empire Strikes Back,” “The Return of the Jedi,” “The Phantom Menace,” “The Attack of the Clones,” and “The Revenge of the Sith.” We use just the subset of the preferences provided by the first 50 fans in the overall repository.</p>
+<div id="figure-starWarsData" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_starWars_jags_data.png" class="img-fluid" style="width: 75%;" alt="Figure 7.11: Summary of Star Wars data. Darker shading corresponds to more participants ranking a movie in a position."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.11:</span> Summary of Star Wars data. Darker shading corresponds to more participants ranking a movie in a position.</p></div>
+<p><a href="#figure-starWarsData">Figure&nbsp;7.11</a> summarizes the orders people provided. Movies are shown in rows and preference rankings are shown in columns. Darker shading represents more people placing a movie in a position within their order. The movies are arranged from top to bottom in the same way as the original data set, which follows the chronology of the Star Wars universe. The data show significant variability in people’s preferences. There is no clear agreement for most of the movies, although “The Phantom Menace,” is often placed last and “The Empire Strikes Back” is often placed first. There is some suggestion of a two-cluster structure, with the first three movies generally being placed lower than the last three movies.</p>
+</section>
+<section id="star-wars-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="star-wars-results">Results</h3>
+<div id="figure-starWars" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/thurstoneScaling_1_starWars_jags_posterior.png" class="img-fluid" style="width: 100%;" alt="Figure 7.12: Inferences about the location of the six Star Wars movies in the aggregate ranking."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;7.12:</span> Inferences about the location of the six Star Wars movies in the aggregate ranking.</p></div>
+<p><a href="#figure-starWars">Figure&nbsp;7.12</a> shows the marginal posterior distributions for the <span class="math inline">\mu_j</span> location parameters based on the Thurstone scaling model. The movies continue to be arranged in terms of the Star Wars chronology. These results show the two-cluster structure suggested by <a href="#figure-starWarsData">Figure&nbsp;7.11</a>. It also seems clear that “The Empire Strikes Back” is the consensus favorite movie, followed by “A New Hope” and “The Return of the Jedi.” There is no way of assessing the accuracy of this aggregate order, since it constitutes a consensus fan preference and does not have an objective ground truth.</p>
+<p><a href="#table-piStarWars">Table&nbsp;7.6</a> shows the probability that each movie is placed ahead of every other movie in the aggregate order. The movies are now arranged from top to bottom in terms of the posterior means of the <span class="math inline">\mu_j</span> parameters, following the consensus order inferred by the Thurstone scaling model. The probabilities in <a href="#table-piStarWars">Table&nbsp;7.6</a> make clear that there is considerable certainty in the consensus order. The least certain components of the aggregate order are 97% certain. These small uncertainties could involve swapping “A New Hope” with “The Return of the Jedi” or “The Attack of the Clones” with ’“The Phantom Menace.”</p>
+<div id="table-piStarWars">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;7.6:</span> Probability that each Star Wars movie is placed ahead of each other movie in the aggregate order.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">empire</th>
+<th style="text-align: center;">hope</th>
+<th style="text-align: center;">jedi</th>
+<th style="text-align: center;">sith</th>
+<th style="text-align: center;">clones</th>
+<th style="text-align: center;">menace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">empire strikes back</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">new hope</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.03</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">return of jedi</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">revenge of sith</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.01</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">attack of the clones</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">0.03</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">phantome menace</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">1.00</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">7.6</span> Formal Details</h2>
+<section id="formal-details-thurstone-scaling-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-thurstone-scaling-model"><span class="book-number">7.6.1</span> Thurstone scaling model</h3>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/pottsPoint.jpg" class="img-fluid" alt=""></p>
+</div></div><section id="formal-details-thurstone-scaling-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-thurstone-scaling-model-priors">Priors</h4>
+<p>The first set of parameters of the Thurstone scaling model are the item location parameters <span class="math inline">\mu_j</span> for the <span class="math inline">j</span>th item, indicating their true position on an assumed underlying single dimension. These are given a uniform prior distribution over a wide range <span class="math display">
+\mu_j\sim\operatorname{uniform}\bigl(-50,50\bigr). \tag{7.1}
+</span> A constraint is also imposed on the <span class="math inline">\mu_j</span> parameters, to control for location invariance. The issue is that if all of the <span class="math inline">\mu_j</span> parameters are shifted by some additive constant, the behavior of the model is identical. Imagine the distributions in <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a> all moving to the right. This clearly does not change the probabilities of mental samples being greater or lesser than each other, and so the probabilities of the different possible orderings are unchanged. When models systematically make identical predictions for different parameter values in this sort of way, the model is called non-identifiable. It prevents meaningful inference for the <span class="math inline">\mu_j</span> parameters, because there are infinitely many possibilities equally consistent with the observed data.</p>
+<p>To overcome this identifiability problem, the <span class="math inline">\mu_j</span> parameters are constrained to have an arithmetic mean of zero, so that <span class="math display">
+\sum_j \mu_j =0. \tag{7.2}
+</span> This constraint is sometimes called “zero centering.” It prevents the <span class="math inline">\mu_j</span> parameters from being able to move to the left or right, and makes the model identifiable with respect to this translation.</p>
+<p>The second set of parameters in the Thurstone scaling model is the expertise parameters <span class="math inline">\sigma_i</span> for the <span class="math inline">i</span>th person, indicating how accurately they represent information about each stimulus. These are given a uniform prior distribution over the unit interval <span class="math display">
+\sigma_i\sim\operatorname{uniform}\bigl(0,1\bigr). \tag{7.3}
+</span> A constraint is also imposed on the <span class="math inline">\sigma_i</span> parameters, to control for scale invariance. The issue is that if all the <span class="math inline">\sigma_i</span> parameters were multiplied by the same constant, the behavior of the model could be made identical with a compensating adjustment in the <span class="math inline">\mu_j</span> location parameters. Imagine all of the standard deviations being doubled, so that the distributions overlapped more, but then all of their means being stretched left and right, so that the original pattern of overlap is recovered. This could be done even with the zero centering constrain on the <span class="math inline">\mu_j</span>. This lack of scale invariance also makes the model non-identifiable.</p>
+<p>To overcome this, the <span class="math inline">\sigma_i</span> parameters are constrained to have an arithmetic mean of one, so that <span class="math display">
+\dfrac{1}{m}\sum_i \sigma_i =1, \tag{7.4}
+</span> where <span class="math inline">m</span> is the number of people. This constraint is sometimes called “unit scaling.”</p>
+</section>
+<section id="formal-details-thurstone-scaling-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-thurstone-scaling-model-likelihood">Likelihood</h4>
+<p>The decision process assumes that person <span class="math inline">i</span> takes a mental sample <span class="math inline">x_{ij}</span> for each of the <span class="math inline">j=1,2,\ldots,n</span> items. The mental sample is drawn from a Gaussian distribution centered on the true location of the item, with a standard deviation determined by their expertise, so that <span class="math display">
+x_{ij}\sim\operatorname{Gaussian}\bigl(\mu_j, \dfrac{1}{\sigma^2_i}\bigr). \tag{7.5}
+</span> The order of the mental samples then determines the order <span class="math inline">\bm y_i</span> that the person produces <span class="math display">
+\bm y_i\sim\operatorname{rank}\big(\bm x_i\bigr). \tag{7.6}
+</span></p>
+</section>
+</section>
+</section>
+<section id="jasp-implementation" class="level2 page-columns page-full">
+<h2 data-anchor-id="jasp-implementation"><span class="book-number">7.7</span> JASP implementation</h2>
+<p>The JAGS code for the Thurstone scaling model is shown below. The <code>data</code> block organizes the ranking data into a <code>person</code> by <code>item</code> matrix <code>y</code>. The zero centering and unit scaling of the <code>mu</code> and <code>sigma</code> parameters are achieved using temporary variables. The mental samples in <code>x</code> are samples from the appropriate Gaussian distribution.</p>
+<p>The most interesting feature is the use of the <code>dinterval</code> distribution to impose the censored ordering implied by the ranking data on line 23. The statement <code>y[i, j]</code><span class="math inline">\sim</span><code>dinterval(x[i, j], sort(x[i, ]))</code> can be interpreted as “the mental sample person <span class="math inline">i</span> has for item <span class="math inline">j</span> must fall in the position among their ordered mental samples specified by where they ranked it.” For example, with reference to <a href="#figure-thurstoneAssumptions">Figure&nbsp;7.2</a>, it requires that the mental sample individual&nbsp;2 has for the gray item <code>x[2,4]</code> is in position <code>y[2,4]=3</code> among the sorted ascending of all of their mental samples <code>x[2,1]</code>, <code>x[2,2]</code>, <code>x[2,3]</code>, and <code>x[2,4]</code>.</p>
+<p>The final part of the code calculates the probabilities <span class="math inline">\pi_{jk} = p\left(\mu_j &lt; \mu_k\right)</span> in the matrix <code>pi</code>. Because smaller values on the dimension correspond to items at the beginning of the ordered list, this is a measure of the probability that item <span class="math inline">j</span> is placed before the item <span class="math inline">k</span>. These probabilities are useful for understanding how confident the inferences are about the ordering of the items.</p>
+<pre class="jags"><code># Thurstone scaling
+data{
+  nIndividuals = max(individual)
+  nItems = max(item)
+  for (idx in 1:length(individual)){
+    y[individual[idx], item[idx]] = rnkd[idx]-1
+  }
+}
+model{
+  # Latent truth
+  for (j in 1:nItems){
+    muTmp[j] ~ dunif(-50, 50)
+    mu[j] = muTmp[j] - mean(muTmp)
+  } 
+  # Expertise
+  for (i in 1:nIndividuals){
+    sigmaTmp[i] ~ dunif(0, 1)
+    sigma[i] = sigmaTmp[i]/mean(sigmaTmp)
+  }
+  # Data
+  for (i in 1:nIndividuals){
+    for (j in 1:nItems){
+      x[i, j] ~ dnorm(mu[j], 1/sigma[i]^2)
+      y[i, j] ~ dinterval(x[i, j], sort(x[i, ]))
+    }
+  }
+  # Probability comparisons
+  for (j in 1:nItems){
+    for (k in 1:nItems){
+      pi[j, k] = step(mu[k] - mu[j])
+    }
+  }
+}</code></pre>
+
+
+
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/knee2groin.png" class="img-fluid" alt=""></p>
+</div></div></section>
+
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-kendall1938new" class="csl-entry" role="listitem">
+Kendall, M. 1938. <span>“A New Measure of Rank Correlation.”</span> <em>Biometrika</em> 30: 81–89.
+</div>
+<div id="ref-knight1921comparison" class="csl-entry" role="listitem">
+Knight, Hazel Carolyn. 1921. <span>“A Comparison of the Reliability of Group and Individual Judgments.”</span> PhD thesis, Columbia University.
+</div>
+<div id="ref-LeeEtAl2014WOC" class="csl-entry" role="listitem">
+Lee, M D, M Steyvers, and B J Miller. 2014. <span>“A Cognitive Model for Aggregating People’s Rankings.”</span> <em><span>PLoS ONE</span></em> 9: 1–9.
+</div>
+<div id="ref-surowiecki2004wisdom" class="csl-entry" role="listitem">
+Surowiecki, J. 2004. <em>The Wisdom of Crowds</em>. Random House.
+</div>
+<div id="ref-thurstone1927law" class="csl-entry" role="listitem">
+Thurstone, L L. 1927. <span>“A Law of Comparative Judgement.”</span> <em>Psychological Review</em> 34: 273–86.
+</div>
+<div id="ref-thurstone1927method" class="csl-entry" role="listitem">
+Thurstone, Louis L. 1927. <span>“The Method of Paired Comparisons for Social Values.”</span> <em>The Journal of Abnormal and Social Psychology</em> 21: 384–400.
+</div>
+<div id="ref-vanDoorn2021using" class="csl-entry" role="listitem">
+<span class="nocase">van Doorn, J, H A Westfall, and M D Lee</span>. 2021. <span>“Using the Weighted <span>K</span>endall’s Distance to Analyze Rank Data in Psychology.”</span> <em>The Quantitative Methods for Psychology</em> 17: 15-4-165. <a href="https://doi.org/10.31234/osf.io/5juh3">https://doi.org/10.31234/osf.io/5juh3</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

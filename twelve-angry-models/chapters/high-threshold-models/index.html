@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3 High Threshold Models – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#high-threshold-models" id="toc-high-threshold-models" class="nav-link active" data-scroll-target="#high-threshold-models"><span class="book-number">3.1</span> High Threshold Models</a>
+  <ul class="collapse">
+  <li><a href="#high-threshold-models-models" id="toc-high-threshold-models-models" class="nav-link" data-scroll-target="#high-threshold-models-models"><span class="book-number">3.1.1</span> Models</a></li>
+  <li><a href="#high-threshold-models-mechanics" id="toc-high-threshold-models-mechanics" class="nav-link" data-scroll-target="#high-threshold-models-mechanics"><span class="book-number">3.1.2</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#head-injury" id="toc-head-injury" class="nav-link" data-scroll-target="#head-injury"><span class="book-number">3.2</span> <em>Head Injury</em></a>
+  <ul class="collapse">
+  <li><a href="#head-injury-data" id="toc-head-injury-data" class="nav-link" data-scroll-target="#head-injury-data">Data</a></li>
+  <li><a href="#head-injury-results" id="toc-head-injury-results" class="nav-link" data-scroll-target="#head-injury-results">Results</a></li>
+  </ul></li>
+  <li><a href="#citizen-frogs" id="toc-citizen-frogs" class="nav-link" data-scroll-target="#citizen-frogs"><span class="book-number">3.3</span> <em>Citizen Frogs</em></a>
+  <ul class="collapse">
+  <li><a href="#citizen-frogs-data" id="toc-citizen-frogs-data" class="nav-link" data-scroll-target="#citizen-frogs-data">Data</a></li>
+  <li><a href="#citizen-frogs-results" id="toc-citizen-frogs-results" class="nav-link" data-scroll-target="#citizen-frogs-results">Results</a></li>
+  </ul></li>
+  <li><a href="#pilot-landing" id="toc-pilot-landing" class="nav-link" data-scroll-target="#pilot-landing"><span class="book-number">3.4</span> <em>Pilot Landing</em></a>
+  <ul class="collapse">
+  <li><a href="#pilot-landing-data" id="toc-pilot-landing-data" class="nav-link" data-scroll-target="#pilot-landing-data">Data</a></li>
+  <li><a href="#pilot-landing-results" id="toc-pilot-landing-results" class="nav-link" data-scroll-target="#pilot-landing-results">Results</a></li>
+  </ul></li>
+  <li><a href="#hierarchical-high-threshold-models" id="toc-hierarchical-high-threshold-models" class="nav-link" data-scroll-target="#hierarchical-high-threshold-models"><span class="book-number">3.5</span> Hierarchical High Threshold Models</a>
+  <ul class="collapse">
+  <li><a href="#hierarchical-high-threshold-models-motivation" id="toc-hierarchical-high-threshold-models-motivation" class="nav-link" data-scroll-target="#hierarchical-high-threshold-models-motivation"><span class="book-number">3.5.1</span> Motivation</a></li>
+  <li><a href="#hierarchical-high-threshold-models-model" id="toc-hierarchical-high-threshold-models-model" class="nav-link" data-scroll-target="#hierarchical-high-threshold-models-model"><span class="book-number">3.5.2</span> Model</a></li>
+  <li><a href="#hierarchical-high-threshold-models-mechanics" id="toc-hierarchical-high-threshold-models-mechanics" class="nav-link" data-scroll-target="#hierarchical-high-threshold-models-mechanics"><span class="book-number">3.5.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#amyloid-memory" id="toc-amyloid-memory" class="nav-link" data-scroll-target="#amyloid-memory"><span class="book-number">3.6</span> <em>Amyloid Memory</em></a>
+  <ul class="collapse">
+  <li><a href="#amyloid-memory-data" id="toc-amyloid-memory-data" class="nav-link" data-scroll-target="#amyloid-memory-data">Data</a></li>
+  <li><a href="#amyloid-memory-results" id="toc-amyloid-memory-results" class="nav-link" data-scroll-target="#amyloid-memory-results">Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">3.7</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-one-and-two-high-threshold-models" id="toc-formal-details-one-and-two-high-threshold-models" class="nav-link" data-scroll-target="#formal-details-one-and-two-high-threshold-models"><span class="book-number">3.7.1</span> One and two high threshold models</a></li>
+  <li><a href="#formal-details-hierarchical-one-and-two-high-threshold-models" id="toc-formal-details-hierarchical-one-and-two-high-threshold-models" class="nav-link" data-scroll-target="#formal-details-hierarchical-one-and-two-high-threshold-models"><span class="book-number">3.7.2</span> Hierarchical one and two high threshold models</a></li>
+  </ul></li>
+  <li><a href="#jasp-implementation" id="toc-jasp-implementation" class="nav-link" data-scroll-target="#jasp-implementation"><span class="book-number">3.8</span> JASP implementation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">3 High Threshold Models</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="high-threshold-models" class="level2 page-columns page-full">
+<h2 data-anchor-id="high-threshold-models"><span class="book-number">3.1</span> High Threshold Models</h2>
+<p>High threshold models address the same problem as signal detection theory: deciding whether or not there is a “signal” or “target” present in the environment. <a href="../../chapters/two-choice-signal-detection/index.html#the-two-choice-signal-detection-model-motivation">Chapter&nbsp;2.1.1</a> provides motivating examples of signal detection problems. As a reminder, <a href="#table-sdtRepeat">Table&nbsp;3.1</a> summarizes the four possible outcomes in a signal detection task. If the decision is that there is a signal when there really is one, the decision is called a <em>hit</em>. If the decision is that there is a signal when there really is not, the decision is called a <em>false alarm</em>. If the decision is that there is no signal when there really is one, the decision is called a <em>miss</em>. If the decision is that there is not a signal and there really is not, the decision is called a <em>correct rejection</em>.</p>
+<div id="table-sdtRepeat">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;3.1:</span> The four outcomes in a signal detection task.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: right;"></th>
+<th style="text-align: center;">really signal</th>
+<th style="text-align: center;">really noise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">detect signal</td>
+<td style="text-align: center;">hit</td>
+<td style="text-align: center;">false alarm</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">detect no signal</td>
+<td style="text-align: center;">miss</td>
+<td style="text-align: center;">correct rejection</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>High threshold models make different cognitive assumptions from signal detection theory. The key difference is that high threshold models do not assume that the representation of stimuli occurs on a uni-dimensional latent “stimulus strength” continuum. Instead, high threshold models characterize the decision making as the culmination of a series of probabilistic cognitive processes. This series takes the form of a decision tree, in which a series of latent cognitive choices eventually lead to an observable behavioral outcome.</p>
+<p>The fact that both high threshold models and signal detection theory models provide an account of the same cognitive capability raises the question of the relationship between the two. One perspective is that they can be viewed as competitors. Each makes predictions about the same hit, false alarm, miss, and correct rejection counts, but their predictions are based on different psychological assumptions. It seems reasonable to ask which model makes the better assumptions. This can be assessed by methods for model selection that compare their ability to predict observed data.</p>
+<div id="figure-modelsReality" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/modelsReality.png" class="img-fluid" style="width: 100%;" alt="Figure 3.1: Different cognitive models as alternative ways of understanding the same reality."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.1:</span> Different cognitive models as alternative ways of understanding the same reality.</p></div>
+<p>Another perspective is that the models provide different, potentially complementary, and potentially useful ways of analyzing the data. This perspective is depicted in <a href="#figure-modelsReality">Figure&nbsp;3.1</a>, through the metaphor of models as virtual reality glasses that provide a window onto the observed behavior. From this perspective, the challenge is not to identify the correct model. Rather, the challenge is to combine the insights of both models to describe, explain, and predict the psychological phenomena of interest.</p>
+<p>Both perspectives are valid and important. But, the models and methods considered in this book are best suited to the second perspective. Methodologically, the focus is on inferring parameters rather than comparing models. The assumption is that the models are already well established theoretically and empirically, and have the potential to be useful. Posterior predictive checking provides a basic measure of reassurance that the models can describe whatever data are being analyzed. If the standard of descriptive adequacy met, the goal is to use the inferences about parameters to understand the observed behavior through the psychological window provided by the model.</p>
+<section id="high-threshold-models-models" class="level3 page-columns page-full">
+<h3 data-anchor-id="high-threshold-models-models"><span class="book-number">3.1.1</span> Models</h3>
+<p>High threshold models are a prominent example of a more general class of cognitive models known as multinomial processing trees <span class="citation" data-cites="batchelder1999theoretical">(<a href="#ref-batchelder1999theoretical" role="doc-biblioref">Batchelder and Riefer 1999</a>)</span>. Multinomial processing trees are well suited to modeling categorical data, in which observed behavior is distributed across a small set of discrete alternatives. The multinomial processing trees framework has been used to develop models in areas including memory, decision making, and social psychology <span class="citation" data-cites="erdfelder2009multinomial">(<a href="#ref-erdfelder2009multinomial" role="doc-biblioref">Erdfelder et al. 2009</a>)</span>.</p>
+<p>There are two different high threshold models widely used as cognitive models of signal detection: the one high threshold model and the two high threshold model. Other names are used in the literature: the two high threshold model is also called the “double high threshold” model or the “high low” threshold model. All of these names—indeed, just the use of the word “threshold”—have the unfortunate connotation of referencing a stimulus dimension along which a decision threshold is imposed, in direct conflict with the defining difference with signal detection theory. A better name might be “discrete detection model,” but we will use the standard “one high threshold” and “two high threshold” names.</p>
+<section id="high-threshold-models-models-one-high-threshold-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="high-threshold-models-models-one-high-threshold-model">One High Threshold model</h4>
+<p>As is shown in <a href="#figure-oneHighTree">Figure&nbsp;3.2</a>, the one high threshold model consists of two decision trees. The left tree corresponds to the situation in which a signal is present. There is a probability <span class="math inline">\alpha</span> that the decision maker detects the signal. If this happens, they will respond that there is a signal, resulting in an observed hit. If they do not detect a signal, which happens with probability <span class="math inline">1-\alpha</span>, they will produce a response by guessing. Their guesses may be biased, so there is a probability <span class="math inline">\beta</span> of a signal response, also leading to a hit, and a probability <span class="math inline">1-\beta</span> of a no-signal response, leading to a miss.</p>
+<div id="figure-oneHighTree" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/oneHighTree.png" class="img-fluid" style="width: 100%;" alt="Figure 3.2: Multinomial processing tree for the one high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.2:</span> Multinomial processing tree for the one high threshold model.</p></div>
+<p>The right tree corresponds to the situation in which the signal is absent. In this case there is no signal to detect, so responding follows the same guessing process. This means that with probability <span class="math inline">\beta</span> a signal response will lead to a false alarm, but with probability <span class="math inline">1-\beta</span> a no-signal response will lead to a correct rejection.</p>
+<p>The model has two parameters. The <span class="math inline">\alpha</span> parameter can be interpreted as the probability that a present signal is detected. The <span class="math inline">\beta</span> parameter can be interpreted as a guessing bias; it is the probability of guessing that there is a signal if none is detected. Notice that there are two situations in which guessing is needed. One is if a present signal is not detected, and the other is if there is no signal to detect.</p>
+<p>The trees in <a href="#figure-oneHighTree">Figure&nbsp;3.2</a> define the probability of hits, misses, false alarms, and correct rejections. For example, the probability of a hit is <span class="math inline">\alpha+\left(1-\alpha\right)</span>, which is the probability that either a present signal is detected, or it was not detected but nonetheless guessed to be present.</p>
+</section>
+<section id="high-threshold-models-models-two-high-threshold-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="high-threshold-models-models-two-high-threshold-model">Two High Threshold model</h4>
+<p>The two high threshold model makes the additional assumption that there is some probability of detecting that a signal is absent. In some signal detection situations this can be a difficult assumption to justify and interpret. For “needle in a haystack” tasks, like finding treasure on a beach, or deciding whether you have ever seen a person before, it seems hard to be certain of absence without something like an impractical exhaustive search. In other situations, such as knowing a painting is not a forgery, or knowing a word was not on a short study list, detecting absence seems more plausible. There may be simple ways to gather direct evidence for the absence of the signal.</p>
+<div id="figure-twoHighTree" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/twoHighTree.png" class="img-fluid" style="width: 100%;" alt="Figure 3.3: Multinomial processing tree for the two high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.3:</span> Multinomial processing tree for the two high threshold model.</p></div>
+<p><a href="#figure-twoHighTree">Figure&nbsp;3.3</a> shows the decision trees for the two high threshold model. The left tree corresponds to the situation in which a signal is present, and is identical to the corresponding tree for the one high threshold model. The impact of the new assumption occurs in the tree on the right, corresponding to the situation in which signal is absent. There is a probability <span class="math inline">\alpha</span> this absence will be detected, leading to a correct rejection. Otherwise, with probability <span class="math inline">1-\alpha</span>, the guessing process occurs, leading to a false alarm or a hit.</p>
+<p>Note that the two high threshold model assumes that detecting the presence of a signal and detecting the absence of a signal occur with the same probability <span class="math inline">\alpha</span>. This assumption seems psychologically implausible in many situations, but is required for model identifiability. If different probabilities were allowed for the two types of detection, counts of hits, misses, false alarms, and correct rejection would generally not provide enough information to make useful inferences.</p>
+<div id="figure-highThresholdModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/highThresholdModel.png" class="img-fluid" style="width: 100%;" alt="Figure 3.4: The structure of high threshold models."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.4:</span> The structure of high threshold models.</p></div>
+<p><a href="#figure-highThresholdModel">Figure&nbsp;3.4</a> summarizes the structure of both the one and two high threshold models, showing how they relate latent parameters to observed data.</p>
+</section>
+</section>
+<section id="high-threshold-models-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="high-threshold-models-mechanics"><span class="book-number">3.1.2</span> Mechanics</h3>
+<p><a href="#table-highThresholdJASP">Table&nbsp;3.2</a> details the meaning of the parameters and variables in the high threshold models, their name in the model as shown in <a href="#figure-highThresholdModel">Figure&nbsp;3.4</a>, and their name in JASP.</p>
+<div id="table-highThresholdJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;3.2:</span> The meaning of the observed variables and latent parameters in the high threshold models, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">detection probability</td>
+<td style="text-align: center;"><span class="math inline">\alpha</span></td>
+<td style="text-align: left;"><code>alpha</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">guessing bias</td>
+<td style="text-align: center;"><span class="math inline">\beta</span></td>
+<td style="text-align: left;"><code>beta</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">hit count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hit</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">false alarm count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>fa</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">miss count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{m}}</span></td>
+<td style="text-align: left;"><code>miss</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">correct rejection count</td>
+<td style="text-align: center;"><span class="math inline">k^{\mathrm{c}}</span></td>
+<td style="text-align: left;"><code>cr</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;"><span class="rule-above"></span>predicted hit count</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hitPrd</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">predicted false alarm count</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>faPrd</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of signal observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{s}}</span></td>
+<td style="text-align: left;"><code>nPrdSig</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of noise observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{n}}</span></td>
+<td style="text-align: left;"><code>nPrdNoi</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="high-threshold-models-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="high-threshold-models-mechanics-input-data">Input data</h4>
+<p>For each individual, the one and two high threshold models require as input the hit, false alarm, miss, and correct rejection counts, as well as the number of signal and noise trials on which the posterior predictive analysis is based.</p>
+<p>In a situation with multiple individuals, these data should be provided on a separate row for each individual. <a href="#table-highThresholdData">Table&nbsp;3.3</a> shows the general data format using the data from the <em>Head Injury</em> example, which has four individual experimental conditions.</p>
+<div id="table-highThresholdData" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;3.3:</span> Data format for high threshold model analysis.</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> hit</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> fa</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> miss</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> cr</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdSig</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdNoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="high-threshold-models-mechanics-output-inferences" class="level4 page-columns page-full">
+<h4 data-anchor-id="high-threshold-models-mechanics-output-inferences">Output inferences</h4>
+<p>The JASP implementation provides threee analyses:</p>
+<ul>
+<li><p><strong>detection probability and guessing bias posteriors</strong>: marginal posteriors for the detection probabilities <span class="math inline">\alpha</span> and the guessing bias <span class="math inline">\beta</span> for each individual</p></li>
+<li><p><strong>joint posterior of detection and guessing bias</strong>: the joint posteriors for the detection probabilities <span class="math inline">\alpha</span> and the guessing bias <span class="math inline">beta</span> for each individual</p></li>
+<li><p><strong>hit and false alarm count posterior predictions</strong>: the posterior predictive distribution of the hit count <span class="math inline">\hat{k}^{\mathrm{h}}</span> and false alarm count <span class="math inline">\hat{k}^{\mathrm{f}}</span> for each individual from <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal observations and <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise observations</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="head-injury" class="level2 page-columns page-full">
+<h2 data-anchor-id="head-injury"><span class="book-number">3.2</span> <em>Head Injury</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/03-highThreshold/headInjury/headInjuryOHT.jasp"><code>headInjuryOHT.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/03-highThreshold/headInjury/headInjuryTHT.jasp"><code>headInjuryTHT.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="hannay1979impaired">Hannay et al. (<a href="#ref-hannay1979impaired" role="doc-biblioref">1979</a>)</span> studied changes in recognition memory caused by different grades of concussive head injuries. This example applies both of the high threshold models to the recognition memory performance for a healthy group and three injured groups.</p>
+<section id="head-injury-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="head-injury-data">Data</h3>
+<p>In the recognition memory task that <span class="citation" data-cites="hannay1979impaired">Hannay et al. (<a href="#ref-hannay1979impaired" role="doc-biblioref">1979</a>)</span> used, each participant first studied 20 drawings. They then saw five blocks, each with 20 drawings, eight of which were old ones from the study block. The other 12 drawings were new ones. The participant was asked whether each drawing was “old” or “new”. Over all of the blocks, the recognition memory experiment involved 100 trials, with 40 old (signal) drawings and 60 new (noise) drawings.</p>
+<p>&nbsp;</p>
+<div id="table-headInjuryData">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;3.4:</span> Head injury data.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+truth
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+healthy
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+grade 1
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+grade 2
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+grade 3
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+decision
+</td>
+<td style="text-align: center;">
+old
+</td>
+<td style="text-align: center;">
+new
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+old
+</td>
+<td style="text-align: center;">
+new
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+old
+</td>
+<td style="text-align: center;">
+new
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+old
+</td>
+<td style="text-align: center;">
+new
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+old
+</td>
+<td style="text-align: center;">
+39
+</td>
+<td style="text-align: center;">
+6
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+39
+</td>
+<td style="text-align: center;">
+6
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+38
+</td>
+<td style="text-align: center;">
+14
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+37
+</td>
+<td style="text-align: center;">
+14
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+new
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+54
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+54
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+46
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+46
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>One group contains healthy controls. The other groups contain concussive head injury patients, divided into three worsening grades of severity. <a href="#table-headInjuryData">Table&nbsp;3.4</a> shows the results for the median participant in each group <span class="citation" data-cites="hannay1979impaired">Hannay et al. (<a href="#ref-hannay1979impaired" role="doc-biblioref">1979</a>, Table&nbsp;II)</span>.</p>
+<p>A couple of observations about the data are worthwhile. The performance of the healthy and grade&nbsp;1 injured partipants is identical. The grade&nbsp;2 and grade&nbsp;3 injured participants have worse performance, with more misses and false alarms, but are very similar to each other. The only difference is that the grade&nbsp;3 median participant has one more miss and one fewer hit than the grade&nbsp;2 participant.</p>
+</section>
+<section id="head-injury-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="head-injury-results">Results</h3>
+<section id="head-injury-results-one-high-threshold-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="head-injury-results-one-high-threshold-model">One high threshold model</h4>
+<p><a href="#figure-headInjuryOHT">Figure&nbsp;3.5</a> shows the joint and marginal posteriors for the detection probability <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> based on the one high threshold model.</p>
+<div id="figure-headInjuryOHT" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/oneHighThreshold_1_headInjury_joint.png" class="img-fluid" style="width: 100%;" alt="Figure 3.5: The joint and marginal posterior distributions of the detection probabilities alpha and guessing bias beta for the head injury data based on the one high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.5:</span> The joint and marginal posterior distributions of the detection probabilities <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> for the head injury data based on the one high threshold model.</p></div>
+<p>All four groups are inferred to have high detection probabilities, corresponding to high probabilities of remembering studied drawing. This is consistent with the high hit counts in the behavioral data. The probability of guessing that a drawing was studied when it was not remembered is around 10% to 20%. This is consistent with the relatively low false alarm counts relative to correct rejections in the behavioral data.</p>
+<p>As also expected from the behavioral data, the groups divide into two clusters: the healthy and grade 1 groups are the same, and the grade 2 and grade 3 groups are very similar. The healthy and grade 1 groups are inferred to be likely to remember drawings better. They are also inferred to be less likely to guess that a drawing that is not remembered was on the study list.</p>
+</section>
+<section id="head-injury-results-two-high-threshold-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="head-injury-results-two-high-threshold-model">Two high threshold model</h4>
+<p><a href="#figure-headInjuryTHT">Figure&nbsp;3.6</a> shows the joint and marginal posteriors for the detection probability <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> based on the two high threshold model.</p>
+<div id="figure-headInjuryTHT" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/twoHighThreshold_1_headInjury_joint.png" class="img-fluid" style="width: 100%;" alt="Figure 3.6: The joint and marginal posterior distributions of the detection probabilities alpha and guessing bias beta for the head injury data based on the two high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.6:</span> The joint and marginal posterior distributions of the detection probabilities <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> for the head injury data based on the two high threshold model.</p></div>
+<p>Once again, all four groups are inferred to have high detection probabilities for studied drawings, and the healthy and grade 1 groups are higher than the grade 2 and grade 3 groups. This is qualitatively the same set of results as for the one high threshold model, but there are quantitative differences. The inferred detection probabilities for the two high threshold model are not as high. Intuitively, this is because the detection probabilities are now also responsible for predicting the balance between false alarms and correct rejections when the drawing was not on the study list. The behavioral data shows that new drawings were usually accurately detected, providing additional evidence in favor of a large detection probability.</p>
+<p>The inferences about guessing biases show all four groups having a clear bias towards indicating that a drawing was on the study list. There are no clear differences between any of the groups. These results are qualitatively different from the one high threshold model results in <a href="#figure-headInjuryOHT">Figure&nbsp;3.5</a>. Intuitively, the two high threshold result comes from the detection probabilities being very high, meaning that guessing is mostly required to account for the errors that are made. The behavioral data show that there were relatively more false alarms than misses, leading to the inference that for the two high threshold model that guessing favors signal responses. The guessing parameter in one high threshold model has to account for all of the behavior on trials for new drawings, not only the errors. Because correct rejections are much more frequent than false alarms, the guessing bias for the one high threshold model is inferred to favor noise responses.</p>
+</section>
+</section>
+</section>
+<section id="citizen-frogs" class="level2 page-columns page-full">
+<h2 data-anchor-id="citizen-frogs"><span class="book-number">3.3</span> <em>Citizen Frogs</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/03-highThreshold/citizenFrogs/citizenFrogsOHT.jasp"><code>citizenFrogsOHT.jasp</code></a><br>
+<a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/03-highThreshold/citizenFrogs/citizenFrogsTHT.jasp"><code>citizenFrogsTHT.jasp</code></a></p>
+</div></div><p><span class="citation" data-cites="thorpe2024using">Thorpe et al. (<a href="#ref-thorpe2024using" role="doc-biblioref">2024</a>)</span> considered data from a “citizen science” project in which non-expert citizens listened to audio recordings of frogs. Using expert judgments to establish the ground truth of whether a frog’s call is present in each recording, it is possible to assess the citizens’ detection performance.</p>
+<p>Performance can be characterized in terms of hit, miss, false alarm, and correct rejection counts, by treating recordings for which experts judge a frog is present as a signal stimulus. Thus, a hit is when a citizen correctly detects a frog, a miss occurs if they do not detect the presence of a frog, a false alarm occurs if they decide there is a frog when none is present, and a correct rejection occurs if they decide there is no frog when none is present.</p>
+<p>High threshold models are potentially useful for inferring detection rates and guessing biases. One interesting question is whether one high or two high threshold models are better accounts of the cognitive process. The choice of model depends on whether it is possible, in general, to perceive that a frog is absent from a recording. Without a general answer to this question, a sensible approach is to consider both models.</p>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/frog.png" class="img-fluid" alt=""></p>
+</div></div><section id="citizen-frogs-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="citizen-frogs-data">Data</h3>
+<p>We use a limited set of data from <span class="citation" data-cites="thorpe2024using">Thorpe et al. (<a href="#ref-thorpe2024using" role="doc-biblioref">2024</a>, Study&nbsp;2)</span>, which involved a total of 587 citizens and 1260 audio recordings. Each citizen typically listens to only a small subset of the recordings. We consider the three citizens who listened to most recordings, and one other more representative citizen who listened to a small number of recordings.</p>
+<p>&nbsp;</p>
+<div id="table-citizenFrogsData">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;3.5:</span> Citizen frogs data.
+</caption>
+<tbody>
+<tr>
+<td colspan="12" style="text-align: center;">
+expert ground truth
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+citizen A
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+citizen B
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+citizen C
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+citizen D
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+decision
+</td>
+<td style="text-align: center;">
+present
+</td>
+<td style="text-align: center;">
+absent
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+present
+</td>
+<td style="text-align: center;">
+absent
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+present
+</td>
+<td style="text-align: center;">
+absent
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+present
+</td>
+<td style="text-align: center;">
+absent
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+“there is a frog”
+</td>
+<td style="text-align: center;">
+45
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+17
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+28
+</td>
+<td style="text-align: center;">
+227
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+9
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+“there is no frog”
+</td>
+<td style="text-align: center;">
+11
+</td>
+<td style="text-align: center;">
+488
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+12
+</td>
+<td style="text-align: center;">
+280
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+22
+</td>
+<td style="text-align: center;">
+237
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+1
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-citizenFrogsData">Table&nbsp;3.5</a> summarizes the performance of these four citizens, labeled Citizens A to D. It is worth noting that there is a low base rate, around 10%, of frogs being present on recordings. Citizen A evaluated 545 recordings and made mostly accurate decisions. Their mistakes were more often misses than false alarms. Citizen B evaluated 310 recordings, with a little less accuracy, and produced more misses than false alarms. Citizen C evaluated 514 recordings, with much worse accuracy than Citizens A and B. They produced a very large number of false alarms. Citizen D evaluated only 11 recordings, only one of which had a frog present. They also produced a relatively high number of false alarms.</p>
+</section>
+<section id="citizen-frogs-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="citizen-frogs-results">Results</h3>
+<section id="citizen-frogs-results-one-high-threshold-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="citizen-frogs-results-one-high-threshold-model">One high threshold model</h4>
+<p><a href="#figure-citizenFrogsOHTjoint">Figure&nbsp;3.7</a> shows the joint and marginal posteriors for the four citizen scientists based on the one high threshold model.</p>
+<div id="figure-citizenFrogsOHTjoint" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/oneHighThreshold_1_expertFrogsCulled_joint.png" class="img-fluid" style="width: 100%;" alt="Figure 3.7: The joint and marginal posterior distributions of the detection probabilities alpha and guessing bias beta for the citizen frogs data based on the one high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.7:</span> The joint and marginal posterior distributions of the detection probabilities <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> for the citizen frogs data based on the one high threshold model.</p></div>
+<p>Both Citizens A and B have very low rates of guessing that a frog is present, but Citizen A very likely has a better detection probability. This provides an intuitive account of their good performance and low false alarm rates.</p>
+<p>Citizen C, in contrast, guesses a frog is present about half the time when no frog is detected, and their detection probability is poor. This provides an intuitively reasonable explanation of their poor performance and relatively high false alarm rate.</p>
+<p>Finally, Citizen D is inferred as being likely to have a high bias towards guessing a frog is present. This explains their high false alarm rate. Almost nothing is learned about the detection probability for Citizen D. The posterior is very similar to the uniform prior. This is because there was only one signal trial, so the behavioral data provide little information about their detection ability.</p>
+</section>
+<section id="citizen-frogs-results-two-high-threshold-model" class="level4 page-columns page-full">
+<h4 data-anchor-id="citizen-frogs-results-two-high-threshold-model">Two high threshold model</h4>
+<p><a href="#figure-citizenFrogsTHTjoint">Figure&nbsp;3.8</a> shows the joint and marginal posteriors for the four citizen scientists based on the two high threshold model.</p>
+<div id="figure-citizenFrogsTHTjoint" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/twoHighThreshold_1_expertFrogsCulled_joint.png" class="img-fluid" style="width: 100%;" alt="Figure 3.8: The joint and marginal posterior distributions of the detection probabilities alpha and guessing bias beta for the citizen frogs data based on the two high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.8:</span> The joint and marginal posterior distributions of the detection probabilities <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> for the citizen frogs data based on the two high threshold model.</p></div>
+<p>The inferences for Citizens A, B, and C are very similar to those made by the one high threshold model in <a href="#figure-citizenFrogsOHTjoint">Figure&nbsp;3.7</a>.</p>
+<p>The inference about the detection probability of Citizen D, however, is very different. The inference is now that they have a low detection probability, with a posterior mean of <span class="math inline">0.13</span> and a 95% credible interval <span class="math inline">\left(0.01, 0.38\right)</span>. The behavioral data now significantly update the uniform prior. The reason for this is that the two high threshold model assumes that absences can be detected. This means that both signal and noise trials are relevant to making inferences about detection probability, increasing the relevant number of decisions from 1 to 11.</p>
+</section>
+</section>
+</section>
+<section id="pilot-landing" class="level2 page-columns page-full">
+<h2 data-anchor-id="pilot-landing"><span class="book-number">3.4</span> <em>Pilot Landing</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/03-highThreshold/pilotLanding/pilotLandingOHT.jasp"><code>pilotLandingOHT.jasp</code></a></p>
+</div></div><p>This example uses the same data as <a href="../../chapters/two-choice-signal-detection/index.html#pilot-landing">Chapter&nbsp;2.5</a>. It involves the <span class="citation" data-cites="salvan2022pilots">Salvan et al. (<a href="#ref-salvan2022pilots" role="doc-biblioref">2022</a>)</span> study of the decision making of four pilots in a number of landing situations.</p>
+<section id="pilot-landing-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="pilot-landing-data">Data</h3>
+<p>On each trial, the pilots were shown a primary ﬂight display interface with 21 features of the situation, and had to decide whether they would land the plane in this situation, or execute a “go-around”. A ground truth was established for each landing situation, which allows the results to be presented as a table of counts for each pilot, as shown in <a href="#table-pilotDataRepeat">Table&nbsp;3.6</a>.</p>
+<p>&nbsp;</p>
+<div id="table-pilotDataRepeat">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;3.6:</span> Pilot landing data.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+truth
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 1
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 2
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 3
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+pilot 4
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+decision
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+GA
+</td>
+<td style="text-align: center;">
+land
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+go-around
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+3
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+2
+</td>
+<td style="text-align: center;">
+4
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+land
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+27
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+1
+</td>
+<td style="text-align: center;">
+25
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+24
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+0
+</td>
+<td style="text-align: center;">
+23
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>We treat a go-around situation as a signal to be detected. This coding leads to the one high threshold model shown in <a href="#figure-pilotLandingOHT">Figure&nbsp;3.9</a>. In the left tree, there is objectively no problem with landing, but there is still a guessing bias <span class="math inline">\beta</span> that the pilot decides to go-around anyway. In the right tree, there is objectively a problem, which the pilot notices with detection probability <span class="math inline">\alpha</span> and executes a go-around. If they fail to detect the problem, their behavior is determined by the go-around bias.</p>
+<div id="figure-pilotLandingOHT" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/pilotLandingMPT.png" class="img-fluid" style="width: 100%;" alt="Figure 3.9: One high threshold model applied to the pilot landing data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.9:</span> One high threshold model applied to the pilot landing data.</p></div>
+</section>
+<section id="pilot-landing-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="pilot-landing-results">Results</h3>
+<p><a href="#figure-citizenFrogsOHTjoint">Figure&nbsp;3.7</a> shows the joint and marginal posteriors for the four pilots based on the one high threshold model. The joint distributions appear to be well summarized by the two marginal distributions, and so we focus the analysis on the marginal distributions for detection probability and guessing bias in turn.</p>
+<div id="figure-pilotLandingOHTjoint" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/pilotLanding_1_pilotLanding_joint-eps-converted-to.png" class="img-fluid" style="width: 100%;" alt="Figure 3.10: The joint and marginal posterior distributions of the detection probabilities alpha and guessing bias beta for the pilot landing data based on the one high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.10:</span> The joint and marginal posterior distributions of the detection probabilities <span class="math inline">\alpha</span> and guessing bias <span class="math inline">\beta</span> for the pilot landing data based on the one high threshold model.</p></div>
+<p><a href="#figure-pilotLandingOHTdetection">Figure&nbsp;3.11</a> shows the marginal posteriors for the detection probabilities <span class="math inline">\alpha</span> based on the one high threshold model.</p>
+<div id="figure-pilotLandingOHTdetection" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/oneHighThreshold_1_pilotLanding_marginalDetection.png" class="img-fluid" style="width: 100%;" alt="Figure 3.11: The marginal posterior distributions of the detection probabilities alpha for the pilot landing data based on the two high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.11:</span> The marginal posterior distributions of the detection probabilities <span class="math inline">\alpha</span> for the pilot landing data based on the two high threshold model.</p></div>
+<p>Pilots 1, 3, and 4 are all likely to have good, and quite possibly excellent, abilities to detect problems. Pilot 2 is more likely to have a lower ability to detect problems. The significant uncertainty for all four pilots is because of the limited number of trials.</p>
+<p><a href="#figure-pilotLandingOHTguess">Figure&nbsp;3.12</a> shows the marginal posteriors for the guessing biases <span class="math inline">\beta</span> based on the one high threshold model.</p>
+<div id="figure-pilotLandingOHTguess" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/oneHighThreshold_1_pilotLanding_marginalGA.png" class="img-fluid" style="width: 100%;" alt="Figure 3.12: The marginal posterior distributions of the guessing biases beta for the pilot landing data based on the one high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.12:</span> The marginal posterior distributions of the guessing biases <span class="math inline">\beta</span> for the pilot landing data based on the one high threshold model.</p></div>
+<p>Pilots 2, 3, and 4 have similar probabilities of going around, likely somewhere between 5% and 30%. Pilot 1 is likely to have a lower bias toward going around. This is consistent with the behavioral data. Pilot 1 was the only pilot never to go-around when there was no objective problem.</p>
+<section id="pilot-landing-results-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="pilot-landing-results-posterior-predictions">Posterior predictions</h4>
+<p>Another way of understanding the performance of the pilots is provided by posterior predictive analysis. We use posterior predictive counts <span class="math inline">\hat{n}^\mathrm{s}=1</span> for signal trials, and <span class="math inline">\hat{n}^\mathrm{n}=99</span> for noise trials. The motivation is to examine the predicted performance in an expanded set of 100 trials that still follow a real-world base rate with 1% of landings involving a problem that needs to be detected.</p>
+<div id="table-postPredPilots">
+<table>
+<caption>
+<span class="book-number">Table&nbsp;3.7:</span> Posterior predictive marginal distributions for the hit and false alarm counts with 1 signal and 99 noise trials.
+</caption>
+<tbody>
+<tr>
+<td style="text-align: right;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+hits
+</span></td>
+<td style="text-align: center;">
+</td>
+<td colspan="2" style="text-align: center;"><span class="rule-under">
+false alarms
+</span></td>
+</tr>
+
+<tr>
+<td style="text-align: right;">
+</td>
+<td style="text-align: center;">
+mean
+</td>
+<td style="text-align: left;">
+95% CI
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+mean
+</td>
+<td style="text-align: left;">
+95% CI
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 1
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.80</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">3.53</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 14)</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 2
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.60</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">10.54</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(1, 26)</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 3
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.80</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">14.14</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(3, 31)</span>
+</td>
+</tr>
+<tr>
+<td style="text-align: right;">
+pilot 4
+</td>
+<td style="text-align: center;">
+<span class="math inline">0.76</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(0, 1)</span>
+</td>
+<td style="text-align: center;">
+</td>
+<td style="text-align: center;">
+<span class="math inline">17.63</span>
+</td>
+<td style="text-align: left;">
+<span class="math inline">(5, 35)</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-postPredPilots">Table&nbsp;3.7</a> summarizes the mean and 95% credible intervals the posterior predicted hit and false alarm counts for each pilot. The mean posterior predicted number of hits can be interpreted as the probability the pilot will correctly go-around on the one problem trial. That probability is only 62% for pilot 2, but around 90% for the other three pilots. The mean posterior posterior predicted number of false alarms, and the associated credible intervals, quantify how many times the pilot will mistakenly go-around on the 99 non-problematic landings. Pilot 1 performs the best, almost certainly mistakenly going around fewer than 10 times, with an expectation of <span class="math inline">1.44</span> times. Pilots 3 and 4 fare much worse by this measure, with the possibility of going around unnecessarily as many as <span class="math inline">30</span> times.</p>
+</section>
+</section>
+</section>
+<section id="hierarchical-high-threshold-models" class="level2 page-columns page-full">
+<h2 data-anchor-id="hierarchical-high-threshold-models"><span class="book-number">3.5</span> Hierarchical High Threshold Models</h2>
+<section id="hierarchical-high-threshold-models-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-high-threshold-models-motivation"><span class="book-number">3.5.1</span> Motivation</h3>
+<p>The basic motivation for extending hierarchical models is explained in detail for the success rate model in <a href="../../chapters/success-rate/index.html">Chapter&nbsp;1</a>. If hierarchical models are unfamiliar, it is worth reading Sections&nbsp; and <a href="../../chapters/success-rate/index.html#the-hierarchical-success-rate-model">1.6</a>. The hierarchical extension of the high threshold models shares the same motivation of providing a group level account of how different individuals are related to each other in their detection probabilities and guessing biases. Hierarchical high threshold models have potential advantages that are analogous to those spelled out for the hierarchical success rate model. These relate to the ability to make inferences about detection probability and guessing bias at both the group and individual level, and the ability to make inferences and predictions related to a representative individual.</p>
+</section>
+<section id="hierarchical-high-threshold-models-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-high-threshold-models-model"><span class="book-number">3.5.2</span> Model</h3>
+<div id="figure-hierarchicalHighThresholdModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalHighThresholdModel.png" class="img-fluid" style="width: 100%;" alt="Figure 3.13: The structure of the hierarchical high threshold models."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.13:</span> The structure of the hierarchical high threshold models.</p></div>
+<p><a href="#figure-hierarchicalHighThresholdModel">Figure&nbsp;3.13</a> summarizes the structure of the hierarchical high threshold models, showing how they relate to latent parameters to observed data. Each individual continues to have their own detection probabilities <span class="math inline">\alpha_i</span> and guessing biases <span class="math inline">\beta_i</span>. For sources in the same group <span class="math inline">g</span>, these parameters are linked by an overarching group distributions with means <span class="math inline">\mu_g^\alpha</span> and <span class="math inline">\mu_g^\beta</span>, and standard deviations <span class="math inline">\sigma_g^\alpha</span> and <span class="math inline">\sigma_g^\beta</span>. Inference about the detection rates and guessing probabilities come from the hit <span class="math inline">k_i^\mathrm{h}</span>, false alarm <span class="math inline">k_i^\mathrm{f}</span>, miss <span class="math inline">k_i^\mathrm{m}</span>, and correct rejection <span class="math inline">k_i^\mathrm{c}</span> counts. Inferences about the individual detection rates and guessing probabilities, in turn, allow inferences about the mean and standard deviation of their group distributions.</p>
+<p>The inferences about the group distributions allow the detection rate <span class="math inline">\tilde{\alpha}_g</span> and guessing probability <span class="math inline">\tilde{c}_g</span> of a representative individual from each group <span class="math inline">g</span> to be generated. This, in turn, allows a predictions to be made about the hit <span class="math inline">\hat{k}_g^{\mathrm{h}}</span> and false alarm <span class="math inline">\hat{k}_g^{\mathrm{f}}</span> counts for a representative individual in each group.</p>
+</section>
+<section id="hierarchical-high-threshold-models-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-high-threshold-models-mechanics"><span class="book-number">3.5.3</span> Mechanics</h3>
+<div id="table-hierarchicalHighThresholdModelMeaning">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;3.8:</span> The meaning of the observed variables and latent parameters in the hierarchical high threshold models, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">detection probability</td>
+<td style="text-align: center;"><span class="math inline">\alpha_i</span></td>
+<td style="text-align: left;"><code>alpha[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">guessing bias</td>
+<td style="text-align: center;"><span class="math inline">\beta_i</span></td>
+<td style="text-align: left;"><code>beta[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">group</td>
+<td style="text-align: center;"><span class="math inline">g_i</span></td>
+<td style="text-align: left;"><code>group[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean detection for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g^{\alpha}</span></td>
+<td style="text-align: left;"><code>muAlpha[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">standard deviation for discriminability of group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g^{\alpha}</span></td>
+<td style="text-align: left;"><code>sigmaAlpha[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean bias for group</td>
+<td style="text-align: center;"><span class="math inline">\mu_g^\beta</span></td>
+<td style="text-align: left;"><code>muBeta[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">standard deviation of bias for group</td>
+<td style="text-align: center;"><span class="math inline">\sigma_g^\beta</span></td>
+<td style="text-align: left;"><code>sigmaBeta[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">hit count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hit[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">false alarm count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>fa[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">miss count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{m}}</span></td>
+<td style="text-align: left;"><code>miss[i]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">correct rejection count</td>
+<td style="text-align: center;"><span class="math inline">k_i^{\mathrm{c}}</span></td>
+<td style="text-align: left;"><code>cr[i]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>representative detection for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{\alpha}_g^\prime</span></td>
+<td style="text-align: left;"><code>alphaRep[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">representative bias for group</td>
+<td style="text-align: center;"><span class="math inline">\tilde{\beta}_g</span></td>
+<td style="text-align: left;"><code>betaRep[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">posterior predicted hit count for group</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}_g^{\mathrm{h}}</span></td>
+<td style="text-align: left;"><code>hitPrd[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">posterior predicted false alarm count for group</td>
+<td style="text-align: center;"><span class="math inline">\hat{k}_g^{\mathrm{f}}</span></td>
+<td style="text-align: left;"><code>faPrd[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">number of signal observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{s}}</span></td>
+<td style="text-align: left;"><code>nPrdSig</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">number of noise observations for prediction</td>
+<td style="text-align: center;"><span class="math inline">\hat{n}^{\mathrm{n}}</span></td>
+<td style="text-align: left;"><code>nPrdNoi</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a href="#table-hierarchicalHighThresholdModelMeaning">Table&nbsp;3.8</a> lists the observed variables and latent parameters and variables for the hierarchical high threshold models, giving both their statistical symbol and their JASP code name. The first set of variables above the dividing line are the core parameters and data included in <a href="#figure-hierarchicalHighThresholdModel">Figure&nbsp;3.13</a>. The core parameters are the detection probabilities&nbsp;<span class="math inline">\alpha_i</span> and guessing biases&nbsp;<span class="math inline">\beta_i</span> and their group means and standard deviations <span class="math inline">\mu_g^{\alpha}</span>, <span class="math inline">\mu_g^{\beta}</span>, <span class="math inline">\sigma_g^{\alpha}</span>, and <span class="math inline">\sigma_g^\beta</span>. The core observations are the signal detection counts <span class="math inline">k_i^{\mathrm{h}}</span>, <span class="math inline">k_i^{\mathrm{f}}</span>, <span class="math inline">k_i^{\mathrm{m}}</span>, and <span class="math inline">k_i^{\mathrm{c}}</span> for each individual, and the group <span class="math inline">g_i</span> to which they belong.</p>
+<p>The inclusion of group distributions allow the discriminability <span class="math inline">\tilde{\alpha}_g</span> and bias <span class="math inline">\tilde{\beta}_g</span> of a representative individual for each group to be inferred. This representative success rate is used, in turn, to make predictions about the number of hits <span class="math inline">\hat{k}_g^{\mathrm{h}}</span> and false alarms <span class="math inline">\hat{k}_g^{\mathrm{f}}</span> from <span class="math inline">\hat{n}^{\mathrm{s}}</span> signal and <span class="math inline">\hat{n}^{\mathrm{n}}</span> noise trials.</p>
+<section id="hierarchical-high-threshold-models-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-high-threshold-models-mechanics-input-data">Input data</h4>
+<p><a href="#table-hierarchicalTHTModelJASP">Table&nbsp;3.9</a> shows the general data format using the data from the <em>Amyloid Memory</em> example.</p>
+<div id="table-hierarchicalTHTModelJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;3.9:</span> JASP data format for the high threshold models.</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> hit</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> fa</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> miss</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> cr</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> group</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdSig</th>
+<th style="text-align: right;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> nPrdNoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"><span class="math inline">\cdots</span></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="hierarchical-high-threshold-models-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-high-threshold-models-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides four analyses:</p>
+<ul>
+<li><p><strong>individual detection probability and guessing bias posteriors</strong>: marginal posteriors for the detection probabilities <span class="math inline">\alpha_i</span> and the guessing bias <span class="math inline">\beta_i</span> for each individual</p></li>
+<li><p><strong>group detection probability and guessing bias posteriors</strong>: the joint and marginal posterior distribution of the mean detection probability&nbsp;<span class="math inline">\mu_g^{\alpha}</span> and mean guessing bias&nbsp;<span class="math inline">\mu_g^\beta</span> for each group</p></li>
+<li><p><strong>representative detection probability and guessing bias</strong>: the joint and marginal posterior distribution of the detection probabilities&nbsp;<span class="math inline">\tilde{\alpha}_i</span> and bias&nbsp;<span class="math inline">\tilde{\beta}_i</span> for the representative individual in each group</p></li>
+<li><p><strong>representative posterior predictions</strong>: the marginal posterior predictive distributions of the representative hit count <span class="math inline">\hat{k}_g^\mathrm{h}</span> and false alarm count <span class="math inline">\hat{k}_g^\mathrm{f}</span> from <span class="math inline">\hat{n}^\mathrm{s}</span> signal observations and <span class="math inline">\hat{n}^\mathrm{n}</span> noise trials for the representative individual in each group</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="amyloid-memory" class="level2 page-columns page-full">
+<h2 data-anchor-id="amyloid-memory"><span class="book-number">3.6</span> <em>Amyloid Memory</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/03-highThreshold/amyloidMemoryTHT/amyloidMemoryTHT.jasp"><code>amyloidMemoryTHT.jasp</code></a></p>
+</div></div><p>This example uses the same data as <a href="../../chapters/two-choice-signal-detection/index.html#amyloid-memory">Chapter&nbsp;2.8</a>. It uses the hierarchical two high threshold model to examine the individual and group differences in recognition memory in groups of people with different levels of beta amyloid.</p>
+<section id="amyloid-memory-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="amyloid-memory-data">Data</h3>
+<p>The data for this application come from a clinical setting, and involve 200 patients aged over 75 years. Based on a cerebrospinal fluid measurement, 100 of the patients are classified as amyloid positive and the other 100 are amyloid negative.</p>
+<p>Every patient completed the Rey auditory verbal learning test <span class="citation" data-cites="bean2011rey">(RALVT: <a href="#ref-bean2011rey" role="doc-biblioref">Bean 2011</a>)</span>. The RAVLT is a recognition memory task in which a person studies a set of 15 words, before being tested on 30 words, made up of 15 words that were on the study list and 15 words that were not. During the test, the person has to identify whether each presented word is one of the “old” study words or a “new” word.</p>
+</section>
+<section id="amyloid-memory-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="amyloid-memory-results">Results</h3>
+<section id="amyloid-memory-results-posterior-predictive-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="amyloid-memory-results-posterior-predictive-analysis">Posterior predictive analysis</h4>
+<div id="figure-amyloidMemoryTHTPosteriorPredictive" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTHT_1_amyloidMemory_posteriorPredictive.png" class="img-fluid" style="width: 100%;" alt="Figure 3.14: Posterior predictive analysis for the hierarchical two high threshold model analysis of the amyloid memory data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.14:</span> Posterior predictive analysis for the hierarchical two high threshold model analysis of the amyloid memory data.</p></div>
+<p><a href="#figure-amyloidMemoryTHTPosteriorPredictive">Figure&nbsp;3.14</a> shows the posterior predictive analysis for the hierarchical two high threshold model. The data are shown by green and red circles for the amyloid negative and amyloid positive groups, as in <a href="../../chapters/two-choice-signal-detection/index.html#figure-amyloidMemoryData">Figure&nbsp;2.21</a>. The posterior predictive distributions are shown by the gray shading, with darker squares representing hit and false alarm count combinations with greater posterior predictive density. The key result of the analysis is that the posterior predictive distribution gives significant mass to the range over which the data vary for both the amyloid negative and amyloid positive groups. This provides evidence that the hierarchical model is descriptively adequate.</p>
+</section>
+<section id="amyloid-memory-results-group-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="amyloid-memory-results-group-analysis">Group analysis</h4>
+<div id="figure-amyloidMemoryTHTGroup" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTHT_1_amyloidMemory.png" class="img-fluid" style="width: 100%;" alt="Figure 3.15: Inferences for the detection probability and guessing bias of the amyloid negative and amyloid positive groups, based on the hierarchical two high threshold model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.15:</span> Inferences for the detection probability and guessing bias of the amyloid negative and amyloid positive groups, based on the hierarchical two high threshold model.</p></div>
+<p><a href="#figure-amyloidMemoryTHTGroup">Figure&nbsp;3.15</a> shows the joint and marginal posterior distribution of the group mean detection probabilities and guessing biases, and the posterior representative distribution, for the amyloid negative and amyloid positive groups. The group mean distributions for the amyloid negative group <span class="math inline">\mu_1^\alpha</span> and <span class="math inline">\mu_1^\beta</span> are shown in darker green, and for the amyloid negative group <span class="math inline">\mu_2^\alpha</span> and <span class="math inline">\mu_2^\beta</span> in darker red. The representative distributions for the amyloid negative group <span class="math inline">\tilde{\mu}_1^\alpha</span> and <span class="math inline">\tilde{\mu}_1^\beta</span> are shown in lighter green, and for the amyloid negative group <span class="math inline">\tilde{\mu}_2^\alpha</span> and <span class="math inline">\tilde{\mu}_2^\beta</span> in lighter red. The joint distributions are shown in the central panel, the marginal distributions for discriminability are shown in the top panel, and the marginal distributions for bias are shown in the right panel.</p>
+<p>At the group level, the amyloid negative group probably has better mean detection probability than the amyloid positive group, although there is large uncertainty about both means. The posterior mean detection probability for the amyloid negative group is <span class="math inline">\mu_1^{\alpha}=0.96</span> with a 95% credible interval <span class="math inline">\left(0.88, 1.00\right)</span>, while for the amyloid positive group <span class="math inline">\mu_2^{d^\prime}=0.65</span> with a 95% credible interval <span class="math inline">\left(0.31, 0.97\right)</span>.</p>
+<p>The inferences for group mean guessing probability do not show clear evidence of differences between the groups. The posterior mean guessing probability for the amyloid negative group is <span class="math inline">\mu_1^{\beta}=0.31</span> with a 95% credible interval <span class="math inline">\left(0.10, 0.42\right)</span>, while for the amyloid positive group <span class="math inline">\mu_2^{\beta}=0.21</span> with a 95% credible interval <span class="math inline">\left(0.03, 0.30\right)</span>. A reasonable conclusion is that both groups show a tendency to guess new, but it is uncertain how strong those tendencies are.</p>
+<p>The inferences for the posterior representative individuals are very wide, and show that conclusions at the level of group means do not apply to individual patients. For example, for detection probabilities, the 95% credible intervals are <span class="math inline">\left(0.51, 0.99\right)</span> for the amyloid negative group and <span class="math inline">\left(0.04, 0.99\right)</span> for the amyloid positive group. This means that amyloid negative individual patients could have detection probabilities anywhere above one-half, and amyloid negative individual patients could have almost any detection probability. This is consistent with the wide range of hit counts seen in the behavioral data, as shown in <a href="#figure-amyloidMemoryTHTPosteriorPredictive">Figure&nbsp;3.14</a>.</p>
+</section>
+<section id="amyloid-memory-results-individual-analysis" class="level4 page-columns page-full">
+<h4 data-anchor-id="amyloid-memory-results-individual-analysis">Individual analysis</h4>
+<div id="figure-amyloidMemoryTHTindividual" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalTHT_1_amyloidMemory_individual.png" class="img-fluid" style="width: 100%;" alt="Figure 3.16: Individual analysis of the amyloid memory data using the hierarchical two high threshold model. The joint and marginal posterior distributions of the mean representative individual detection tildealpha and representative individual bias tildebeta, for the amyloid positive and negative groups. The circles and error bars show the posterior means and 95% credible intervals for the patients in each group."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;3.16:</span> Individual analysis of the amyloid memory data using the hierarchical two high threshold model. The joint and marginal posterior distributions of the mean representative individual detection&nbsp;<span class="math inline">\tilde{\alpha}</span> and representative individual bias&nbsp;<span class="math inline">\tilde{\beta}</span>, for the amyloid positive and negative groups. The circles and error bars show the posterior means and 95% credible intervals for the patients in each group.</p></div>
+<p><a href="#figure-amyloidMemoryTHTindividual">Figure&nbsp;3.16</a> shows the individual analysis of the patients. Their posterior means and 95% credible intervals are overlayed on the joint posterior distributions for the representative individuals. specific patients. The large individual differences in performance are clear, as is the overlap between the two groups at the individual level.</p>
+<p>One reaction to the lack of clear differences between the individual amyloid positive and negative patients is to be disappointed. There is very little that can be concluded with confidence. Another reaction is to appreciate the ability to be able to reach some suggestive conclusions at the group level. In particular, there is enough evidence to pursue the idea that amyloid positivity worsens detection without affecting guessing. The ability to make these inferences at the group level, while respecting and accommodating the large individual differences, is the key strength of the hierarchical model.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">3.7</span> Formal Details</h2>
+<section id="formal-details-one-and-two-high-threshold-models" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-one-and-two-high-threshold-models"><span class="book-number">3.7.1</span> One and two high threshold models</h3>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/peanutGallery.jpg" class="img-fluid" alt=""></p>
+</div></div><section id="formal-details-one-and-two-high-threshold-models-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-one-and-two-high-threshold-models-likelihood">Likelihood</h4>
+<p>The one high threshold model assume the hit rate <span class="math inline">\theta^{\mathrm{h}}</span> and the false alarm rate <span class="math inline">\theta^{\mathrm{f}}</span> are <span class="math display">
+\begin{align}
+\theta_i^{\mathrm{h}} &amp;= \alpha_i + \left(1-\alpha_i\right)\beta_i \nonumber \\
+\theta_i^{\mathrm{f}} &amp;= \beta_i \nonumber
+\end{align}
+</span></p>
+<p>The two high threshold model makes the same assumptions about how hits are produced. Either a signal is correctly detected or is guessed to exist. The two high threshold model, however, makes different assumptions about how false alarms are produced. They are made by guessing only after a failure to detect the signal is absent. This means that the model equations are <span class="math display">
+\begin{align}
+\theta_i^{\mathrm{h}} &amp;= \alpha_i + \left(1-\alpha_i\right)\beta_i \nonumber \\
+\theta_i^{\mathrm{f}} &amp;= \left(1-\alpha_i\right)\beta_i \nonumber
+\end{align}
+</span></p>
+<p>For both models, the posterior predictive counts of <span class="math inline">k_i^{\mathrm{h}}</span> hits and <span class="math inline">k_i^{\mathrm{f}}</span> false alarms from <span class="math inline">\hat{n}_i^{\mathrm{s}}</span> signal observations and <span class="math inline">\hat{n}_i^{\mathrm{n}}</span> noise observations <span class="math display">
+\begin{align}
+k_i^{\mathrm{h}} &amp;\sim \operatorname{binomial}\bigl(\theta_i^{\mathrm{h}}, \hat{n}_i^{\mathrm{s}}\bigr) \nonumber \\
+k_i^{\mathrm{f}} &amp;\sim \operatorname{binomial}\bigl(\theta_i^{\mathrm{f}}, \hat{n}_i^{\mathrm{n}}\bigr). \nonumber
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-one-and-two-high-threshold-models-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-one-and-two-high-threshold-models-priors">Priors</h4>
+<p>Both models assume that the detection rate <span class="math inline">\alpha_i</span> and guessing rate <span class="math inline">\beta_i</span> are a priori equally likely to be any possible value, so that <span class="math display">
+\begin{align}
+\alpha_i &amp;\sim \operatorname{uniform}\bigl(0, 1\bigr) \nonumber \\
+\beta_i &amp;\sim \operatorname{uniform}\bigl(0, 1\bigr) . \nonumber
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-one-and-two-high-threshold-models-jasp-implementation" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-one-and-two-high-threshold-models-jasp-implementation">JASP Implementation</h4>
+<p>The JAGS script for the one high threshold model is shown below. It starts with a data block that calculates the number of observed signal <code>nSignal[i]</code> and noise <code>nNoise[i]</code> trials, and calculates the number of individuals <code>nSources</code>. The model block defines the likelihood of the hit counts <code>h[i]</code> and false alarms <code>fa[i]</code> for each individual, and the priors on the detection <code>alpha[i]</code> and guessing <code>beta[i]</code> parameters. Finally, the posterior predictive hit <code>hitPrd[i]</code> and false alarms <code>faPrd[i]</code> counts are sampled from the provided number of <code>nPrdSig[i]</code> and noise <code>nPrdNoi[i]</code> observations.</p>
+<pre class="jags"><code># One High Threshold
+data{
+  for (i in 1:length(hit)){
+    nSignal[i] = hit[i] + miss[i] 
+    nNoise[i] = fa[i] + cr[i]
+  }
+  nIndividuals = length(hit)
+}
+model{
+  for (i in 1:nIndividuals){
+    hit[i] ~ dbin(thetaHit[i], nSignal[i])
+    fa[i] ~ dbin(thetaFA[i], nNoise[i])
+    thetaHit[i] = alpha[i] + (1-alpha[i])*beta[i]
+    thetaFA[i] = beta[i]
+    alpha[i] ~ dunif(0, 1)
+    beta[i] ~ dunif(0, 1)
+    # Predictive
+    hitPrd[i] ~ dbin(thetaHit[i], nPrdSig[i])
+    faPrd[i] ~ dbin(thetaFA[i], nPrdNoi[i])
+  }
+}</code></pre>
+<p>The JAGS script for the one high threshold model is shown below. The only difference is the likelihood of false alarms <code>fa[i]</code> for each individual.</p>
+<pre class="jags"><code># Two High Threshold
+data{
+  for (i in 1:length(hit)){
+    nSignal[i] = hit[i] + miss[i] 
+    nNoise[i] = fa[i] + cr[i]
+  }
+  nIndividuals = length(hit)
+}
+model{
+  for (i in 1:nIndividuals){
+    hit[i] ~ dbin(thetaHit[i], nSignal[i])
+    fa[i] ~ dbin(thetaFA[i], nNoise[i])
+    thetaHit[i] = alpha[i] + (1-alpha[i])*beta[i]
+    thetaFA[i] = (1-alpha[i])*beta[i]
+    alpha[i] ~ dunif(0, 1)
+    beta[i] ~ dunif(0, 1)
+    # Predictive
+    hitPrd[i] ~ dbin(thetaHit[i], nPrdSig[i])
+    faPrd[i] ~ dbin(thetaFA[i], nPrdNoi[i])
+  }
+}</code></pre>
+</section>
+</section>
+<section id="formal-details-hierarchical-one-and-two-high-threshold-models" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-hierarchical-one-and-two-high-threshold-models"><span class="book-number">3.7.2</span> Hierarchical one and two high threshold models</h3>
+<section id="formal-details-hierarchical-one-and-two-high-threshold-models-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-hierarchical-one-and-two-high-threshold-models-priors">Priors</h4>
+<p>The hierarchical high threshold models have priors for the mean and standard deviation of the detection probability and guessing bias of the group distributions. <span class="math display">
+\begin{align}
+\mu^\alpha_g &amp;\sim \mathrm{uniform}\bigl(0, 1\bigr) \nonumber \\
+\sigma^\alpha_g &amp;\sim \mathrm{uniform}\bigl(0,1\bigr) \nonumber \\
+\mu^\beta_g &amp;\sim \mathrm{uniform}\bigl(0, 1\bigr) \nonumber \\
+\sigma^\beta_g &amp;\sim \mathrm{uniform}\bigl(0, 1\bigr). \tag{3.1}
+\end{align}
+</span></p>
+</section>
+<section id="formal-details-hierarchical-one-and-two-high-threshold-models-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-hierarchical-one-and-two-high-threshold-models-likelihood">Likelihood</h4>
+<p>The detection probabilities and guessing biases for each individual are generated from truncated Gaussian group distributions <span class="math display">
+\begin{align}
+\alpha_i &amp;\sim \mathrm{Gaussian}_{\left(0,1\right)}\bigl(\mu^\alpha_{g_i}, \frac{1}{\left(\sigma^\alpha_{g_i}\right)^2}\bigr) \nonumber \\
+[5ex]
+\beta_i &amp;\sim \mathrm{Gaussian}_{\left(0,1\right)}\bigl(\mu^\beta_{g_i}, \frac{1}{\left(\sigma^\beta_{g_i}\right)^2}\bigr). \tag{3.2}
+\end{align}
+</span><br>
+The representative discriminability and bias for each group is generated in exactly the same way: <span class="math display">
+\begin{align}
+\tilde{\alpha}_g &amp;\sim \mathrm{Gaussian}_{\left(0,1\right)}\bigl(\mu^\alpha_g, \frac{1}{\left(\sigma^\alpha_g\right)^2}\bigr) \nonumber \\
+[5ex]
+\tilde{\beta}_g &amp;\sim \mathrm{Gaussian}_{\left(0,1\right)}\bigl(\mu^\beta_g, \frac{1}{\left(\sigma^\beta_g\right)^2}\bigr). \tag{3.3} \\
+\nonumber
+\end{align}
+</span> The process that generates the posterior predicted hit and false alarm counts for each group is based on the representative detection probability and guessing bias for that group, and is generated with respect to the specified number of signal and noise trials <span class="math display">
+\begin{align}
+\hat{k}^{\mathrm{h}}_{g} &amp;\sim \mathrm{binomial}\bigl(\tilde{\theta}^\mathrm{h}, \hat{n}^{s}\bigr) \nonumber \\
+\hat{k}^{\mathrm{f}}_{g} &amp;\sim \mathrm{binomial}\bigl(\tilde{\theta}^\mathrm{f}, \hat{n}^{n}\bigr). \tag{3.4}
+\end{align}
+</span></p>
+</section>
+</section>
+</section>
+<section id="jasp-implementation" class="level2 page-columns page-full">
+<h2 data-anchor-id="jasp-implementation"><span class="book-number">3.8</span> JASP implementation</h2>
+<p>The JAGS code for the hierarchical one high threshold model is shown below.</p>
+<pre class="jags"><code># Hierarchical One High Threshold
+data{
+  nSignal = hit + miss
+  nNoise = fa + cr
+  nGroups = max(group)
+  nIndividuals = length(hit)
+}
+model{
+  for (i in 1:nIndividuals){
+    # Observed counts
+    hit[i] ~ dbin(thetaHit[i], nSignal[i])
+    fa[i] ~ dbin(thetaFA[i], nNoise[i])
+    # Two High Threshold Model
+    thetaHit[i] = alpha[i] + (1-alpha[i])*beta[i]
+    thetaFA[i] = beta[i]
+    # Individual priors
+    alpha[i] ~ dnorm(muAlpha[group[i]], 1/sigmaAlpha[group[i]]^2)T(0, 1)
+    beta[i] ~ dnorm(muBeta[group[i]], 1/sigmaBeta[group[i]]^2)T(0, 1)
+  }
+  # Representative
+  for (g in 1:nGroups){
+    alphaRep[g] ~ dnorm(muAlpha[g], 1/sigmaAlpha[g]^2)T(0, 1)
+    betaRep[g] ~ dnorm(muBeta[g], 1/sigmaBeta[g]^2)T(0, 1)
+    thetaHitRep[g] = alphaRep[g] + (1-alphaRep[g])*betaRep[g]
+    thetaFARep[g] = betaRep[g]
+    hitPrd[g] ~ dbin(thetaHitRep[g], nPrdSig[1])
+    faPrd[g] ~ dbin(thetaFARep[g], nPrdNoi[1])
+  }
+  # Group priors
+  for (g in 1:nGroups){
+    muAlpha[g] ~ dunif(0, 1)
+    sigmaAlpha[g] ~ dunif(0, 1)
+    muBeta[g] ~ dunif(0, 1)
+    sigmaBeta[g] ~ dunif(0, 1)
+  }
+}</code></pre>
+<p>The very similar JAGS code for the hierarchical two high threshold model is shown below. The only change is to the definition of the false alarm rate for individuals and the posterior representative individual for each group.</p>
+
+<div class="margin-row-break" aria-hidden="true"></div><div class="no-row-height column-margin column-container"><div class="">
+<p><img src="figures/waityEmotions.jpg" class="img-fluid" alt=""></p>
+</div></div><pre class="jags"><code># Hierarchical Two High Threshold
+data{
+  nSignal = hit + miss
+  nNoise = fa + cr
+  nGroups = max(group)
+  nIndividuals = length(hit)
+}
+model{
+  for (i in 1:nIndividuals){
+    # Observed counts
+    hit[i] ~ dbin(thetaHit[i], nSignal[i])
+    fa[i] ~ dbin(thetaFA[i], nNoise[i])
+    # Two High Threshold Model
+    thetaHit[i] = alpha[i] + (1-alpha[i])*beta[i]
+    thetaFA[i] = (1-alpha[i])*beta[i]
+    # Individual priors
+    alpha[i] ~ dnorm(muAlpha[group[i]], 1/sigmaAlpha[group[i]]^2)T(0, 1)
+    beta[i] ~ dnorm(muBeta[group[i]], 1/sigmaBeta[group[i]]^2)T(0, 1)
+  }
+  # Representative
+  for (g in 1:nGroups){
+    alphaRep[g] ~ dnorm(muAlpha[g], 1/sigmaAlpha[g]^2)T(0, 1)
+    betaRep[g] ~ dnorm(muBeta[g], 1/sigmaBeta[g]^2)T(0, 1)
+    thetaHitRep[g] = alphaRep[g] + (1-alphaRep[g])*betaRep[g]
+    thetaFARep[g] = (1-alphaRep[g])*betaRep[g]
+    hitPrd[g] ~ dbin(thetaHitRep[g], nPrdSig[1])
+    faPrd[g] ~ dbin(thetaFARep[g], nPrdNoi[1])
+  }
+  # Group priors
+  for (g in 1:nGroups){
+    muAlpha[g] ~ dunif(0, 1)
+    sigmaAlpha[g] ~ dunif(0, 1)
+    muBeta[g] ~ dunif(0, 1)
+    sigmaBeta[g] ~ dunif(0, 1)
+  }
+}</code></pre>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-batchelder1999theoretical" class="csl-entry" role="listitem">
+Batchelder, W. H., and D. M. Riefer. 1999. <span>“Theoretical and Empirical Review of Multinomial Process Tree Modeling.”</span> <em>Psychonomic Bulletin &amp; Review</em> 6: 57–86.
+</div>
+<div id="ref-bean2011rey" class="csl-entry" role="listitem">
+Bean, Jessica. 2011. <span>“Rey Auditory Verbal Learning Test.”</span> <em>Encyclopedia of Clinical Neuropsychology</em>, 2174–75.
+</div>
+<div id="ref-erdfelder2009multinomial" class="csl-entry" role="listitem">
+Erdfelder, Edgar, Tina-Sarah Auer, Benjamin E Hilbig, André Aßfalg, Morten Moshagen, and Lena Nadarevic. 2009. <span>“Multinomial Processing Tree Models: A Review of the Literature.”</span> <em>Zeitschrift f<span>ü</span>r Psychologie/Journal of Psychology</em> 217: 108–24.
+</div>
+<div id="ref-hannay1979impaired" class="csl-entry" role="listitem">
+Hannay, H J, H S Levin, and R G Grossman. 1979. <span>“Impaired Recognition Memory After Head Injury.”</span> <em>Cortex</em> 15 (2): 269–83.
+</div>
+<div id="ref-salvan2022pilots" class="csl-entry" role="listitem">
+Salvan, Laura, Alexandre Marois, Bénédicte Chatelais, Daniel Lafond, and Amandine Audouy. 2022. <em>Pilots’ Decision-Making During Unstabilized Approaches: Group-Level Policy Capturing for Cognitive Assistance</em>. <a href="https://events.isae-supaero.fr/event/14/contributions/388/attachments/53/91/ICCAS2022_Salvan_et_al_extended_abstract.pdf">https://events.isae-supaero.fr/event/14/contributions/388/attachments/53/91/ICCAS2022_Salvan_et_al_extended_abstract.pdf</a>.
+</div>
+<div id="ref-thorpe2024using" class="csl-entry" role="listitem">
+Thorpe, Alex, Oliver Kelly, Alex Callen, Andrea S Griffin, and Scott D Brown. 2024. <span>“Using a Cognitive Model to Understand Crowdsourced Data from Citizen Scientists.”</span> <em>Behavior Research Methods</em> 56 (4): 3589–605. <a href="https://doi.org/10.3758/s13428-023-02289-w">https://doi.org/10.3758/s13428-023-02289-w</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

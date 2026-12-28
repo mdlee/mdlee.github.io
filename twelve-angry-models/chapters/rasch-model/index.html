@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6 Rasch Model – Twelve Angry Models</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-446bb95c47e297c4caa23668dd0b567d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-69b925365e974ef89ca541e5f85ebc92.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Twelve Angry Models</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#the-rasch-model" id="toc-the-rasch-model" class="nav-link active" data-scroll-target="#the-rasch-model"><span class="book-number">6.1</span> The Rasch Model</a>
+  <ul class="collapse">
+  <li><a href="#the-rasch-model-motivation" id="toc-the-rasch-model-motivation" class="nav-link" data-scroll-target="#the-rasch-model-motivation"><span class="book-number">6.1.1</span> Motivation</a></li>
+  <li><a href="#the-rasch-model-model" id="toc-the-rasch-model-model" class="nav-link" data-scroll-target="#the-rasch-model-model"><span class="book-number">6.1.2</span> Model</a></li>
+  <li><a href="#the-rasch-model-mechanics" id="toc-the-rasch-model-mechanics" class="nav-link" data-scroll-target="#the-rasch-model-mechanics"><span class="book-number">6.1.3</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#class-exam" id="toc-class-exam" class="nav-link" data-scroll-target="#class-exam"><span class="book-number">6.2</span> <em>Class Exam</em></a>
+  <ul class="collapse">
+  <li><a href="#class-exam-data" id="toc-class-exam-data" class="nav-link" data-scroll-target="#class-exam-data">Data</a></li>
+  <li><a href="#class-exam-results" id="toc-class-exam-results" class="nav-link" data-scroll-target="#class-exam-results">Results</a></li>
+  </ul></li>
+  <li><a href="#risk-perception" id="toc-risk-perception" class="nav-link" data-scroll-target="#risk-perception"><span class="book-number">6.3</span> <em>Risk Perception</em></a>
+  <ul class="collapse">
+  <li><a href="#risk-perception-data" id="toc-risk-perception-data" class="nav-link" data-scroll-target="#risk-perception-data">Data</a></li>
+  <li><a href="#risk-perception-results" id="toc-risk-perception-results" class="nav-link" data-scroll-target="#risk-perception-results">Results</a></li>
+  </ul></li>
+  <li><a href="#cricket-santa" id="toc-cricket-santa" class="nav-link" data-scroll-target="#cricket-santa"><span class="book-number">6.4</span> <em>Cricket Santa</em></a>
+  <ul class="collapse">
+  <li><a href="#cricket-santa-data" id="toc-cricket-santa-data" class="nav-link" data-scroll-target="#cricket-santa-data">Data</a></li>
+  </ul></li>
+  <li><a href="#hierarchical-rasch-model" id="toc-hierarchical-rasch-model" class="nav-link" data-scroll-target="#hierarchical-rasch-model"><span class="book-number">6.5</span> Hierarchical Rasch Model</a>
+  <ul class="collapse">
+  <li><a href="#hierarchical-rasch-model-motivation" id="toc-hierarchical-rasch-model-motivation" class="nav-link" data-scroll-target="#hierarchical-rasch-model-motivation">Motivation</a></li>
+  <li><a href="#hierarchical-rasch-model-model" id="toc-hierarchical-rasch-model-model" class="nav-link" data-scroll-target="#hierarchical-rasch-model-model"><span class="book-number">6.5.1</span> Model</a></li>
+  <li><a href="#hierarchical-rasch-model-mechanics" id="toc-hierarchical-rasch-model-mechanics" class="nav-link" data-scroll-target="#hierarchical-rasch-model-mechanics"><span class="book-number">6.5.2</span> Mechanics</a></li>
+  </ul></li>
+  <li><a href="#critic-content" id="toc-critic-content" class="nav-link" data-scroll-target="#critic-content"><span class="book-number">6.6</span> <em>Critic Content</em></a>
+  <ul class="collapse">
+  <li><a href="#critic-content-data" id="toc-critic-content-data" class="nav-link" data-scroll-target="#critic-content-data"><span class="book-number">6.6.1</span> Data</a></li>
+  <li><a href="#critic-content-results" id="toc-critic-content-results" class="nav-link" data-scroll-target="#critic-content-results"><span class="book-number">6.6.2</span> Results</a></li>
+  </ul></li>
+  <li><a href="#formal-details" id="toc-formal-details" class="nav-link" data-scroll-target="#formal-details"><span class="book-number">6.7</span> Formal Details</a>
+  <ul class="collapse">
+  <li><a href="#formal-details-rasch-model" id="toc-formal-details-rasch-model" class="nav-link" data-scroll-target="#formal-details-rasch-model"><span class="book-number">6.7.1</span> Rasch model</a></li>
+  <li><a href="#formal-details-hierarchical-rasch-model" id="toc-formal-details-hierarchical-rasch-model" class="nav-link" data-scroll-target="#formal-details-hierarchical-rasch-model"><span class="book-number">6.7.2</span> Hierarchical Rasch model</a></li>
+  <li><a href="#formal-details-jasp-implementation" id="toc-formal-details-jasp-implementation" class="nav-link" data-scroll-target="#formal-details-jasp-implementation"><span class="book-number">6.7.3</span> JASP Implementation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">6 Rasch Model</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-rasch-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-rasch-model"><span class="book-number">6.1</span> The Rasch Model</h2>
+<section id="the-rasch-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-rasch-model-motivation"><span class="book-number">6.1.1</span> Motivation</h3>
+<p>The Rasch model is the simplest form of a more general class of psychometric models known as item response theory models <span class="citation" data-cites="wilson2008explanatory">(<a href="#ref-wilson2008explanatory" role="doc-biblioref">Wilson et al. 2008</a>)</span>. These models are motivated by the problem of measuring people’s ability on the basis of their performance in evaluative tests.</p>
+<p>As a a concrete example, <a href="#figure-classExamOriginal">Figure&nbsp;6.1</a> shows the grading of a multiple choice exam. A total of 101 students completed the exam, which consisted of 40 compulsory four-alternative questions. Each column represents a student, each column represents a question, and a blue square means the person answered the question correctly.</p>
+<div id="figure-classExamOriginal" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/classMCQoriginalorder.png" class="img-fluid" style="width: 100%;" alt="Figure 6.1: The performance of 101 students on an exam with 40 questions."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.1:</span> The performance of 101 students on an exam with 40 questions.</p></div>
+<p>It is clear from <a href="#figure-classExamOriginal">Figure&nbsp;6.1</a> that some students performed better on the exam than others. For example, student 81 answered almost all of the questions correctly, but student 1 in the first column made many more incorrect answers. It is also clear that the students found some questions more difficult than others. For example, the first question in the top row was answered correctly by most of the students, but question 38 near the bottom row was rarely answered correctly.</p>
+<p>The intuition underlying the Rasch model is that the difference in question difficulties has implications for assessing student performance. If two students both have 37 correct answers, but one of them made mistakes for three easy questions, while the other made mistakes for three hard questions, it may be that their abilities are not the same. Perhaps the first student just made trivial errors on the easy questions, and understands the material well, but the second student has failed to understand some of the more difficult material being assessed. Other interpretations may be reasonable too: the point is that the total correct is not necessarily the complete story, and question difficulty matters.</p>
+<p>Considerations of question difficulty become even more important if different students complete different sets of questions. For example, if one version of an exam contains easier questions, then a score of 37 does not indicate as much ability as the same score on a more difficult version of the exam. The Rasch model addresses this issue by making simultaneous inferences about how both a person’s ability and the difficulty of the question interact to determine the likelihood of a correct answer.</p>
+</section>
+<section id="the-rasch-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-rasch-model-model"><span class="book-number">6.1.2</span> Model</h3>
+<p>The Rasch model assumes that each person has a latent <em>ability</em> and each question has a latent <em>difficulty</em>. The ability of the person&nbsp;<span class="math inline">p</span> is <span class="math inline">\alpha_p</span> and the difficulty of the question&nbsp;<span class="math inline">q</span> is <span class="math inline">\beta_q</span>. When a person answers a question, the ability of the person and the difficulty of the question combine to determine the probability they will answer the question correctly. The observed data take the form <span class="math inline">y_{pq}=1</span> is the person&nbsp;<span class="math inline">p</span> answered the question&nbsp;<span class="math inline">q</span> correctly, and <span class="math inline">y_{pq}=0</span> if they did not.</p>
+<p>In principle the “person” could be some sort of individual decision source that is not a person: an artificially intelligent agent, a group of people, or something else. For most of the other models in this book, we have used the term “individual” to capture the generality of potential decision sources. But terms like “person ability” are so deeply embedded in the psychometric literature that we refer to the individuals as “people” for the Rasch model.</p>
+<section id="the-rasch-model-model-dominance-and-response-probability" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-rasch-model-model-dominance-and-response-probability">Dominance and response probability</h4>
+<p>The Rasch model assumes that the probability person <span class="math inline">p</span> answers question <span class="math inline">q</span> correctly depends on the difference between the person’s ability and the question’s difficulty. This difference <span class="math inline">\alpha_p - \beta_q</span> is called the <em>dominance</em> .</p>
+<div id="figure-logisticLink" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/raschLogistic.png" class="img-fluid" style="width: 100%;" alt="Figure 6.2: The logistic link function relating the dominance to the probability of a correct response in the Rasch model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.2:</span> The logistic link function relating the dominance to the probability of a correct response in the Rasch model.</p></div>
+<p>A logistic link function is used to translate the dominance to a probability <span class="math inline">\theta_{pq}</span> that the person answers the question correctly. This link function is the curve shown in <a href="#figure-logisticLink">Figure&nbsp;6.2</a>. If the difference is zero—that is, if the person’s ability is the same as the question’s difficulty—the probability of a correct answer is 0.5. The more a person’s ability exceeds a question’s difficulty, making the dominance a larger positive number, the greater the probability of a correct answer. For example, if the dominance is <span class="math inline">+3</span> the probability of a correct answer is about 95%. In the other direction, the more a question’s difficulty exceeds a person’s ability, making the dominance a more negative number, the smaller the probability of a correct answer. For example, is the dominance is <span class="math inline">-1</span>, the probability of a correct answer is about 30%.</p>
+</section>
+<section id="the-rasch-model-model-guttman-ideal-assumptions" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-rasch-model-model-guttman-ideal-assumptions">Guttman ideal assumptions</h4>
+<p>The Rasch model assumes that person abilities and question difficulties are fixed numbers that lie on the same scale, and are directly comparable. This means that the ability of a person is the same for all questions, and the difficulty of a question is the same for all people. This situation is shown in <a href="#figure-raschLogic">Figure&nbsp;6.3</a>. The abilities of four people <span class="math inline">\alpha_1, \ldots, \alpha_4</span> and the difficulties of three questions <span class="math inline">\beta_1,\ldots,\beta_3</span> are shown. The probability a person answers a question correctly depends only on the difference between the corresponding <span class="math inline">\alpha</span> and <span class="math inline">\beta_q</span> values.</p>
+<div id="figure-raschLogic" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/raschLogic.png" class="img-fluid" style="width: 100%;" alt="Figure 6.3: The consequences of the Guttman ideal assumptions in the Rasch model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.3:</span> The consequences of the Guttman ideal assumptions in the Rasch model.</p></div>
+<p>One consequence of these assumptions is that, because person&nbsp;1 has more ability than person&nbsp;2—<span class="math inline">\alpha_1</span> is greater than <span class="math inline">\alpha_2</span>–they have a greater probability of answering each of the questions correctly. Applying this consequence to all of the people and questions leads to a constraint on the probabilities of correct answers known as the <em>Guttman ideal</em>. It is demonstrated in the bottom-left panel of <a href="#figure-raschLogic">Figure&nbsp;6.3</a>, in which the people are ordered from highest to lowest ability from left to right, and the questions are ordered from easiest to hardest from top to bottom. The probability of a correct response has to be maximal at the top left, where the person with the highest ability (person&nbsp;1) answers the easiest question (question&nbsp;1). The probabilities of correct responses are then constrained to decrease moving to the right or downwards, as people with lower ability answer questions having greater difficulty. In terms of observed responses, the Guttman ideal is shown in the bottom-center panel. There is a boundary that separates a solid block of correct responses from the incorrect responses. The constraint, however, applies to the underlying probabilities, not the observed responses. This means that response patterns like those shown in the bottom-right panel are possible, even when the ideal is met.</p>
+<p>The reason the Guttman ideal matters is that it impacts what sort of data are appropriately analyzed by the Rasch model. The assumptions of fixed and commensurable abilities and difficulties means that the model is not naturally applied to situations in which questions span different topics of expertise, or people’s abilities vary across the topics covered by questions. If one person is good at history questions and another is good at geography questions, that could lead to a situation in which person&nbsp;1 is better at question&nbsp;1 but person&nbsp;2 is better at question&nbsp;2, violating the Guttman ideal. Fundamentally, because the Rasch model uses a single representational dimension to measure ability and difficulty, it assumes that there is a single type of knowledge or other cognitive capability being assessed.</p>
+<div id="figure-raschModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/raschModel.png" class="img-fluid" style="width: 100%;" alt="Figure 6.4: The structure of the Rasch model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.4:</span> The structure of the Rasch model.</p></div>
+<p><a href="#figure-raschModel">Figure&nbsp;6.4</a> summarizes the latent parameters and observed data for the Rasch model. The latent parameters are the person abilities <span class="math inline">\alpha_p</span> for the person&nbsp;<span class="math inline">p</span> and the question difficulties <span class="math inline">\beta_q</span> for the question&nbsp;<span class="math inline">q</span>. The observed data are the correct and incorrect responses <span class="math inline">y_{pq}</span>.</p>
+</section>
+</section>
+<section id="the-rasch-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="the-rasch-model-mechanics"><span class="book-number">6.1.3</span> Mechanics</h3>
+<p><a href="#table-RaschModelJASP">Table&nbsp;6.1</a> details the meaning of the parameters and variables in the Rasch model, their name in the model as shown in <a href="#figure-raschModel">Figure&nbsp;6.4</a>, and their name in JASP.</p>
+<div id="table-RaschModelJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;6.1:</span> The meaning of the parameters and variables in the Rasch model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 64%">
+<col style="width: 14%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: center;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">person ability</td>
+<td style="text-align: center;"><span class="math inline">\alpha</span></td>
+<td style="text-align: left;"><code>alpha[p]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">question difficulty</td>
+<td style="text-align: center;"><span class="math inline">\beta_q</span></td>
+<td style="text-align: left;"><code>beta[q]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">accuracy of observed answer</td>
+<td style="text-align: center;"><span class="math inline">y_{pq}</span></td>
+<td style="text-align: left;"><code>y[p, q]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>probability of a correct answer</td>
+<td style="text-align: center;"><span class="math inline">\theta</span></td>
+<td style="text-align: left;"><code>theta[p, q]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-rasch-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-rasch-model-mechanics-input-data">Input data</h4>
+<p><a href="#table-raschDataJASP">Table&nbsp;6.2</a> shows the general data format using some of the data from the <em>Class Exam</em> example.</p>
+<div id="table-raschDataJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;6.2:</span> JASP data format for Rasch model.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> person</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> question</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> correct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Note that a <em>long</em> rather than <em>wide</em> data format is used. This is because the JASP data structure needs to be defined with a fixed number of columns. A wide format would have different numbers of columns depending on the number of questions. A long data format always uses the same three columns, with each row corresponding to the observed accuracy of a person answering a question.</p>
+<p>The three columns are</p>
+<ul>
+<li><p><code>person</code>: the person who answered the question</p></li>
+<li><p><code>question</code>: the question that was answered</p></li>
+<li><p><code>correct</code>: the value 1 if the questions was answered correctly and 0 if it was answered incorrectly</p></li>
+</ul>
+<p>The identifying numbers for people and questions are required to start at 1 and be numbered consecutively. There is no requirement that the rows be entered in any specific order. There is also no requirement that every person is observed to answer every question. If there are missing data, that combination of person and question should not be included as a row in the data.</p>
+</section>
+<section id="the-rasch-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="the-rasch-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides three analyses.</p>
+<ul>
+<li><p><strong>person ability and question difficulty posteriors</strong>: the posterior distributions of the person abilities <span class="math inline">\alpha_p</span> and question difficulties <span class="math inline">\beta_q</span></p></li>
+<li><p><strong>posterior predictions</strong>: the posterior means of probabilities <span class="math inline">\theta_{pq}</span> for every person answering every question correctly</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="class-exam" class="level2 page-columns page-full">
+<h2 data-anchor-id="class-exam"><span class="book-number">6.2</span> <em>Class Exam</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/06-rasch/classExam/classExam.jasp"><code>classExam.jasp</code></a></p>
+</div></div><p>A first application of the Rasch model considers the class exam data presented in <a href="#figure-classExamOriginal">Figure&nbsp;6.1</a>, in which 101 students answered 40 questions.</p>
+<section id="class-exam-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="class-exam-data">Data</h3>
+<div id="figure-classExam" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/classMCQ.png" class="img-fluid" style="width: 100%;" alt="Figure 6.5: The performance of 101 students on an exam with 40 questions."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.5:</span> The performance of 101 students on an exam with 40 questions.</p></div>
+<p><a href="#figure-classExam">Figure&nbsp;6.5</a> shows the same data as <a href="#figure-classExamOriginal">Figure&nbsp;6.1</a>, but with a different organization. In <a href="#figure-classExam">Figure&nbsp;6.5</a>, students are ordered in terms of decreasing numbers of correct answers from left to right, and questions are ordered in terms of increasing numbers of correct answers from top to bottom.</p>
+<p>Structured this way, it is possible to assess visually whether the data are roughly consistent with the Guttman ideal. The presence of predominantly correct answers in the top left and predominantly incorrect answers in the bottom right provide some evidence of consistency.</p>
+</section>
+<section id="class-exam-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="class-exam-results">Results</h3>
+<section id="class-exam-results-question-difficulties" class="level4 page-columns page-full">
+<h4 data-anchor-id="class-exam-results-question-difficulties">Question difficulties</h4>
+<p><a href="#figure-difficultyClassExamPosterior">Figure&nbsp;6.6</a> summarizes the marginal posterior distributions of the question difficulties abilities. Because the questions have been ordered in terms of the number of students who answered them correctly, it is not surprising that their inferred difficulties increase. One notable feature of the results is that question 40 is very likely to be something of an outlier, in the sense that it is probably much more difficult than all of the other questions.</p>
+<div id="figure-difficultyClassExamPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_classExam_DifficultyPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.6: The posterior means and 95% credible intervals of the posterior distributions of the question difficulties beta_q for the class exam data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.6:</span> The posterior means and 95% credible intervals of the posterior distributions of the question difficulties <span class="math inline">\beta_q</span> for the class exam data.</p></div>
+</section>
+<section id="class-exam-results-person-abilities" class="level4 page-columns page-full">
+<h4 data-anchor-id="class-exam-results-person-abilities">Person abilities</h4>
+<p><a href="#figure-abilityClassExamPosterior">Figure&nbsp;6.7</a> summarizes the marginal posterior distributions of the student abilities. The circular markers show the posterior mean and the error bars show the 95% credible interval for each student. Because the students have been ordered in terms of the number of questions they answered correctly, it is not surprising that their inferred abilities decrease. In fact, the inferred abilities track the total number of correct answers for each student. For example, student&nbsp;1 got 39 correct answers, student&nbsp;2 got 28 correct answers, students&nbsp;3, 4, and 5 got 36 correct answers and so on. Even though students&nbsp;3, 4, and 5 got the same total by getting slightly different sets of questions correct and incorrect, <a href="#figure-abilityClassExamPosterior">Figure&nbsp;6.7</a> shows that their abilities are very similar.</p>
+<div id="figure-abilityClassExamPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_classExam_AbilityPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.7: The posterior means and 95% credible intervals of the posterior distributions of the person abilities alpha for the class exam data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.7:</span> The posterior means and 95% credible intervals of the posterior distributions of the person abilities <span class="math inline">\alpha</span> for the class exam data.</p></div>
+</section>
+</section>
+</section>
+<section id="risk-perception" class="level2 page-columns page-full">
+<h2 data-anchor-id="risk-perception"><span class="book-number">6.3</span> <em>Risk Perception</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/06-rasch/riskPerception/riskPerception.jasp"><code>riskPerception.jasp</code></a></p>
+</div></div><p>This example involves people’s subjective assessment of risk, using the Domain-Specific Risk-Taking (Adult) scale <span class="citation" data-cites="blais2006domain">(DOSPERT: <a href="#ref-blais2006domain" role="doc-biblioref">Blais and Weber 2006</a>)</span>. The DOSPERT is a psychometric test for measuring people’s risk taking propensities and their perception of risk. It involves 30 statements that describe different situations, such as “going camping in the wilderness” and “piloting a small plane,” that potentially involve risk, and asks people to make personal judgments about the level of risk for each. Because there are no correct answers to these sorts of judgments, this example is different from the class exam example, and shows how opinions or preferences can be inferred by the Rasch model.</p>
+<section id="risk-perception-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="risk-perception-data">Data</h3>
+<p>The data involve the the responses of 207 people to the risk perception part of the DOSPERT, in which people are asked “For each of the following statements, please indicate how risky you perceive each situation,” and respond on a seven-point Likert scale that ranges from “not at all risky” to “extremely risky.”</p>
+<p><a href="#figure-riskPerception">Figure&nbsp;6.8</a> shows their thresholded responses, with blue lines representing responses of 5, 6, or 7 (“risky”, “very risky”, and “extremely risky”) that correspond to a belief there is risk involved. The people are ordered from left to right in terms of an increasing number of risky responses. The situations are ordered from top to bottom in terms of increasing numbers of people perceiving risk.</p>
+<div id="figure-riskPerception" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/riskPerception.png" class="img-fluid" style="width: 100%;" alt="Figure 6.8: The responses of 207 people for the DOSPERT risk perception questions. Blue lines indicate that a person perceived the activity to involve risk."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.8:</span> The responses of 207 people for the DOSPERT risk perception questions. Blue lines indicate that a person perceived the activity to involve risk.</p></div>
+<p>The pattern of responses in <a href="#figure-riskPerception">Figure&nbsp;6.8</a> provide some evidence of consistency with the Guttman ideal, which means that the Rasch model can reasonably be applied. In this context, what is usually called the ability of each person is better conceived as their risk propensity, and the difficulty of each situation is better conceived as its inherent appearance of riskiness.</p>
+</section>
+<section id="risk-perception-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="risk-perception-results">Results</h3>
+<section id="risk-perception-results-situation-risk-appearances" class="level4 page-columns page-full">
+<h4 data-anchor-id="risk-perception-results-situation-risk-appearances">Situation risk appearances</h4>
+<p><a href="#figure-appearancePerceptionPosterior">Figure&nbsp;6.9</a> summarizes the marginal posterior distributions of the appearance of risk <span class="math inline">\beta_q</span> for the situations. It is clear that the inferred appearance of risk increases from top to bottom as the situation is perceived by more people to involve risk. It may seems counter-intuitive that the <span class="math inline">\beta_q</span> values decrease as the appearance of risk increases. One way to think about it is that lower values of <span class="math inline">\beta_q</span> correspond to easier questions that are more likely to be answered correctly which, in this context, means situations for which it is easier for people to respond that they perceive risk.</p>
+<div id="figure-appearancePerceptionPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_riskPerception_AppearancePosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.9: The posterior means and 95% credible intervals of the posterior distributions of the situation risk appearances beta_q for the risk perception data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.9:</span> The posterior means and 95% credible intervals of the posterior distributions of the situation risk appearances <span class="math inline">\beta_q</span> for the risk perception data.</p></div>
+</section>
+<section id="risk-perception-results-person-risk-propensities" class="level4 page-columns page-full">
+<h4 data-anchor-id="risk-perception-results-person-risk-propensities">Person risk propensities</h4>
+<p><a href="#figure-riskPropensityPosterior">Figure&nbsp;6.10</a> summarizes the marginal posterior distributions of people’s risk propensities. The circular markers show the posterior mean for <span class="math inline">\alpha_p</span> and the error bars show the 95% credible interval. As expected, the risk propensities increase from left to right, as the number of situations people perceived as risky increases.</p>
+<div id="figure-riskPropensityPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_riskPerception_PropensityPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.10: The posterior means and 95% credible intervals of the posterior distributions of the risk propensities alpha_p for the risk perception data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.10:</span> The posterior means and 95% credible intervals of the posterior distributions of the risk propensities <span class="math inline">\alpha_p</span> for the risk perception data.</p></div>
+</section>
+</section>
+</section>
+<section id="cricket-santa" class="level2 page-columns page-full">
+<h2 data-anchor-id="cricket-santa"><span class="book-number">6.4</span> <em>Cricket Santa</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/06-rasch/cricketSanta/cricketSanta.jasp"><code>cricketSanta.jasp</code></a></p>
+</div></div><p>This example involves naturally occurring data from a social media quiz. In the quiz, people to identify twelve cricket bowlers, based on line drawings of their bowling actions. <a href="#figure-cricketQuiz">Figure&nbsp;6.11</a> shows the line drawings. Why the bowlers are dressed as Santa Claus is unclear.</p>
+<div id="figure-cricketQuiz" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/challenge.jpeg" class="img-fluid" style="width: 100%;" alt="Figure 6.11: Drawings of twelve bowlers presented in the online 'cricket Santa' quiz."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.11:</span> Drawings of twelve bowlers presented in the online “cricket Santa” quiz.</p></div>
+<section id="cricket-santa-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="cricket-santa-data">Data</h3>
+<p>A number of people answered the quiz in the comments section of the social media post, writing a name for one or more of the 12 cricketers. <a href="#figure-cricketSanta">Figure&nbsp;6.12</a> shows the performance of 127 people collated by hand from the social media site. A green rectangle indicates the person provided the correct answer, a red rectangle indicates the person provided an incorrect answer, and a blank space indicates the person did not attempt an answer.</p>
+<div id="figure-cricketSanta" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/cricketData2.png" class="img-fluid" style="width: 100%;" alt="Figure 6.12: The responses of 127 people to the cricket Santa quiz."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.12:</span> The responses of 127 people to the cricket Santa quiz.</p></div>
+<p>The questions are ordered from top to bottom in the same order as the quiz image shown in <a href="#figure-cricketQuiz">Figure&nbsp;6.11</a>. The people are ordered from left to right first in terms of the number of answers they provided and secondly in terms of their number of correct answers. This means that all people who answered all 12 questions are shown first, all people who answered 11 of the 12 questions are shown second, and so on, and that, for example, among the people who answered all 12 questions, those who answered the most correctly are shown first.</p>
+<p>The behavioral data in <a href="#figure-cricketSanta">Figure&nbsp;6.12</a> suggests that the questions have different levels of difficulty. Cricket fans likely appreciate this from looking at <a href="#figure-cricketQuiz">Figure&nbsp;6.11</a>. For example, player&nbsp;1 is pretty clearly Jasprit Bumrah, but player&nbsp;6 is less obvious (Waqar Younis, Jeff Thomson, … ?). In terms of the behavioral data in <a href="#figure-cricketSanta">Figure&nbsp;6.12</a>, questions&nbsp;4, 6, and 11 seem to be difficult, with many incorrect answers. Questions&nbsp;1, 3, 9, and 10, on the other hand, appear to be relatively easy.</p>
+<p>Since different people answered different questions, it seems intuitively important that the difficulty of the questions they answered affects any assessment of the people’s abilities to identify the cricketers. This is the sort of challenge the Rasch model is especially well suited for.</p>
+<section id="cricket-santa-data-question-difficulties" class="level4 page-columns page-full">
+<h4 data-anchor-id="cricket-santa-data-question-difficulties">Question difficulties</h4>
+<p><a href="#figure-difficultyCricketSantaPosterior">Figure&nbsp;6.13</a> shows the marginal posterior distributions for the 12 question as vertical violin plots. The width of the violin corresponds to the marginal density of <span class="math inline">\beta_q</span> at each difficulty value on the latent scale. The inferences match intuitions from <a href="#figure-cricketSanta">Figure&nbsp;6.12</a>, with questions&nbsp;4, 6, and 11 having greater difficulty than questions&nbsp;1, 3, 9, and 10.</p>
+<div id="figure-difficultyCricketSantaPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_cricketSantah2h4_DifficultyPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.13: The posterior means and 95% credible intervals of the posterior distributions of the question difficulties beta_q for the cricket Santa data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.13:</span> The posterior means and 95% credible intervals of the posterior distributions of the question difficulties <span class="math inline">\beta_q</span> for the cricket Santa data.</p></div>
+</section>
+<section id="cricket-santa-data-person-abilities" class="level4 page-columns page-full">
+<h4 data-anchor-id="cricket-santa-data-person-abilities">Person abilities</h4>
+<p><a href="#figure-abilityCricketSantaPosterior">Figure&nbsp;6.14</a> summarizes the marginal posterior distributions of the person abilities. The circular markers show the posterior mean and the error bars show the 95% credible intervals for the <span class="math inline">\alpha</span> ability parameters.</p>
+<div id="figure-abilityCricketSantaPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_cricketSantah2h4_AbilityPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.14: The posterior means and 95% credible intervals of the posterior distributions of the person abilities alpha for the cricket Santa data."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.14:</span> The posterior means and 95% credible intervals of the posterior distributions of the person abilities <span class="math inline">\alpha</span> for the cricket Santa data.</p></div>
+<p>The ability inferences in <a href="#figure-abilityCricketSantaPosterior">Figure&nbsp;6.14</a>are sensitive to—in fact, are inferred jointly with—the question difficulties shown in <a href="#figure-difficultyCricketSantaPosterior">Figure&nbsp;6.13</a>. One concrete example of this co-dependence is provided by the last six people, from person 122 to person 127. As the behavioral data in <a href="#figure-cricketSanta">Figure&nbsp;6.12</a>, each of these people attempted exactly one question, but answered it incorrectly. Because they only answered one question, the inferences about their abilities has large uncertainty. But, there are small variations in the posterior means that reflect the difficulty of the single question they got wrong. For example, person&nbsp;127 got question&nbsp;11 wrong, which is a difficult question, while person&nbsp;122 got the easier question&nbsp;9 wrong. Accordingly, the posterior mean ability for person&nbsp;127 is larger than that for person&nbsp;122.</p>
+<p>Another concrete example relates to the highlighted person&nbsp;41 and person&nbsp;42 immediately following. <a href="#figure-cricketSanta">Figure&nbsp;6.12</a> shows that both people answered 11 questions with 3 incorrect responses. Person&nbsp;42 made mistakes on questions&nbsp;4, 6, and 11, which are the most difficult questions, and did not answer question&nbsp;12. Person&nbsp;41 also made mistakes on questions&nbsp;4 and 11, but did not attempt to answer the difficult question&nbsp;6, and made a mistake with the easy question&nbsp;2. These patterns suggest that person&nbsp;42 has greater ability, despite their identical correct and incorrect counts. The posterior distributions represent this possible difference.</p>
+</section>
+<section id="cricket-santa-data-posterior-predictions" class="level4 page-columns page-full">
+<h4 data-anchor-id="cricket-santa-data-posterior-predictions">Posterior predictions</h4>
+<p>The Rasch model makes posterior predictions for the probability that every person answers every question correctly. For the 925 answers actually provided, these posterior predictions provide a way to assess the descriptive adequacy of the model. For the remaining 599 person-question combinations that were not answered, the posterior predictions provide an expectation about whether they would have been answered accurately.</p>
+<div id="figure-predictionsCricketSanta" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/rasch_1_cricketSantah2h4_predictions.png" class="img-fluid" style="width: 100%;" alt="Figure 6.15: The posterior predictive expectations of accuracy for every person-question combination, with the observed accuracy data overlaid."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.15:</span> The posterior predictive expectations of accuracy for every person-question combination, with the observed accuracy data overlaid.</p></div>
+<p><a href="#figure-predictionsCricketSanta">Figure&nbsp;6.15</a> provides a visualization of this posterior predictive analysis. The background colors represent the posterior predictive mean of the probability each person answers each question correctly. Green colors represent high probabilities of correct decisions and red colors represent high probabilities of incorrect decisions. The overlaid rectangles in <a href="#figure-predictionsCricketSanta">Figure&nbsp;6.15</a> show the observed data, in the same way as <a href="#figure-cricketSanta">Figure&nbsp;6.12</a>. There are observed data that the model does not describe well. For example, the fourth person answered question 10 incorrectly, but the posterior predictive expectation is a high probability of a correct answer. For the most part, however, the model describes the data well.</p>
+<p>The posterior predictive expectations use the Rasch model to generalize beyond the observed data. There are some green and red horizontal bands for questions that are especially easy or difficult, corresponding to the expectation that most people will answer these questions correctly or incorrectly. For questions with intermediate difficulty, the bands change from green towards red moving from left to right, corresponding to the expectation that people with higher ability will answer these questions correctly, but people with lower ability will not. For example, although person 127 did not answer question 4, the expectation is that they would have answered it incorrectly.</p>
+</section>
+</section>
+</section>
+<section id="hierarchical-rasch-model" class="level2 page-columns page-full">
+<h2 data-anchor-id="hierarchical-rasch-model"><span class="book-number">6.5</span> Hierarchical Rasch Model</h2>
+<section id="hierarchical-rasch-model-motivation" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-rasch-model-motivation">Motivation</h3>
+<p>The non-hierarchical Rasch model measures person abilities and question difficulties. A hierarchical extension allows for group structure among people or among questions (or both). In the context of the <em>Class Exam</em> example in which students completing questions, the students could be grouped in terms of age ranges, and the questions could be grouped in terms of the different content areas they address. The assumption is that each group has its own mean ability or difficulty, allowing the groups to be compared to one another.</p>
+<p>The hierarchical Rasch model is related to what are known as <em>explanatory</em> item response theory models <span class="citation" data-cites="wilson2008explanatory">(<a href="#ref-wilson2008explanatory" role="doc-biblioref">Wilson et al. 2008</a> Table&nbsp;4)</span>. In terms of the nomenclature in this literature, the basic Rasch model is “doubly descriptive” because the parameters simply measure person ability and question difficulty. They do not attempt to account for why people have different abilities, or why questions have different difficulties. Models that are “person explanatory” incorporate observed information about people—such as their age group—and model the relationship between this covariate information and their ability. Model that are “item explanatory” adopt the same approach in relation to questions. Models are “doubly explanatory” do both, as well as modeling the interaction. The hierarchical Rasch model we use has a different statistical definition, but the same conceptual goals, as the doubly-descriptive Rasch models. One key difference is that the hierarchical model does not attempt to model interactions.</p>
+</section>
+<section id="hierarchical-rasch-model-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-rasch-model-model"><span class="book-number">6.5.1</span> Model</h3>
+<p><a href="#figure-raschExplanatoryModel">Figure&nbsp;6.16</a> summarizes the structure of the hierarchical Rasch model. The observed variables include the responses <span class="math inline">y_{pq}</span> and the group membership of each person <span class="math inline">g_p^\alpha</span> and each question <span class="math inline">g_q^\beta</span>. The hierarchical parameters <span class="math inline">\mu_g^\alpha</span> and <span class="math inline">\mu_g^\beta</span> correspond to the mean ability and mean difficulty of the groups of people and questions. Note that there are no group standard deviations. Although not shown in <a href="#figure-raschExplanatoryModel">Figure&nbsp;6.16</a>, the group distributions are also used to sample representative group abilities <span class="math inline">\tilde{\alpha}_g</span> and group difficulties <span class="math inline">\tilde{\beta}_g</span>.</p>
+<div id="figure-raschExplanatoryModel" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/explanatoryRaschModel.png" class="img-fluid" style="width: 100%;" alt="Figure 6.16: The structure of the hierarchical Rasch model."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.16:</span> The structure of the hierarchical Rasch model.</p></div>
+</section>
+<section id="hierarchical-rasch-model-mechanics" class="level3 page-columns page-full">
+<h3 data-anchor-id="hierarchical-rasch-model-mechanics"><span class="book-number">6.5.2</span> Mechanics</h3>
+<p><a href="#table-RaschModelExplanatoryJASP">Table&nbsp;6.3</a> details the meaning of the parameters and variables in the explanatory Rasch model, their name in the model as shown in <a href="#figure-raschModel">Figure&nbsp;6.4</a>, and their name in JASP. The new variables are the assignments of people <span class="math inline">g_p^\alpha</span> and questions <span class="math inline">g_q^\beta</span> to groups, the mean person ability <span class="math inline">\mu_g^\alpha</span> and question difficulty <span class="math inline">\mu_g^\beta</span> for each group, and the representative person ability <span class="math inline">\tilde{\alpha}_g</span> and question difficulty <span class="math inline">\tilde{\beta}_g</span> for each group.</p>
+<div id="table-RaschModelExplanatoryJASP">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;6.3:</span> The meaning of the parameters and variables in the explanatory Rasch model, with their model and JASP names.</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Name</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">JASP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">person ability</td>
+<td style="text-align: left;"><span class="math inline">\alpha_p</span></td>
+<td style="text-align: left;"><code>alpha[p]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">question difficulty</td>
+<td style="text-align: left;"><span class="math inline">\beta_q</span></td>
+<td style="text-align: left;"><code>beta[q]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">probability of a correct answer</td>
+<td style="text-align: left;"><span class="math inline">\theta_{pq}</span></td>
+<td style="text-align: left;"><code>theta[p,q]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">person group</td>
+<td style="text-align: left;"><span class="math inline">g_p^\alpha</span></td>
+<td style="text-align: left;"><code>personGroup[p]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">question group</td>
+<td style="text-align: left;"><span class="math inline">g_q^\beta</span></td>
+<td style="text-align: left;"><code>questionGroup[q]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">mean group ability</td>
+<td style="text-align: left;"><span class="math inline">\mu_g^\alpha</span></td>
+<td style="text-align: left;"><code>muAlpha[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">mean question difficulty</td>
+<td style="text-align: left;"><span class="math inline">\mu_g^\beta</span></td>
+<td style="text-align: left;"><code>muBeta[g]</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><span class="rule-above"></span>representative group ability</td>
+<td style="text-align: left;"><span class="math inline">\tilde{\alpha}_g</span></td>
+<td style="text-align: left;"><code>alphaRep[g]</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">representative question difficulty</td>
+<td style="text-align: left;"><span class="math inline">\tilde{\beta}_g</span></td>
+<td style="text-align: left;"><code>betaRep[g]</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="hierarchical-rasch-model-mechanics-input-data" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-rasch-model-mechanics-input-data">Input data</h4>
+<p>Table&nbsp; <a href="#table-raschDataJASP">Table&nbsp;6.2</a> shows the general data format using some of the data from the <em>Critic Content</em> example.</p>
+<div id="table-raschExplantoryDataJASP" class="jasp-data">
+<table class="caption-top table">
+<caption><span class="book-number">Table&nbsp;6.4:</span> JASP data format for the explanatory Rasch model.</caption>
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> person</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> question</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> correct</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> personGroup</th>
+<th style="text-align: center;"><img src="figures/scale.png" class="icon img-fluid" style="width:3.5mm"> questionGroup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+<td style="text-align: center;"><span class="math inline">\cdots</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code>person</code>, <code>question</code>, and <code>correct</code> data continue to be provided in a long format. The new <code>personGroup</code> and <code>questionGroup</code> data are provided once for each person and question. Table&nbsp; shows part of an example with six people and four questions. This means that the <code>personGroup</code> column has six entries and the <code>questionGroup</code> column has four entries. If there is only one person or question group, then all of the people or questions should be assigned to group <code>1</code>.</p>
+</section>
+<section id="hierarchical-rasch-model-mechanics-output-analyses" class="level4 page-columns page-full">
+<h4 data-anchor-id="hierarchical-rasch-model-mechanics-output-analyses">Output analyses</h4>
+<p>The JASP implementation provides four analyses.</p>
+<ul>
+<li><p><strong>individual ability and difficulty posteriors</strong>: the posterior distributions of the person abilities <span class="math inline">\alpha_p</span> and question difficulties <span class="math inline">\beta_q</span></p></li>
+<li><p><strong>group ability and difficulty</strong>: the marginal and joint posterior distributions for the group means of person ability <span class="math inline">\mu_g^\alpha</span> and question difficulty <span class="math inline">\mu_g^\beta</span> for each group</p></li>
+<li><p><strong>representative ability and difficulty</strong>: the marginal and joint posterior distributions for the representative person ability <span class="math inline">\tilde{\alpha}_g</span> and question difficulty <span class="math inline">\tilde{\beta}_g</span> for each group</p></li>
+<li><p><strong>posterior predictions</strong>: the posterior means of probabilities <span class="math inline">\theta_{pq}</span> for every person answering every question correctly</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="critic-content" class="level2 page-columns page-full">
+<h2 data-anchor-id="critic-content"><span class="book-number">6.6</span> <em>Critic Content</em></h2>
+
+<div class="no-row-height column-margin jasp-margin column-container"><div class="">
+<p><a href="https://github.com/mdlee/twelveAngryModels/blob/main/jasp/06-rasch/criticContent/criticContent.jasp"><code>criticContent.jasp</code></a></p>
+</div></div><p><a href="https://www.rottentomatoes.com/">Rotten tomatoes</a> is a review aggregation website for movies. Both general users and expert movie critics can rate movies as “fresh” or “rotten.” This application involves a <a href="https://www.kaggle.com/datasets/stefanoleone992/rotten-tomatoes-movies-and-critic-reviews-dataset?select=rotten_tomatoes_critic_reviews.csv">data set</a> collected from the rotten tomatoes site. It is the same data set as was used for the <em>Movie Critics</em> application in <a href="../../chapters/success-rate/index.html#movie-ratings">Chapter&nbsp;1.8</a>.</p>
+<p>The Rasch model is well suited to understanding the latent tendencies of critics and the latent qualities of movies. Person ability can be interpreted as something like a critic’s standards for giving a fresh rating. Question difficulty can be interpreted as something like the inherent quality (“freshness”) of the movie.</p>
+<p>The hierarchical Rasch model is additionally useful in measuring the ability and difficulty of different groups of critics and movies. This application distinguishes between two groups of critics and three groups of movies. The critics are divided into regular critics and those identified by the Rotten tomatoes site as “top critics.” The top critics are chosen by a selection panel to be those who are well established, influential and prolific. The movies are divided by their content classifications that provide guidance on the appropriate reviewing audience. The common “general audience” (G), “parental guidance recommended” (PG), and “restricted” (R) are used to create groups.</p>
+<section id="critic-content-data" class="level3 page-columns page-full">
+<h3 data-anchor-id="critic-content-data"><span class="book-number">6.6.1</span> Data</h3>
+<p><a href="#figure-criticContent">Figure&nbsp;6.17</a> shows the pattern of fresh and rotten ratings for 200 critics and 60 movies. A blue rectangle indicates the critic gave the movie a fresh rating, a red rectangle indicates a rotten rating, and blank space indicates that the critic did not rate the movie. It is clear that the ratings of movies are relatively sparse: most critics do not rate most movies. This makes the ability of the Rasch model especially useful, because it is able to make inferences about critic standards and movie quality with data that have complicated pattern of missingness.</p>
+<div id="figure-criticContent" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/criticContent_data.png" class="img-fluid" style="width: 100%;" alt="Figure 6.17: Fresh ratings for 137 regular critics (left) and 63 top critics (right) for a set of G rated (top), PG rated (middle) and R rated (bottom) movies. Blue rectangles indicate a fresh rating and red rectangles indicate rotten rating."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.17:</span> Fresh ratings for 137 regular critics (left) and 63 top critics (right) for a set of G rated (top), PG rated (middle) and R rated (bottom) movies. Blue rectangles indicate a fresh rating and red rectangles indicate rotten rating.</p></div>
+<p>The groups of critic and movies are shown by dividing dashed black lines in <a href="#figure-criticContent">Figure&nbsp;6.17</a>. The first 137 critics are regular critics and the final 63 are top critics. The critics were chosen to be the 200 with the most ratings in the entire data set, although not necessarily those who rated the 60 movies most often. The division between regular and top critics roughly matches the proportion in the entire data sets.</p>
+<p>The first 10 movies are rated G, the next 30 are rated PG, and the final 20 are rated R. These proportions also approximately follow the content ratings of the entire data set. The movies were chosen deliberately in terms of the proportion of fresh ratings in each group, to make the application illustrative. In particular, as is clear from the pattern of fresh and rotten ratings in <a href="#figure-criticContent">Figure&nbsp;6.17</a>, the G-rated movies were chosen to be disproportionately rotten, and the R-rated movies were chosen to be disproportionately fresh.</p>
+</section>
+<section id="critic-content-results" class="level3 page-columns page-full">
+<h3 data-anchor-id="critic-content-results"><span class="book-number">6.6.2</span> Results</h3>
+<section id="critic-content-results-movie-qualities" class="level4 page-columns page-full">
+<h4 data-anchor-id="critic-content-results-movie-qualities">Movie qualities</h4>
+<p><a href="#figure-qualityCriticContentPosterior">Figure&nbsp;6.18</a> shows the marginal posterior distributions for the quality of the 60 movies, presented in the same order as <a href="#figure-criticContent">Figure&nbsp;6.17</a>. The circles correspond to the posterior mean of <span class="math inline">\beta_q</span> and the error bars show 95% credible intervals. The circles are colored according to the G, PG, or R content classification of the movie. It is worth emphasizing that larger values of movie quality make it more difficult for a critic to evaluate the movie as fresh, so thinking of the <span class="math inline">x</span>-axis as “lack of movie quality” may be helpful for interpretation.</p>
+<div id="figure-qualityCriticContentPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalRasch_1_criticContent_QualityPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.18: The posterior means and 95% credible intervals of the movie qualities beta_q for the critic Content data, colored according to content rating."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.18:</span> The posterior means and 95% credible intervals of the movie qualities <span class="math inline">\beta_q</span> for the critic Content data, colored according to content rating.</p></div>
+<p>It is clear that the movie qualities generally cluster into the three content groups. Some of the worst rated PG movies, such as “cats,” “deal of the century,” and “swarm” have similar quality as the G movies, but the clustering is clear. This is consistent with the way the movies were selected, and the pattern of fresh and rotten ratings shown in <a href="#figure-criticContent">Figure&nbsp;6.17</a>.</p>
+<p>The hierarchical structure of the model can be used to make direct inferences about the quality of the G, PG, and R movie groups. <a href="#figure-qualityCriticContentGroupPosterior">Figure&nbsp;6.19</a> shows the marginal posterior means for both the group mean qualities <span class="math inline">\mu_g^\beta</span> and the representative quality <span class="math inline">\tilde{\beta}_g</span> of an individual movie from each group.</p>
+<div id="figure-qualityCriticContentGroupPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalRasch_1_criticContent_movieGroups.png" class="img-fluid" style="width: 100%;" alt="Figure 6.19: The posterior distributions of the movie quality group means (darker shading) and representative individual movie from each group (lighter shading)."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.19:</span> The posterior distributions of the movie quality group means (darker shading) and representative individual movie from each group (lighter shading).</p></div>
+<p>The posteriors for the group means show the ordering of average quality increasing from G to PG to R movies. The representative distributions have more uncertainty, consistent with their goal of inferring the distribution of possibility quality for any movie belonging to each of the groups. Taken together, these data analyzed by the hierarchical Rasch model provide evidence for an average group ordering from G to PG to R, but show that this does not guarantee individual movies in these groups will follow that order. The representative distributions show that there is a non-neglible probability that a PG movie could have higher quality than an R one, and that a G movie could have higher quality than a PG one.</p>
+</section>
+<section id="critic-content-results-critic-standards" class="level4 page-columns page-full">
+<h4 data-anchor-id="critic-content-results-critic-standards">Critic standards</h4>
+<div id="figure-standardCriticContentPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalRasch_1_criticContent_StandardPosterior.png" class="img-fluid" style="width: 100%;" alt="Figure 6.20: The posterior means and 95% credible intervals of the critic standards alpha_q for the critic content data, colored according to regular or top critic status."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.20:</span> The posterior means and 95% credible intervals of the critic standards <span class="math inline">\alpha_q</span> for the critic content data, colored according to regular or top critic status.</p></div>
+<p><a href="#figure-standardCriticContentPosterior">Figure&nbsp;6.20</a> summarizes the marginal posterior distributions for the standards of the 200 critics. The circular markers show the posterior mean of <span class="math inline">\alpha_p</span> and the error bars show the 95% credible intervals. The circles are colored according to whether the critic is a regular or top critic.</p>
+<p>There is significant uncertainty about the standards of all of the critics. This is because of the relatively small number of movies each rated. There is also no obvious difference between the regular and top critics at the individual level.</p>
+<div id="figure-standardCriticContentGroupPosterior" class="quarto-layout-panel" data-layout-ncol="1">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
+<p><img src="figures/hierarchicalRasch_1_criticContent_criticGroups.png" class="img-fluid" style="width: 100%;" alt="Figure 6.21: The posterior means and 95% credible intervals of the posterior distributions of the movie qualities beta_q for the critic content data. Each movie is colored according to its content rating."></p>
+</div>
+</div>
+</div>
+<div class="column-margin margin-caption"><p><span class="book-number">Figure&nbsp;6.21:</span> The posterior means and 95% credible intervals of the posterior distributions of the movie qualities <span class="math inline">\beta_q</span> for the critic content data. Each movie is colored according to its content rating.</p></div>
+<p>The hierarchical structure of the model can again be used to make direct inferences about the standards of the regular and top critic groups. <a href="#figure-standardCriticContentGroupPosterior">Figure&nbsp;6.21</a> shows the marginal posterior means for both the group mean standards <span class="math inline">\mu_g^\alpha</span> and the representative standard <span class="math inline">\tilde{\alpha}_g</span> of an individual critic from each group. The mean and representative distributions are both extremely similar for both critic groups, providing evidence that critic status does not have an influence on the standards they require to rate the movies as fresh.</p>
+<div class="ornament">
+<p>◇</p>
+</div>
+</section>
+</section>
+</section>
+<section id="formal-details" class="level2 page-columns page-full">
+<h2 data-anchor-id="formal-details"><span class="book-number">6.7</span> Formal Details</h2>
+<section id="formal-details-rasch-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-rasch-model"><span class="book-number">6.7.1</span> Rasch model</h3>
+<section id="formal-details-rasch-model-priors" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-rasch-model-priors">Priors</h4>
+<p>The prior for the ability <span class="math inline">\alpha_p</span> is of person&nbsp;<span class="math inline">p</span> is a unit Gaussian <span class="math display">
+\alpha_p \sim \operatorname{Gaussian}\bigl(0,1\bigr), \tag{6.1}
+</span> as is the prior for the difficulty <span class="math inline">\beta_q</span> of question&nbsp;<span class="math inline">q</span> <span class="math display">
+\beta_q \sim \operatorname{Gaussian}\bigl(0,1\bigr). \tag{6.2}
+</span></p>
+</section>
+<section id="formal-details-rasch-model-likelihood" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-rasch-model-likelihood">Likelihood</h4>
+<p>The probability the person&nbsp;<span class="math inline">p</span> answers question&nbsp;<span class="math inline">q</span> correctly is modeled by a logistic link function that maps the dominance <span class="math inline">\alpha_p - \beta_{q}</span> to the probability <span class="math inline">\theta_{pq}</span>: <span class="math display">
+\theta_{pq}  = \dfrac{1}{1+\exp\left\{-\left(\alpha_p - \beta_{q}\right)\right\}}. \tag{6.3}
+</span></p>
+</section>
+<section id="formal-details-rasch-model-jasp-implementation" class="level4 page-columns page-full">
+<h4 data-anchor-id="formal-details-rasch-model-jasp-implementation">JASP implementation</h4>
+<p>The JAGS code is shown below. Note that is structured to accommodate the long data format. The constant <code>nTotal</code> is the total number of observed responses in the data set. The constants <code>nPeople</code> and <code>nQuestions</code> are the total number of people and questions.</p>
+<pre class="jags"><code># Rasch model
+data{
+  nTotal = length(correct)
+  nPeople = max(person)
+  nQuestions = max(question)
+}
+model{
+  # Likelihood in long format
+  for (t in 1:nTotal){
+    correct[t] ~ dbern(1/(1 + exp(-(alpha[person[t]] - beta[question[t]]))))
+  }
+  # Priors
+  for (p in 1:nPeople){
+    alpha[p] ~ dnorm(0, 1)
+  }
+  for (q in 1:nQuestions){
+    beta[q] ~ dnorm(0, 1)
+  }
+  # Posterior predictions
+  for (p in 1:nPeople){
+    for (q in 1:nQuestions){
+      thetaPrd[p, q] = 1/(1 + exp(-(alpha[p] - beta[q])))
+    }
+  }
+}</code></pre>
+</section>
+</section>
+<section id="formal-details-hierarchical-rasch-model" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-hierarchical-rasch-model"><span class="book-number">6.7.2</span> Hierarchical Rasch model</h3>
+<p>In the hierarchical model, person ability and question difficulty are sampled from Gaussian distributions with the mean that corresponds to the person’s or question’s group, as follows:</p>
+<p><span class="math display">
+\begin{align}
+\alpha_p &amp;\sim \operatorname{Gaussian}\bigl(\mu_{g_p^\alpha}^\alpha, 1\bigr) \tag{6.4} \\
+[1ex]
+\beta_q &amp;\sim \operatorname{Gaussian}\bigl(\mu_{g_q^\beta}^\beta, 1\bigr). \tag{6.5}
+\end{align}
+</span></p>
+<p>Representative abilities and difficulties for each group are defined in the same way <span class="math display">
+\begin{align}
+\tilde{\alpha}_g &amp;\sim \operatorname{Gaussian}\bigl(\mu_{g_p^\alpha}^\alpha, 1\bigr) \tag{6.6} \\
+[1ex]
+\tilde{\beta}_g &amp;\sim \operatorname{Gaussian}\bigl(\mu_{g_q^\beta}^\beta, 1\bigr). \tag{6.7}
+\end{align}
+</span></p>
+<p>The group means for both ability and difficulty have unit Gaussian priors <span class="math display">
+\begin{align}
+\mu_g^\alpha &amp;\sim \operatorname{Gaussian}\bigl(0, 1\bigr) \tag{6.8} \\
+\mu_g^\beta &amp;\sim \operatorname{Gaussian}\bigl(0, 1\bigr). \tag{6.9}
+\end{align}
+</span></p>
+<p>Note that, unlike many of the hierarchical extensions of other models in this book, the group distributions for person ability and question difficulty are only characterized by their means. Fixing the standard deviation to <span class="math inline">1</span> is done to make the model well identified for computational Bayesian inference. In non-Bayesian inference, the dependence of the probability <span class="math inline">\theta_{pq}</span> on the dominance <span class="math inline">\alpha_p-\beta_q</span> leads to a lack of identifiability without additional constraints. For example, since adding the same constant to both <span class="math inline">\alpha_p</span> and <span class="math inline">\beta_q</span> does not change the dominance, constraints such as a zero mean across all abilities need to be imposed. The non-hierarchical Rasch model does not need these constraints because the unit-Gaussian priors on ability and difficulty are informative enough to support stable computational inference. That property is preserved in a hierarchical model that allows different mean abilities and difficulties, but is weakened significantly by also allowing different group standard deviations.</p>
+</section>
+<section id="formal-details-jasp-implementation" class="level3 page-columns page-full">
+<h3 data-anchor-id="formal-details-jasp-implementation"><span class="book-number">6.7.3</span> JASP Implementation</h3>
+<p>The JAGS code is shown below</p>
+<pre class="jags"><code># Hierarchical Rasch model
+data{
+  nPeople = max(person)
+  nQuestions = max(question)
+  nTotal = length(person)
+  nPersonGroups = max(personGroup)
+  nQuestionGroups = max(questionGroup)
+}
+model{
+  # Likelihood in long format
+  for (t in 1:nTotal){
+    correct[t] ~ dbern(1/(1 + exp(-(alpha[person[t]] - beta[question[t]]))))
+  }
+  # Priors
+  for (p in 1:nPeople){
+    alpha[p] ~ dnorm(muAlpha[personGroup[p]], 1)
+  }
+  for (g in 1:nPersonGroups){
+    muAlpha[g] ~ dnorm(0, 1)
+  }
+  for (q in 1:nQuestions){
+    beta[q] ~ dnorm(muBeta[questionGroup[q]], 1)
+  }
+  for (g in 1:nQuestionGroups){
+    muBeta[g] ~ dnorm(0, 1)
+  }
+  # Posterior predictions
+  for (p in 1:nPeople){
+    for (q in 1:nQuestions){
+      thetaPrd[p, q] = 1/(1 + exp(-(alpha[p] - beta[q])))
+    }
+  }
+  # Posterior Representative
+  for (g in 1:nPersonGroups){
+    alphaRep[g] ~ dnorm(muAlpha[g], 1)
+  }
+  for (g in 1:nQuestionGroups){
+    betaRep[g] ~ dnorm(muBeta[g], 1)
+  }
+}</code></pre>
+
+
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-blais2006domain" class="csl-entry" role="listitem">
+Blais, Ann-Renée, and Elke U Weber. 2006. <span>“A Domain-Specific Risk-Taking (<span>DOSPERT</span>) Scale for Adult Populations.”</span> <em>Judgment and Decision Making</em> 1: 33–47.
+</div>
+<div id="ref-wilson2008explanatory" class="csl-entry" role="listitem">
+Wilson, Mark, Paul De Boeck, and Claus H Carstensen. 2008. <span>“Explanatory Item Response Models: A Brief Introduction.”</span> <em>Assessment of Competencies in Educational Contexts</em>, 91–120.
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
