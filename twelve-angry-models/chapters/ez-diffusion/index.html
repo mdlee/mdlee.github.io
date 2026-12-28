@@ -911,9 +911,7 @@ window.Quarto = {
 <p>The EZ diffusion model is based on a system of equations that show how the parameters of the Wiener diffusion model predict the rate of accurate decisions <span class="math inline">\tilde{R}_i</span>, and the mean <span class="math inline">\tilde{M}_i</span> and variance <span class="math inline">\tilde{V}_i</span> of the response time for correct decisions. By setting <span class="math inline">z_i=\exp\left(-\alpha_i\delta_i\right)</span>, these equations are given by <span class="math display">
 \begin{align}
 \tilde{R}_i &amp;= \frac{1}{z_i+1} \tag{8.2} \\
-[1em]
 \tilde{M}_i &amp;= \tau_i + \left(\frac{\alpha_i}{2\delta_i}\right)\left(\frac{z_i-1}{z_i+1}\right) \tag{8.3} \\
-[1.5em]
 \tilde{V}_i &amp;= \left(\frac{\alpha_i}{2\delta_i^3}\right)\left(\frac{1-2\alpha_i\delta_i z_i - z_i^2}{\left(z_i+1\right)^2}\right) \tag{8.4}
 \end{align}
 </span> This system of equations can be inverted, providing point estimates <span class="math inline">\hat\delta_i</span>, <span class="math inline">\hat\alpha_i</span>. and <span class="math inline">\hat\tau_i</span> based on the accuracy rate, and mean and variance of correct response times.</p>
@@ -968,18 +966,14 @@ model {
 <p><span class="math display">
 \begin{align}
 \delta_i &amp;\sim \operatorname{Gaussian}\bigl(\mu^\delta_{g_i}, \dfrac{1}{\left(\sigma^\delta_{g_i}\right)^2}\bigr) \nonumber \\
-[2em]
 \alpha_i &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\alpha_{g_i}, \dfrac{1}{\left(\sigma^\alpha_{g_i}\right)^2}\bigr) \nonumber \\
-[2em]
 \tau_i &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\tau_{g_i}, \dfrac{1}{\left(\sigma^\tau_{g_i}\right)^2}\bigr) \nonumber
 \end{align}
 </span></p>
 <p><span class="math display">
 \begin{align}
 \tilde\delta_g &amp;\sim \operatorname{Gaussian}\bigl(\mu^\delta_{g_i}, \dfrac{1}{\left(\sigma^\delta_{g}\right)^2}\bigr) \nonumber \\
-[2em]
 \tilde\alpha_g &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\alpha_{g_i}, \dfrac{1}{\left(\sigma^\alpha_{g}\right)^2}\bigr) \nonumber \\
-[2em]
 \tilde\tau_g &amp;\sim \operatorname{Gaussian}_{+}\bigl(\mu^\tau_{g_i}, \dfrac{1}{\left(\sigma^\tau_{g}\right)^2}\bigr) \nonumber
 \end{align}
 </span></p>

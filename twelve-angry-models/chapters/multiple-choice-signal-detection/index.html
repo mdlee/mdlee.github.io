@@ -1099,8 +1099,7 @@ new
 <p>For an m-choice task, there are <span class="math inline">m-1</span> criteria, and these must satisfy the order constraint that <span class="math inline">k_{1} \leq k_{2} \leq \ldots \leq k_{\left(m-1\right)}</span> to make the model identifiable. The prior for the discriminability <span class="math inline">d^\prime</span> is the Gaussians centered on zero with a standard deviation of 3, consistent with the priors used for the standard two-choice signal detection model. The marginal distributions of the criteria are given the same distribution, so that <span class="math display">
 \begin{align}
 d^\prime &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr) \nonumber \\
-[2ex]
-   k_{1} , k_{2}, \ldots, k_{\left(m-1\right)} &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr)\colon k_{1} \leq k_{2} \leq \ldots \leq k_{\left(m-1\right)}. \nonumber
+k_{1} , k_{2}, \ldots, k_{\left(m-1\right)} &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr)\colon k_{1} \leq k_{2} \leq \ldots \leq k_{\left(m-1\right)}. \nonumber
 \end{align}
 </span></p>
 </section>
@@ -1126,7 +1125,7 @@ d^\prime &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr) \nonumbe
 
     y_{t}\sim
 \begin{cases}
-\operatorname{categorical}\bigl(\theta_{1}^s, \theta_{2}^s,  \ldots \theta_{m}^s\bigr) &amp; \mathrm{if}\ t_t=1 \\[-1em]
+\operatorname{categorical}\bigl(\theta_{1}^s, \theta_{2}^s,  \ldots \theta_{m}^s\bigr) &amp; \mathrm{if}\ t_t=1
 \operatorname{categorical}\bigl(\theta_{1}^n, \theta_{2}^n,  \ldots \theta_{m}^n\bigr) &amp; \mathrm{if}\ t_t=2.  
 \end{cases} \nonumber
 \end{align}</span> $$</p>
@@ -1189,14 +1188,12 @@ model{
 <p>The hierarchical multiple-choice signal detection model has priors for the group means for the discriminability and criteria that follow the non-hierarchical model, including the order constraints on the criteria: <span class="math display">
 \begin{align}
 \mu^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
-[2ex]
 \mu^{k}_{g1}, \ldots, \mu^{k}_{g\left(m-1\right)} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr)\colon \mu^{k}_{g1} \leq \ldots \leq \mu^{k}_{g\left(m-1\right)} . \nonumber
 \end{align}
 </span></p>
 <p>The group standard deviations are <span class="math display">
 \begin{align}
 \sigma^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
-[2ex]
 \sigma^{k}_{g1}\ldots \sigma^{k}_{g\left(m-1\right)} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr). \tag{5.1}
 \end{align}
 </span></p>
@@ -1206,14 +1203,12 @@ model{
 <p>The discriminabilities and criteria for each individual are generated from their group distribution <span class="math display">
 \begin{align}
 d^\prime_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g_i}, \frac{1}{\left(\sigma^{d^\prime}_{g_i}\right)^2}\bigr) \nonumber \\
-[5ex]
 k_{ix} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{k}_{g_i x}, \frac{1}{\left(\sigma^{k}_{g_i} x\right)^2}\bigr).
 \nonumber
 \end{align}
 </span> The representative discriminability and bias for each group is generated in exactly the same way: <span class="math display">
 \begin{align}
 \tilde{d}^\prime_{g} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g}, \frac{1}{\left(\sigma^{d^\prime}_{g}\right)^2}\bigr) \nonumber \\
-[5ex]
 \tilde{k}_{gx} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{k}_{gx}, \frac{1}{\left(\sigma^{k}_{gx}\right)^2}\bigr). \tag{5.2} \\
 \nonumber
 \end{align}

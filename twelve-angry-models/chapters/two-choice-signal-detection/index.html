@@ -1567,8 +1567,7 @@ pilot 4
 <p>There are no widely-agreed priors for the discriminability and criterion parameters. They both lie on the same scale, which is effectively a <span class="math inline">z</span>-score scale. The noise distribution is a unit Normal, and the signal distribution is expressed in terms of how many unit standard deviations it is centered from the noise distribution. On this scale, a standard rule of thumb in psychology is that three standard deviations is a large difference. On this basis, reasonable priors for both <span class="math inline">d^\prime</span> and <span class="math inline">c</span> are Gaussian distributions centered on zero with a standard deviation of 3. JAGS parametrizes the Gaussian distribution in terms of the mean and precision, with precision being simply the reciprocal of the variance, giving priors: <span class="math display">
 \begin{align}
 d^\prime &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr) \nonumber \\
-[2ex]
-    c &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr). \nonumber
+c &amp;\sim \operatorname{Gaussian}\bigl(0, \dfrac{1}{3^2}\bigr). \nonumber
 \end{align}
 </span> Other priors could also be reasonable. One worth considering is restricting <span class="math inline">d_i^\prime</span> to be positive, which corresponds to assuming that individuals do not have worse-than-chance ability in the detection task. This is often true, although it is possible to think of exceptions. For example, if the detection task involves trick questions and people’s performance is below chance, discriminability will be negative. More mundanely, if a participant misunderstands the task instructions, and presses the wrong keys to indicate “signal” and “noise,” their discriminability will be negative.</p>
 </section>
@@ -1634,11 +1633,8 @@ model{
 <p>The hierarchical two-choice signal detection model has priors for the mean and standard deviation of the discriminability and bias of the group distributions. <span class="math display">
 \begin{align}
 \mu^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
-[2ex]
 \sigma^{d^\prime}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
-[2ex]
 \mu^{c}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr) \nonumber \\
-[2ex]
 \sigma^{c}_{g} &amp;\sim \mathrm{Gaussian}\bigl(0, \frac{1}{3^2}\bigr). \tag{2.1}
 \end{align}
 </span></p>
@@ -1648,13 +1644,11 @@ model{
 <p>The individual discriminabilities and biases are generated from their group distribution <span class="math display">
 \begin{align}
 d^\prime_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g_i}, \frac{1}{\left(\sigma^{d^\prime}_{g_i}\right)^2}\bigr) \nonumber \\
-[5ex]
 c_i &amp;\sim \mathrm{Gaussian}\bigl(\mu^{c}_{g_i}, \frac{1}{\left(\sigma^{c}_{g_i}\right)^2}\bigr). \tag{2.2}
 \end{align}
 </span> The discriminability and bias for the representative individual from each group is generated in the same way: <span class="math display">
 \begin{align}
 \tilde{d}^\prime_{g} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{d^\prime}_{g}, \frac{1}{\left(\sigma^{d^\prime}_{g}\right)^2}\bigr) \nonumber \\
-[5ex]
 \tilde{c}_{g} &amp;\sim \mathrm{Gaussian}\bigl(\mu^{c}_{g}, \frac{1}{\left(\sigma^{c}_{g}\right)^2}\bigr). \tag{2.3} \\
 \nonumber
 \end{align}
